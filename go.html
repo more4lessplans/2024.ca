@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <!-- ── CHARACTER & COMPATIBILITY ────────────────────────────── -->
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- ── VIEWPORT ──────────────────────────────────────────────── -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- ── PRIMARY META ──────────────────────────────────────────── -->
+  <title>Router Quick Start | More4Less Wireless Internet</title>
+  <meta name="description" content="Your More4Less router arrives ready to go. Plug it in, find a good spot, and connect. 24/7 support.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="More4Less Wireless Internet">
+  <link rel="canonical" href="https://more4lessplans.ca/router">
+
+  <!-- ── OPEN GRAPH (Facebook, LinkedIn, iMessage, etc.) ───────── -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="More4Less Wireless Internet">
+  <meta property="og:url" content="https://more4lessplans.ca/router">
+  <meta property="og:title" content="Router Quick Start | More4Less Wireless Internet">
+  <meta property="og:description" content="Plug it in, find a good spot, and connect. No app needed.">
+  <meta property="og:image" content="https://more4lessplans.ca/assets/img/og-main.webp">
+  <meta property="og:image:alt" content="More4Less Wireless Internet — Quick Start Guide">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_CA">
+
+  <!-- ── TWITTER / X CARD ──────────────────────────────────────── -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Router Quick Start | More4Less Wireless Internet">
+  <meta name="twitter:description" content="Plug it in, find a good spot, and connect. No app needed.">
+  <meta name="twitter:image" content="https://more4lessplans.ca/assets/img/og-main.webp">
+  <meta name="twitter:image:alt" content="More4Less Wireless Internet — Quick Start Guide">
+
+  <!-- ── THEME & APP ────────────────────────────────────────────── -->
+  <meta name="theme-color" content="#2E2F33">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="More4Less">
+  <meta name="apple-mobile-web-app-title" content="More4Less">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- ── FAVICONS ───────────────────────────────────────────────── -->
+  <link rel="icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/img/favicons/site.webmanifest">
+
+  <!-- ── FONTS ─────────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────────── */
+    :root {
+      --red:           #D73C59;
+      --red-deep:      #b82e48;
+      --red-glow:      rgba(215,60,89,0.12);
+
+      --green:         #16a05a;
+      --amber:         #f5a623;
+      --amber-bg:      #fff8f0;
+      --amber-border:  rgba(245,166,35,0.35);
+      --amber-text:    #7a4a00;
+      --amber-label:   #b36a00;
+
+      --bg:            #f8f8f9;
+      --bg-card:       #ffffff;
+      --dark:          #2E2F33;
+      --dark-card:     #38393e;
+      --dark-line:     rgba(255,255,255,0.08);
+
+      --ink:           #1a1a1c;
+      --ink-2:         #3d3d40;
+      --ink-3:         #87878c;
+      --ink-4:         #b8b8bc;
+      --on-dark:       #f0f0f2;
+      --on-dark-2:     #b8b8c4;
+      --on-dark-3:     #78787e;
+
+      --border:        #e8e8ec;
+      --border-dark:   rgba(255,255,255,0.10);
+
+      --nav-h:         60px;
+      --rXL:           18px;
+      --rLG:           14px;
+      --rMD:           10px;
+      --rSM:           8px;
+      --rFull:         999px;
+
+      --spring:        cubic-bezier(0.34,1.5,0.64,1);
+      --ease-out:      cubic-bezier(0.22,1,0.36,1);
+    }
+
+    /* ── RESET ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 15px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Figtree', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h); z-index: 9000;
+      background: var(--dark);
+      border-bottom: 1px solid var(--border-dark);
+      display: flex; align-items: center;
+    }
+    .nav-inner {
+      width: 100%; display: flex; align-items: center;
+      padding: 0 40px;
+    }
+    .nav-logo img { height: 20px; display: block; }
+    .nav-links {
+      display: flex; align-items: center;
+      gap: 0; list-style: none; margin-left: auto;
+    }
+    .nav-links li a {
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--on-dark-2); text-decoration: none;
+      letter-spacing: 0.01em; padding: 0 18px;
+      white-space: nowrap; position: relative;
+      display: inline-block; transition: color 0.2s ease;
+    }
+    .nav-links li a::after {
+      content: ''; position: absolute;
+      bottom: -3px; left: 18px; right: 18px;
+      width: 0; height: 1.5px;
+      background: var(--red); border-radius: 2px;
+      transition: width 0.3s var(--ease-out);
+    }
+    .nav-links li a:hover { color: var(--on-dark); }
+    .nav-links li a:hover::after { width: calc(100% - 36px); }
+    .nav-links .nav-portal a {
+      color: #fff; font-weight: 600;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      border-radius: var(--rFull);
+      padding: 6px 16px; margin-left: 10px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .nav-links .nav-portal a::after { display: none; }
+    .nav-links .nav-portal a:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.50);
+    }
+
+    /* Hamburger */
+    .menu-trigger {
+      display: none; cursor: pointer;
+      padding: 8px; background: none;
+      border: none; outline: none; margin-left: auto;
+    }
+    .menu-icon {
+      width: 22px; height: 16px;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+    }
+    .menu-icon span {
+      display: block; width: 100%; height: 1.5px;
+      background: rgba(255,255,255,0.8); border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    .menu-trigger.menu-active .menu-icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-trigger.menu-active .menu-icon span:nth-child(2) { opacity: 0; }
+    .menu-trigger.menu-active .menu-icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    .mobile-overlay {
+      position: fixed; inset: 0;
+      background: rgba(22,22,24,0.97);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      z-index: 8500;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .mobile-overlay.active { opacity: 1; visibility: visible; }
+    .mobile-nav-links { list-style: none; text-align: center; }
+    .mobile-nav-links li { margin: 18px 0; transform: translateY(16px); opacity: 0; transition: 0.4s ease; }
+    .mobile-overlay.active .mobile-nav-links li { transform: none; opacity: 1; }
+    .mobile-nav-links li:nth-child(1) { transition-delay: 0.08s; }
+    .mobile-nav-links li:nth-child(2) { transition-delay: 0.13s; }
+    .mobile-nav-links li:nth-child(3) { transition-delay: 0.18s; }
+    .mobile-nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 2rem; font-weight: 700;
+      text-decoration: none; letter-spacing: -0.03em;
+      position: relative; display: inline-block;
+      transition: color 0.25s ease;
+    }
+    .mobile-nav-links a::after {
+      content: ''; position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2.5px;
+      background: var(--red); border-radius: 2px;
+      transition: width 0.3s var(--ease-out);
+    }
+    .mobile-nav-links a:hover { color: #fff; }
+    .mobile-nav-links a:hover::after { width: 100%; }
+    .mobile-nav-links .portal-link a { color: var(--red); }
+
+    /* ── HERO ────────────────────────────────────────────────────── */
+    .setup-hero {
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s var(--ease-out), visibility 0.5s var(--ease-out);
+      z-index: 100;
+    }
+    .setup-hero.compact {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    /* dot grid */
+    .setup-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.065) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+    /* red glow */
+    .setup-hero::after {
+      content: ''; position: absolute;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(215,60,89,0.07) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 860px; width: 100%;
+      padding: 24px;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+    }
+    .setup-hero.compact .hero-inner { padding-bottom: 56px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 14px 6px 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--rFull);
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.69rem; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 28px;
+      opacity: 0; transform: translateY(12px);
+      animation: revealUp 0.7s var(--ease-out) 0.1s forwards;
+    }
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(22,160,90,0.18);
+      animation: pulse 2.5s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(22,160,90,0.18); }
+      50%       { box-shadow: 0 0 0 6px rgba(22,160,90,0.08); }
+    }
+
+    .hero-headline {
+      font-size: clamp(2.6rem, 5.5vw, 4rem);
+      font-weight: 900; letter-spacing: -0.04em; line-height: 1.05;
+      color: var(--on-dark); margin-bottom: 16px;
+      opacity: 0; transform: translateY(16px);
+      animation: revealUp 0.75s var(--ease-out) 0.22s forwards;
+    }
+    .hero-headline em { font-style: normal; color: var(--red); }
+
+    .hero-sub {
+      font-size: 1.05rem; color: var(--on-dark-2);
+      line-height: 1.7; max-width: 440px;
+      margin: 0 auto 48px; font-weight: 400;
+      opacity: 0; transform: translateY(14px);
+      animation: revealUp 0.75s var(--ease-out) 0.34s forwards;
+      transition: opacity 0.35s ease, max-height 0.45s var(--ease-out), margin 0.45s var(--ease-out);
+      max-height: 120px; overflow: hidden;
+    }
+    .hero-sub.hidden {
+      opacity: 0; max-height: 0;
+      margin-bottom: 0; pointer-events: none;
+    }
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── DEVICE CARDS ────────────────────────────────────────────── */
+    .device-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; width: 100%; max-width: 580px;
+      opacity: 0; transform: translateY(14px);
+      animation: revealUp 0.75s var(--ease-out) 0.44s forwards;
+    }
+
+    .device-card {
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(255,255,255,0.11);
+      border-radius: var(--rXL);
+      padding: 32px 20px 26px;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; position: relative; overflow: hidden;
+      transition:
+        border-color 0.28s ease,
+        background 0.28s ease,
+        box-shadow 0.28s ease,
+        transform 0.32s var(--spring),
+        opacity 0.32s ease;
+    }
+    .device-card::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--red);
+      border-radius: 0 0 var(--rXL) var(--rXL);
+      transform: scaleX(0);
+      transition: transform 0.32s var(--ease-out);
+    }
+    .device-card:hover {
+      border-color: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.32);
+    }
+    .device-card:hover::after { transform: scaleX(1); }
+    .device-card.selected {
+      border-color: var(--red);
+      background: rgba(215,60,89,0.08);
+      box-shadow: 0 0 0 4px rgba(215,60,89,0.14), 0 18px 48px rgba(0,0,0,0.32);
+      transform: translateY(-3px);
+    }
+    .device-card.selected::after { transform: scaleX(1); }
+    .device-card.unselected { opacity: 0.28; transform: none; }
+
+    .sel-badge {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--red); color: #fff;
+      font-size: 0.59rem; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: var(--rFull);
+      opacity: 0; transform: scale(0.75) translateY(-4px);
+      transition: opacity 0.28s ease, transform 0.28s var(--spring);
+    }
+    .device-card.selected .sel-badge { opacity: 1; transform: scale(1) translateY(0); }
+
+    .card-img-wrap {
+      height: 110px; display: flex;
+      align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .card-img-wrap img {
+      max-height: 100%; width: auto;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.26));
+      transition: transform 0.38s var(--spring);
+    }
+    .device-card:hover .card-img-wrap img,
+    .device-card.selected .card-img-wrap img { transform: scale(1.06) translateY(-3px); }
+
+    .dc-title {
+      font-size: 0.95rem; font-weight: 800;
+      letter-spacing: -0.02em; color: var(--on-dark); margin-bottom: 4px;
+    }
+    .dc-desc { font-size: 0.76rem; color: var(--on-dark-3); line-height: 1.5; }
+
+    /* ── GUIDE ───────────────────────────────────────────────────── */
+    .guide-wrap {
+      display: none;
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+      margin-top: var(--nav-h);
+    }
+    .guide-wrap.visible  { display: block; }
+    .guide-wrap.animated { opacity: 1; transform: translateY(0); }
+
+    /* Back to device selection */
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Figtree', sans-serif;
+      font-size: 0.74rem; font-weight: 600;
+      color: var(--ink-3);
+      padding: 5px 10px 5px 6px;
+      border-radius: var(--rFull);
+      transition: color 0.2s ease, background 0.2s ease;
+      flex-shrink: 0;
+    }
+    .back-btn:hover { color: var(--ink); background: var(--bg); }
+    .guide-section.dark .back-btn { color: var(--on-dark-3); }
+    .guide-section.dark .back-btn:hover { color: var(--on-dark); background: rgba(255,255,255,0.06); }
+    .back-btn svg {
+      width: 12px; height: 12px; stroke: currentColor;
+      stroke-width: 2.2; fill: none;
+      transition: transform 0.28s var(--spring);
+    }
+    .back-btn:hover svg { transform: translateX(-3px); }
+
+    /* ── START STAGE ─────────────────────────────────────────────── */
+    .setup-hero { overflow-y: auto; overflow-x: hidden; align-items: stretch; background: radial-gradient(ellipse 90% 55% at 50% 62%, #3b3b43 0%, #2E2F33 45%, #1d1e21 100%); }
+    .setup-hero::before, .setup-hero::after { position: fixed; }
+    .hero-inner { margin: auto; padding: calc(var(--nav-h) + 24px) 24px 32px; }
+    .hero-headline { background: none; }
+    .hero-sub { margin-bottom: 8px; max-height: none; max-width: 320px; }
+    .stage { display: flex; flex-direction: column; align-items: center; background: none; border: none; cursor: pointer; font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent; opacity: 0; animation: revealUp 0.9s var(--ease-out) 0.46s forwards; }
+    .stage:focus-visible { outline: none; }
+    .stage:focus-visible .begin { outline: 2px solid #fff; outline-offset: 3px; }
+    .device { width: 300px; height: 300px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .ring { position: absolute; top: 50%; left: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 1px solid rgba(215,60,89,0.55); opacity: 0; animation: ripple 4.5s cubic-bezier(0.2,0.6,0.35,1) infinite; }
+    .ring:nth-child(2) { animation-delay: 1.5s; }
+    .ring:nth-child(3) { animation-delay: 3s; }
+    @keyframes ripple { 0% { transform: scale(0.55); opacity: 0; } 18% { opacity: 0.8; } 100% { transform: scale(1.95); opacity: 0; } }
+    .device::before { content: ''; position: absolute; inset: 30px; border-radius: 50%; background: radial-gradient(circle, rgba(215,60,89,0.24) 0%, transparent 68%); }
+    .router { position: relative; width: 180px; height: 250px; overflow: visible; }
+    .float { animation: float 6s ease-in-out infinite; }
+    .shadow { animation: shade 6s ease-in-out infinite; transform-origin: 90px 236px; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes shade { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.86); opacity: 0.65; } }
+    .led { animation: led 2.4s ease-in-out infinite; }
+    .led:nth-of-type(2) { animation-delay: 0.18s; }
+    .led:nth-of-type(3) { animation-delay: 0.36s; }
+    .led:nth-of-type(4) { animation-delay: 0.54s; }
+    @keyframes led { 0%, 100% { opacity: 0.45; } 45% { opacity: 1; } }
+    .begin { display: inline-flex; align-items: center; gap: 16px; padding: 7px 7px 7px 26px; border-radius: var(--rFull); border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 34px rgba(0,0,0,0.3); font-size: 0.95rem; font-weight: 600; color: var(--on-dark); transition: border-color 0.25s, background 0.25s, transform 0.3s var(--spring); }
+    .begin i { width: 40px; height: 40px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(215,60,89,0.45); }
+    .begin svg { width: 15px; height: 15px; stroke: #fff; stroke-width: 2.2; fill: none; transition: transform 0.3s var(--spring); }
+    .stage:hover .begin { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
+    .stage:hover .begin svg { transform: translateX(3px); }
+    .stage:active .begin { transform: scale(0.97); }
+    .meta { margin-top: 16px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-dark-3); }
+    .back-row { padding-top: 16px; margin-bottom: -8px; }
+    .back-row .back-btn { margin-left: -6px; font-size: 0.82rem; padding: 8px 12px 8px 8px; }
+    @media (max-height: 760px) {
+      .hero-badge { margin-bottom: 16px; }
+      .hero-headline { font-size: 2.3rem; }
+      .device { height: 232px; }
+      .router { width: 137px; height: 190px; }
+    }
+    @media (max-height: 620px) {
+      .hero-badge { display: none; }
+      .device { height: 168px; }
+      .router { width: 100px; height: 139px; }
+      .ring { width: 100px; height: 100px; margin: -50px 0 0 -50px; }
+      .device::before { inset: 0 66px; }
+      .meta { display: none; }
+    }
+
+    /* ── DEVICE LABEL ────────────────────────────────────────────── */
+    .label-card { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--rLG); background: var(--bg); padding: 6px 18px 16px; }
+    .label-head { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); padding: 10px 0; border-bottom: 1px dashed var(--ink-4); }
+    .label-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .label-row b { font-size: 0.94rem; color: var(--ink); }
+    .label-row small { display: block; font-size: 0.76rem; color: var(--ink-3); }
+    .label-row code { font-family: 'Courier New', monospace; font-weight: 700; color: var(--red); white-space: nowrap; }
+    .label-card p.label-note { font-size: 0.8rem; color: var(--ink-3); margin-top: 12px; }
+
+    /* ── SECTIONS & STEPS ────────────────────────────────────────── */
+    .guide-section { background: var(--bg-card); padding: 0 22px; }
+    .guide-inner { max-width: 680px; margin: 0 auto; padding: 20px 0 44px; }
+    .step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding: 30px 0; border-bottom: 1px solid var(--border); }
+    .step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--red-glow); color: var(--red); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .step h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.3; margin: 3px 0 8px; }
+    .step p, .step li { font-size: 1rem; color: var(--ink-2); line-height: 1.65; }
+    .step p + p { margin-top: 10px; }
+    .step ul { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .step li { padding-left: 16px; position: relative; }
+    .step li::before { content: ''; position: absolute; left: 0; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+
+    .tip { margin-top: 16px; padding: 18px; border-radius: var(--rLG); background: var(--dark); }
+    .tip-title { display: flex; align-items: center; gap: 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark); margin-bottom: 8px; }
+    .tip-title svg { width: 20px; height: 16px; fill: var(--red); }
+    .tip p { color: var(--on-dark-2); font-size: 0.94rem; }
+    .tip strong { color: var(--on-dark); }
+
+    .warning { margin-top: 26px; background: var(--amber-bg); border: 1px solid var(--amber-border); border-left: 3px solid var(--amber); border-radius: var(--rLG); padding: 16px 18px; font-size: 0.92rem; line-height: 1.65; color: var(--amber-text); }
+    .warning strong { display: block; color: var(--amber-label); }
+
+    /* ── SUPPORT ─────────────────────────────────────────────────── */
+    .support { background: var(--dark); padding: 56px 24px 60px; text-align: center; }
+    .support h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 900; letter-spacing: -0.04em; color: var(--on-dark); margin-bottom: 10px; }
+    .support p { color: var(--on-dark-2); line-height: 1.65; max-width: 420px; margin: 0 auto; }
+    .btn-cta { display: inline-block; margin-top: 24px; background: var(--red); color: #fff; font-weight: 700; font-size: 1rem; padding: 15px 30px; border-radius: var(--rFull); text-decoration: none; box-shadow: 0 8px 22px rgba(215,60,89,0.28); }
+    .btn-cta:hover { background: var(--red-deep); }
+    .dash { display: block; margin-top: 22px; font-size: 0.85rem; color: var(--on-dark-2); }
+    .dash a { color: var(--on-dark); font-weight: 600; }
+
+    /* ── FOOTER ──────────────────────────────────────────────────── */
+    .footer { background: var(--bg); padding: 26px 20px; text-align: center; font-size: 0.74rem; color: var(--ink-3); }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .menu-trigger { display: block; }
+      .nav-inner { padding: 0 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/"><img src="assets/img/logos/logo.png" alt="More4Less"></a>
+    <ul class="nav-links" id="navLinks">
+     
+      <li><a href="/contact">Contact</a></li>
+      <li class="nav-portal"><a href="/portal">Dashboard</a></li>
+    </ul>
+    <button class="menu-trigger" id="menuTrigger" aria-label="Open menu">
+      <div class="menu-icon"><span></span><span></span><span></span></div>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobileOverlay">
+  <ul class="mobile-nav-links">
+   
+    <li><a href="/contact">Contact</a></li>
+    <li class="portal-link"><a href="/portal">Dashboard</a></li>
+  </ul>
+</div>
+
+<!-- ══ HERO ═════════════════════════════════════════════════════ -->
+<section class="setup-hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span> Quick Start Guide</div>
+    <h1 class="hero-headline">Plug In.<br><em>You're Online.</em></h1>
+    <p class="hero-sub">Your router arrives ready to go.<br>No app. No technician.</p>
+    <button type="button" class="stage" id="startBtn" aria-label="Tap to begin the setup guide">
+      <span class="device">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <svg class="router" viewBox="0 0 180 250" aria-hidden="true">
+          <defs>
+            <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#9a9ba6"/><stop offset="0.22" stop-color="#f4f4f7"/><stop offset="0.6" stop-color="#ffffff"/><stop offset="1" stop-color="#a9aab5"/>
+            </linearGradient>
+            <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0.55" stop-color="#2E2F33" stop-opacity="0"/><stop offset="1" stop-color="#2E2F33" stop-opacity="0.28"/>
+            </linearGradient>
+            <radialGradient id="top" cx="0.5" cy="0.4" r="0.6">
+              <stop offset="0" stop-color="#4a4b53"/><stop offset="1" stop-color="#24252a"/>
+            </radialGradient>
+            <radialGradient id="floor">
+              <stop offset="0" stop-color="#000" stop-opacity="0.6"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse class="shadow" cx="90" cy="236" rx="72" ry="12" fill="url(#floor)"/>
+          <g class="float">
+            <path id="shell" d="M42 40C42 30 63 22 90 22s48 8 48 18l5 160c0 12-24 21-53 21s-53-9-53-21Z" fill="url(#body)"/>
+            <path d="M42 40C42 30 63 22 90 22s48 8 48 18l5 160c0 12-24 21-53 21s-53-9-53-21Z" fill="url(#fade)"/>
+            <ellipse cx="90" cy="40" rx="48" ry="17" fill="#e9e9ee"/>
+            <ellipse cx="90" cy="40" rx="39" ry="12.5" fill="url(#top)"/>
+            <path d="M66 40h48M72 35h36M72 45h36" stroke="#6b6c75" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M38 197c4 9 25 16 52 16s48-7 52-16" fill="none" stroke="#D73C59" stroke-width="2.5" stroke-linecap="round"/>
+            <g fill="none" stroke="#D73C59" stroke-width="4" stroke-linecap="round">
+              <path d="M73 100a25 25 0 0 1 34 0"/><path d="M81 110a13 13 0 0 1 18 0"/>
+            </g>
+            <circle cx="90" cy="119" r="3.8" fill="#D73C59"/>
+            <g fill="#16a05a">
+              <rect class="led" x="75" y="171" width="5" height="5" rx="2.5"/><rect class="led" x="83" y="171" width="5" height="5" rx="2.5"/><rect class="led" x="91" y="171" width="5" height="5" rx="2.5"/><rect class="led" x="99" y="171" width="5" height="5" rx="2.5"/>
+            </g>
+          </g>
+        </svg>
+      </span>
+      <span class="begin">Tap to Begin <i><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></i></span>
+      <span class="meta">3 simple steps</span>
+    </button>
+  </div>
+</section>
+
+<!-- ══ GUIDE ═════════════════════════════════════════════════════ -->
+<div class="guide-wrap" id="guideWrap">
+
+<!-- ══ STEPS ════════════════════════════════════════════════════ -->
+<main class="guide-section">
+  <div class="guide-inner">
+    <div class="back-row">
+      <button type="button" class="back-btn" id="backBtn">
+        <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="13" y1="8" x2="3" y2="8"/><polyline points="7,4 3,8 7,12"/></svg>
+        Back to Start
+      </button>
+    </div>
+
+    <section class="step">
+      <div class="step-num">1</div>
+      <div>
+        <h2>Plug It In</h2>
+        <p>Connect the included power adapter and plug it into the wall. If your router has a power switch or button, turn it on.</p>
+        <p>Give it a few minutes to start up and connect.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-num">2</div>
+      <div>
+        <h2>Find the Best Spot</h2>
+        <p>Your router gets its internet wirelessly from nearby cell towers, so <strong>where you put it makes a big difference.</strong></p>
+        <ul>
+          <li>Place it near a window, ideally facing the closest cell tower</li>
+          <li>Higher is usually better, such as an upper floor or shelf</li>
+          <li>Avoid basements, metal, concrete walls and large appliances</li>
+        </ul>
+        <div class="tip">
+          <div class="tip-title">
+            <svg viewBox="0 0 20 16" aria-hidden="true"><rect x="0" y="11" width="3.5" height="5" rx="1"/><rect x="5.5" y="8" width="3.5" height="8" rx="1"/><rect x="11" y="4" width="3.5" height="12" rx="1"/><rect x="16.5" y="0" width="3.5" height="16" rx="1"/></svg>
+            Pro Tip
+          </div>
+          <p><strong>Use your cell phone as a signal finder.</strong> Turn Wi-Fi off, walk around, and see where you get the most bars. Start there. Phones on other networks may read differently, so use it as a guide.</p>
+        </div>
+        <p style="margin-top: 16px;"><strong>Feel free to experiment.</strong> Try a few locations. After each move, plug it back in, wait a few minutes, and see which spot works best.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <div class="step-num">3</div>
+      <div>
+        <h2>Log In to Your Wi-Fi</h2>
+        <p>Your <strong>Wi-Fi network name</strong> and <strong>Wi-Fi password</strong> are printed on the label on your router.</p>
+        <div class="label-card">
+          <div class="label-head">On your device label (example)</div>
+          <div class="label-row"><span><b>Wi-Fi Name</b><small>May show as SSID or Network Name</small></span><code>YourNetwork</code></div>
+          <div class="label-row"><span><b>Wi-Fi Password</b><small>May show as Wi-Fi Key or Network Key</small></span><code>••••••••</code></div>
+          <p class="label-note">If you see an "admin" password too, that's for router settings, not for connecting to Wi-Fi.</p>
+        </div>
+        <ul>
+          <li>On your phone, laptop or TV, open <strong>Wi-Fi settings</strong></li>
+          <li>Select the network name that matches your label</li>
+          <li>Enter the password exactly as printed (capitals matter), then tap <strong>Connect</strong></li>
+        </ul>
+        <p style="margin-top: 16px;">Turned Wi-Fi off for the signal test? Remember to turn it back on.</p>
+      </div>
+    </section>
+
+    <div class="warning">
+      <strong>⚠ Please don't factory reset</strong>
+      Your router is configured for your plan. A reset erases those settings and will interrupt your service.
+    </div>
+
+  </div>
+</main>
+
+<!-- ══ SUPPORT ══════════════════════════════════════════════════ -->
+<section class="support">
+  <h2>Need a Hand? We're Here 24/7.</h2>
+  <p>Slow, not connecting, or just not sure? Unplug the router for 30 seconds and plug it back in. If that doesn't do it, contact us any time.</p>
+  <a href="/contact" class="btn-cta">Contact 24/7 Support</a>
+  <span class="dash">Billing or plan changes? <a href="/portal">Go to your Dashboard</a></span>
+</section>
+
+<footer class="footer">&copy; <span id="year">2026</span> More4Less Wireless Internet</footer>
+
+</div><!-- /guide-wrap -->
+
+<script>
+(function () {
+  'use strict';
+
+  /* Year */
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  /* ── Mobile menu ─────────────────────────────────── */
+  var trigger = document.getElementById('menuTrigger');
+  var overlay = document.getElementById('mobileOverlay');
+
+  function toggleMenu() {
+    var open = trigger.classList.toggle('menu-active');
+    overlay.classList.toggle('active', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  trigger.addEventListener('click', function (e) { e.stopPropagation(); toggleMenu(); });
+  overlay.addEventListener('click', function (e) {
+    if (!e.target.closest('a') && overlay.classList.contains('active')) toggleMenu();
+  });
+  overlay.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (overlay.classList.contains('active')) toggleMenu(); });
+  });
+
+  /* ── Start screen ↔ guide ────────────────────────── */
+  var hero = document.getElementById('hero');
+  var guide = document.getElementById('guideWrap');
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    hero.classList.add('compact');
+    guide.classList.add('visible');
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { guide.classList.add('animated'); });
+    });
+  });
+
+  document.getElementById('backBtn').addEventListener('click', function () {
+    guide.classList.remove('animated', 'visible');
+    hero.classList.remove('compact');
+    window.scrollTo(0, 0);
+  });
+
+})();
+</script>
+</body>
+</html>
