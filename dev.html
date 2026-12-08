@@ -244,7 +244,6 @@
       position: relative;
       overflow: hidden;
       background: #16161a;
-      margin-bottom: clamp(48px, 8vw, 80px);
     }
 
     /* Hero background — dark base, soft radial glows and a repeating ring pattern */
@@ -1341,8 +1340,6 @@
       }
       .pricing-grid.is-selector .plan-card.anim-in:hover { opacity: 0.82; }
       .pricing-grid.is-selector .plan-card .feature-list { flex: 1; }
-      .pricing-grid.is-selector .plan-card.is-far,
-      .pricing-grid.is-selector .plan-card.anim-in.is-far:hover { opacity: 0; pointer-events: none; z-index: 0; }
 
       .pricing-grid.is-selector .plan-card.is-selected {
         z-index: 3;
@@ -1475,7 +1472,6 @@
       .pricing { width: 85%; }
       .plan-card { padding: 20px 16px 18px; }
     }
-
     /* ═══════════════════════════════════════════════════════════
        HORIZONTAL DEVICE TRACK — one layout for phone and desktop
        Scroll-snap row that bleeds to the screen edge, with a
@@ -1631,6 +1627,9 @@
     .swipe-dot.is-active { width: 18px; background: var(--ink-2); opacity: 1; }
     @media (min-width: 1101px) { .swipe-hint { display: none; } }
     @media (prefers-reduced-motion: reduce) { .pricing-grid.is-track .plan-card { transition: none; } }
+
+    /* Spacing under the hero now that the value strip is gone */
+    .hero { margin-bottom: clamp(48px, 8vw, 80px); }
   </style>
 </head>
 <body>
@@ -1855,7 +1854,7 @@
         </li>
       </ul>
 
-      <a href="/checkout/core" class="btn-cta accent">
+      <a href="/checkout/fx3100" class="btn-cta accent">
         Order Home Hub &middot; $249
         <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
           <line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
@@ -1941,7 +1940,7 @@
         </li>
       </ul>
 
-      <a href="/checkout/max" class="btn-cta accent">
+      <a href="/checkout/fx4200" class="btn-cta accent">
         Order Home Hub Pro &middot; $349
         <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
           <line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
@@ -2027,7 +2026,7 @@
         </li>
       </ul>
 
-      <a href="/checkout/essential" class="btn-cta dark">
+      <a href="/checkout/mr1100" class="btn-cta dark">
         Order Nighthawk M1 &middot; $199
         <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
           <line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
@@ -2117,7 +2116,7 @@
         </li>
       </ul>
 
-      <a href="/checkout/performance" class="btn-cta pro">
+      <a href="/checkout/mr6100" class="btn-cta pro">
         Order Nighthawk M6 &middot; $349
         <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
           <line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
@@ -2406,6 +2405,511 @@
 </footer>
 
 <script>
+(function () {
+  'use strict';
+
+  /* Year */
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+
+  /* Mobile Menu */
+  var trigger = document.getElementById('menuTrigger');
+  var overlay = document.getElementById('mobileOverlay');
+
+  function toggleMenu() {
+    var open = trigger.classList.toggle('menu-active');
+    overlay.classList.toggle('active', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  trigger.addEventListener('click', function (e) { e.stopPropagation(); toggleMenu(); });
+  overlay.addEventListener('click', function (e) {
+    if (!e.target.closest('a') && overlay.classList.contains('active')) toggleMenu();
+  });
+  overlay.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (overlay.classList.contains('active')) toggleMenu(); });
+  });
+
+  /* Scroll-triggered reveals */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('anim-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.plan-card, .promise-item').forEach(function (el) { io.observe(el); });
+
+  /* Accordion */
+  document.querySelectorAll('.accordion-header').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.accordion-item');
+      var col  = item.closest('.faq-col') || item.closest('.faq-list');
+      var wasActive = item.classList.contains('active');
+
+      /* Close all items in the same column */
+      col.querySelectorAll('.accordion-item').forEach(function (i) {
+        i.classList.remove('active');
+      });
+
+      if (!wasActive) item.classList.add('active');
+    });
+  });
+
+  /* Smooth scroll + mobile close */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      var doScroll = function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      if (overlay.classList.contains('active')) { toggleMenu(); setTimeout(doScroll, 380); }
+      else doScroll();
+    });
+  });
+
+  /* ── Coverage Checker / Lead Capture ── */
+  var addressInput  = document.getElementById('locationLookup');
+  var emailInput    = document.getElementById('emailInput');
+  var emailModule   = document.getElementById('email-module');
+  var searchBtn     = document.getElementById('searchBtn');
+  var submitBtn     = document.getElementById('submitBtn');
+  var statusBox     = document.getElementById('coverageResult');
+  var mainForm      = document.getElementById('jotformCoverage');
+
+  /* Google sizes/positions .pac-container to match the input field alone,
+     via inline styles it re-applies on every keystroke — so a static CSS
+     width rule gets fought and overwritten. Instead, keep it synced in JS
+     to the full bar (input + button) any time Google repositions it. */
+  (function syncPacContainerWidth() {
+    var bar = addressInput.closest('.coverage-module');
+    function applySize(pac) {
+      if (!bar) return;
+      var rect = bar.getBoundingClientRect();
+      pac.style.width = rect.width + 'px';
+      pac.style.left  = (rect.left + window.pageXOffset) + 'px';
+    }
+    var styleObserver = new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) { applySize(m.target); });
+    });
+    var bodyObserver = new MutationObserver(function (mutations) {
+      mutations.forEach(function (m) {
+        m.addedNodes && Array.prototype.forEach.call(m.addedNodes, function (node) {
+          if (node.nodeType === 1 && node.classList && node.classList.contains('pac-container')) {
+            applySize(node);
+            styleObserver.observe(node, { attributes: true, attributeFilter: ['style'] });
+          }
+        });
+      });
+    });
+    bodyObserver.observe(document.body, { childList: true });
+    window.addEventListener('resize', function () {
+      var pac = document.querySelector('.pac-container');
+      if (pac) applySize(pac);
+    });
+  })();
+
+  var resultPanel   = document.getElementById('coverage-result-panel');
+  var crpClose      = document.getElementById('crpClose');
+  var crpOrderBtn   = document.getElementById('crpOrderBtn');
+  var crpAddress    = document.getElementById('crpAddressDisplay');
+  var crpLeadWarn   = document.getElementById('crpLeadWarn');
+  var addressSelected = false;
+  var hasStreetNumber = false;
+  var selectedProvCode = '';      /* two-letter province code (e.g. QC) of the picked address */
+  var selectedAddressText = '';   /* address text as it was when picked from the dropdown */
+  var autocompleteReady = false;  /* true once Places autocomplete is attached */
+  var mapsAuthFailed = false;     /* true if Google rejects the API key (referrer/API restriction) */
+  var usedManual = false;         /* visitor continued with a typed address (Maps unavailable) */
+  var leadUnverified = false;     /* last submitted lead was not verified by Google */
+
+  /* Google calls this global if it rejects the API key */
+  window.gm_authFailure = function () { mapsAuthFailed = true; };
+
+  function mapsReady() {
+    return autocompleteReady && !mapsAuthFailed &&
+           typeof google !== 'undefined' && !!google.maps && !!google.maps.Geocoder;
+  }
+
+  /* Loose sanity check used only when Maps is unavailable: has a number and letters */
+  function looksLikeAddress(v) {
+    return v.length >= 6 && /\d/.test(v) && /[A-Za-z]/.test(v);
+  }
+
+  var WEBHOOK_URL = 'https://hook.us2.make.com/uy7j9g7p8t8rrfzbfrqpruo9iiwd7pdt';
+
+  /* POST to Make. Resolves only on a 2xx reply; times out after 6s and retries once. */
+  function postToWebhook(payload, attempt) {
+    attempt = attempt || 1;
+    var ctrl  = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+    return fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('Webhook responded ' + res.status);
+      return res;
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      if (attempt < 2) {
+        return new Promise(function (resolve) { setTimeout(resolve, 1000); })
+          .then(function () { return postToWebhook(payload, attempt + 1); });
+      }
+      throw err;
+    });
+  }
+
+  /* Remember the most recent verified (dropdown-selected) address for 24h so checkout
+     can prefill it. Runs as soon as an address is picked — no email submit needed —
+     and each new pick overwrites the previous one. Province is stored as its code (QC)
+     because the checkout dropdown uses codes. Manual / unverified addresses are never saved. */
+  function saveCheckedAddress() {
+    if (!addressSelected || !selectedProvCode) return;
+    try {
+      localStorage.setItem('m4l_checked_address', JSON.stringify({
+        street:       document.getElementById('jf_street').value,
+        city:         document.getElementById('jf_city').value,
+        provinceCode: selectedProvCode,
+        postal:       document.getElementById('jf_postal').value,
+        full:         addressInput.value,
+        exp:          Date.now() + 24 * 60 * 60 * 1000
+      }));
+    } catch (err) { /* storage blocked — checkout just won't prefill */ }
+  }
+
+  function showStatus(msg, cls) {
+    statusBox.className = 'coverage-status';
+    statusBox.innerHTML = '<span class="' + cls + '">' + msg + '</span>';
+  }
+
+  function showResultPanel(address) {
+    if (crpAddress) crpAddress.textContent = address || '';
+    document.body.style.overflow = 'hidden';
+    resultPanel.scrollTop = 0;
+    requestAnimationFrame(function () { resultPanel.classList.add('visible'); });
+
+    /* Reset speed estimate mini-form to its initial state */
+    var sf = document.getElementById('crpSpeedForm');
+    var st = document.getElementById('crpSpeedToggle');
+    var sc = document.getElementById('crpSpeedConfirm');
+    var sb = document.getElementById('crpSpeedSubmit');
+    var se = document.getElementById('crpSpeedError');
+    if (sf && st && sc && sb) {
+      sf.classList.remove('open');
+      st.classList.remove('is-open');
+      document.getElementById('crpSpeedToggleLabel').textContent = 'Get a Personalized Speed Estimate';
+      sf.querySelector('.crp-speed-fields').style.display = '';
+      sb.style.display = '';
+      sb.disabled = false;
+      sb.textContent = 'Request Speed Estimate';
+      sc.style.display = 'none';
+      if (se) se.style.display = 'none';
+      document.getElementById('speedName').value = '';
+      document.getElementById('speedPhone').value = '';
+    }
+  }
+
+  function hideResultPanel() {
+    resultPanel.classList.remove('visible');
+    document.body.style.overflow = '';
+    if (crpLeadWarn) crpLeadWarn.style.display = 'none';
+  }
+
+  crpClose.addEventListener('click', hideResultPanel);
+  resultPanel.addEventListener('click', function (e) {
+    if (e.target === resultPanel) hideResultPanel();
+  });
+  crpOrderBtn.addEventListener('click', function () { hideResultPanel(); });
+
+  /* Google Places autocomplete */
+  function initAutocomplete() {
+    if (autocompleteReady) return;
+    if (typeof google === 'undefined' || !google.maps || !google.maps.places) return;
+
+    var autocomplete = new google.maps.places.Autocomplete(addressInput, {
+      componentRestrictions: { country: 'ca' },
+      fields: ['address_components', 'geometry']
+    });
+    autocompleteReady = true;
+
+    autocomplete.addListener('place_changed', function () {
+      var place = autocomplete.getPlace();
+      if (!place || !place.geometry) return;
+
+      var street = '', city = '', prov = '', provCode = '', post = '';
+      hasStreetNumber = false;
+      (place.address_components || []).forEach(function (c) {
+        var t = c.types;
+        if (t.includes('street_number')) { street = c.long_name + ' '; hasStreetNumber = true; }
+        if (t.includes('route'))         street += c.long_name;
+        if (t.includes('locality'))      city = c.long_name;
+        if (t.includes('administrative_area_level_1')) { prov = c.long_name; provCode = c.short_name; }
+        if (t.includes('postal_code'))   post = c.long_name;
+      });
+
+      if (!hasStreetNumber) {
+        addressSelected = false;
+        showStatus('Please enter a full street address including a house or unit number.', 'status-warning');
+        addressInput.focus();
+        return;
+      }
+
+      addressSelected = true;
+      usedManual = false;
+      selectedAddressText = addressInput.value;
+      selectedProvCode = provCode;
+      document.getElementById('jf_street').value = street;
+      document.getElementById('jf_city').value   = city;
+      document.getElementById('jf_state').value  = prov;
+      document.getElementById('jf_postal').value = post;
+
+      /* Save immediately so checkout can prefill even if the visitor never submits their email */
+      saveCheckedAddress();
+
+      emailModule.style.display = 'block';
+      showStatus('Address found — enter your email to confirm coverage.', 'status-warning');
+      emailInput.focus();
+    });
+
+    /* If the visitor edits the address after picking one, drop the parsed data so
+       it can't be submitted alongside different text, and make them re-pick it. */
+    addressInput.addEventListener('input', function () {
+      if (addressSelected && addressInput.value === selectedAddressText) return;
+      addressSelected = false;
+      hasStreetNumber = false;
+      usedManual = false;
+      selectedAddressText = '';
+      selectedProvCode = '';
+      ['jf_street', 'jf_city', 'jf_state', 'jf_postal'].forEach(function (id) {
+        document.getElementById(id).value = '';
+      });
+      if (emailModule.style.display === 'block') {
+        emailModule.style.display = 'none';
+        showStatus('Address changed — please pick it from the dropdown again.', 'status-warning');
+      }
+    });
+  }
+
+  /* Wait for Google Maps to be ready; retry once after load in case it was slow.
+     If it never loads (ad blocker, offline, key rejected) the manual fallback below takes over. */
+  initAutocomplete();
+  window.addEventListener('load', function () {
+    initAutocomplete();
+    if (!autocompleteReady) setTimeout(initAutocomplete, 3000);
+  });
+
+  /* Enter in the address box: with Maps working Google handles it; without Maps, treat as "Check Coverage" */
+  addressInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !mapsReady()) {
+      e.preventDefault();
+      searchBtn.click();
+    }
+  });
+
+  /* Search button — validate address was selected from dropdown
+     (or, if Maps is unavailable, that a plausible typed address was entered) */
+  searchBtn.addEventListener('click', function () {
+    if (!mapsReady()) {
+      if (!looksLikeAddress(addressInput.value.trim())) {
+        showStatus('Please enter your full street address, including the house number.', 'status-warning');
+        addressInput.focus();
+        return;
+      }
+      usedManual = true;
+      emailModule.style.display = 'block';
+      showStatus('Address received — enter your email to confirm coverage.', 'status-warning');
+      emailInput.focus();
+      return;
+    }
+    if (!addressSelected || !hasStreetNumber) {
+      showStatus('Please enter a full street address (including house number) and select it from the dropdown.', 'status-warning');
+      addressInput.focus();
+      return;
+    }
+    emailModule.style.display = 'block';
+    emailInput.focus();
+  });
+
+  /* Send the lead to Make, open the result panel, fire the conversion */
+  function completeLead(email, unverified) {
+    leadUnverified = !!unverified;
+    var payload = {
+      first: 'Main',
+      last: 'Page',
+      email: email,
+      addr_line1: document.getElementById('jf_street').value,
+      city: document.getElementById('jf_city').value,
+      state: document.getElementById('jf_state').value,
+      postal: document.getElementById('jf_postal').value,
+      full_address: addressInput.value
+    };
+    if (unverified) payload.address_unverified = true;
+
+    postToWebhook(payload).catch(function (err) {
+      console.error('Webhook submit failed:', err);
+      if (crpLeadWarn && resultPanel.classList.contains('visible')) crpLeadWarn.style.display = 'block';
+    });
+
+    /* Remember a verified (dropdown-selected) address for 24h so checkout can prefill it.
+       Province is stored as its code (QC) because the checkout dropdown uses codes.
+       Manual / unverified addresses are never saved. */
+    if (!unverified) saveCheckedAddress();
+
+    showResultPanel(addressInput.value);
+    submitBtn.textContent = '✓ Available';
+    submitBtn.style.background = 'var(--green)';
+
+    /* Secondary conversion goal — coverage checker lead */
+    if (typeof gtag === 'function') {
+      gtag('event', 'conversion', { 'send_to': 'AW-10988139493/znYuCMi-t98cEOXnxvco' });
+    }
+  }
+
+  /* Submit button — validate email, verify address, then send lead to Make */
+  submitBtn.addEventListener('click', function () {
+    var email = emailInput.value.trim();
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      showStatus('Please enter a valid email address.', 'status-warning');
+      emailInput.focus();
+      return;
+    }
+
+    var manual = usedManual || !mapsReady();
+
+    if (manual) {
+      if (!looksLikeAddress(addressInput.value.trim())) {
+        showStatus('Please enter your full street address, including the house number.', 'status-warning');
+        addressInput.focus();
+        return;
+      }
+    } else if (!addressSelected || !hasStreetNumber) {
+      showStatus('Please pick your address from the dropdown before continuing.', 'status-warning');
+      addressInput.focus();
+      return;
+    }
+
+    submitBtn.textContent = 'Checking…';
+    submitBtn.disabled = true;
+
+    /* Maps unavailable: skip verification, flag the lead as unverified */
+    if (manual) { completeLead(email, true); return; }
+
+    /* Geocode to confirm Canadian address */
+    var geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ address: addressInput.value }, function (results, status) {
+      if (status === 'OK' && results[0]) {
+        var country = results[0].address_components.find(function (c) { return c.types.includes('country'); });
+        if (country && country.short_name === 'CA') {
+          completeLead(email, false);
+        } else {
+          showStatus('We\'re currently available in Canada only.', 'status-unavailable');
+          submitBtn.textContent = 'See Results';
+          submitBtn.disabled = false;
+        }
+      } else if (status === 'ZERO_RESULTS') {
+        showStatus('Could not verify your address — please try again.', 'status-warning');
+        submitBtn.textContent = 'See Results';
+        submitBtn.disabled = false;
+      } else {
+        /* Geocoding service itself failed (key restriction, quota, network) — keep the lead, flag it */
+        completeLead(email, true);
+      }
+    });
+  });
+
+  /* Enter key on email field triggers submit */
+  emailInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); submitBtn.click(); }
+  });
+
+  /* ── Speed Estimate Request (inline mini-form in success modal) ── */
+  var speedToggle    = document.getElementById('crpSpeedToggle');
+  var speedForm      = document.getElementById('crpSpeedForm');
+  var speedNameEl    = document.getElementById('speedName');
+  var speedPhoneEl   = document.getElementById('speedPhone');
+  var speedSubmitBtn = document.getElementById('crpSpeedSubmit');
+  var speedConfirm   = document.getElementById('crpSpeedConfirm');
+  var speedFormTag   = document.getElementById('jotformSpeedEstimate');
+  var speedError     = document.getElementById('crpSpeedError');
+
+  speedToggle.addEventListener('click', function () {
+    var opening = !speedForm.classList.contains('open');
+    speedForm.classList.toggle('open');
+    speedToggle.classList.toggle('is-open', opening);
+    document.getElementById('crpSpeedToggleLabel').textContent = opening ? 'Hide Speed Estimate Form' : 'Get a Personalized Speed Estimate';
+    if (opening) {
+      setTimeout(function () {
+        speedForm.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        speedNameEl.focus({ preventScroll: true });
+      }, 120);
+    }
+  });
+
+  var SPEED_VALIDATION_MSG = speedError.textContent;
+
+  speedFormTag.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var name  = speedNameEl.value.trim();
+    var phone = speedPhoneEl.value.trim();
+    var phoneDigits = phone.replace(/\D/g, '');
+
+    if (!name || phoneDigits.length !== 10) {
+      speedError.textContent = SPEED_VALIDATION_MSG;
+      speedError.style.display = 'block';
+      if (!name) { speedNameEl.focus(); } else { speedPhoneEl.focus(); }
+      return;
+    }
+    speedError.style.display = 'none';
+
+    /* Split name into first/last */
+    var parts = name.split(/\s+/);
+    var first = parts.shift() || '';
+    var last  = parts.join(' ');
+
+    /* Send formatted 10-digit phone */
+    var formattedPhone = phoneDigits.slice(0,3) + '-' + phoneDigits.slice(3,6) + '-' + phoneDigits.slice(6,10);
+
+    var payload = {
+      type: 'speed_estimate',
+      first: first,
+      last: last,
+      email: emailInput.value.trim(),
+      addr_line1: document.getElementById('jf_street').value,
+      city: document.getElementById('jf_city').value,
+      state: document.getElementById('jf_state').value,
+      postal: document.getElementById('jf_postal').value,
+      full_address: addressInput.value,
+      phone: formattedPhone
+    };
+    if (leadUnverified) payload.address_unverified = true;
+
+    speedSubmitBtn.disabled = true;
+    speedSubmitBtn.textContent = 'Sending…';
+
+    postToWebhook(payload).then(function () {
+      if (!resultPanel.classList.contains('visible')) return;
+      speedForm.querySelector('.crp-speed-fields').style.display = 'none';
+      speedSubmitBtn.style.display = 'none';
+      speedConfirm.style.display = 'block';
+    }).catch(function (err) {
+      console.error('Webhook submit failed:', err);
+      if (!resultPanel.classList.contains('visible')) return;
+      speedError.textContent = 'We couldn\'t send that just now — please try again.';
+      speedError.style.display = 'block';
+      speedSubmitBtn.disabled = false;
+      speedSubmitBtn.textContent = 'Request Speed Estimate';
+    });
+  });
+
+})();
+</script>
+<script>
 /* Device track — centred scroll-snap with an At Home / On the Go switch */
 (function () {
   'use strict';
@@ -2520,37 +3024,6 @@
   track.scrollLeft = Math.max(0, centreLeft(0));
   update();
   window.addEventListener('load', function () { layout(); track.scrollLeft = Math.max(0, centreLeft(Math.max(0, active))); update(); });
-})();
-</script>
-
-<script>
-/* Scroll-reveal: adds .anim-in to hidden-by-default elements as they enter view */
-(function () {
-  var singles = Array.prototype.slice.call(document.querySelectorAll('.promise-item, .value-item'));
-  var cards   = Array.prototype.slice.call(document.querySelectorAll('.plan-card'));
-  var cardHost = cards.length ? (cards[0].parentElement || null) : null;
-
-  function show(el) { el.classList.add('anim-in'); }
-  function showAll() { singles.forEach(show); cards.forEach(show); }
-
-  if (!('IntersectionObserver' in window)) { showAll(); return; }
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      if (e.target === cardHost) { cards.forEach(show); }
-      else { show(e.target); }
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  singles.forEach(function (el) { io.observe(el); });
-  if (cardHost) io.observe(cardHost);
-
-  /* Safety net: never leave content hidden if the observer misfires */
-  window.addEventListener('load', function () {
-    setTimeout(showAll, 2500);
-  });
 })();
 </script>
 </body>
