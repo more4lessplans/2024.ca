@@ -243,42 +243,24 @@
       text-align: center;
       position: relative;
       overflow: hidden;
+      background: #16161a;
     }
 
-    /* Hero background image — graceful: shows gradient if image is missing */
+    /* Hero background — dark base, soft radial glows and a repeating ring pattern */
     .hero-bg {
-      position: absolute; inset: 0;
-      background-image: url('/assets/img/gallery/m1.webp');
-      background-size: cover;
-      background-position: center 40%;
-      background-repeat: no-repeat;
-      z-index: 0;
+      position: absolute; inset: 0; z-index: 0;
+      background-color: #16161a;
+      background-image:
+        radial-gradient(ellipse 55% 50% at 50% 0%, rgba(215,60,89,0.34) 0%, rgba(215,60,89,0) 70%),
+        radial-gradient(ellipse 45% 45% at 8% 85%, rgba(92,98,140,0.28) 0%, rgba(92,98,140,0) 70%),
+        radial-gradient(ellipse 45% 45% at 92% 75%, rgba(215,60,89,0.14) 0%, rgba(215,60,89,0) 70%),
+        repeating-radial-gradient(circle at 50% -10%, transparent 0 79px, rgba(255,255,255,0.045) 79px 80px);
     }
-    /* Overlay: even dark tint + a soft vignette behind the text column,
-       so copy stays readable wherever the photo is bright */
     .hero-bg::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 70% at 50% 45%,
-          rgba(14,14,18,0.35) 0%,
-          rgba(14,14,18,0) 100%),
-        linear-gradient(180deg,
-          rgba(18,18,22,0.55) 0%,
-          rgba(18,18,22,0.50) 50%,
-          rgba(18,18,22,0.68) 100%);
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(22,22,26,0) 55%, rgba(22,22,26,0.85) 100%);
     }
 
-    .hero-bg {
-  position: absolute; inset: 0;
-  background-color: #16161a; /* Moves the fallback color here */
-  background-image: url('assets/img/gallery/m1.webp');
-  background-size: cover;
-  background-position: center 40%;
-  background-repeat: no-repeat;
-  z-index: 0;
-}
- 
     .hero-inner {
       max-width: 760px;
       margin: 0 auto;
@@ -708,6 +690,7 @@
     .plan-card.anim-in { opacity: 1; transform: translateY(0); }
     .plan-card:nth-child(2).anim-in { transition-delay: 0.1s; }
     .plan-card:nth-child(3).anim-in { transition-delay: 0.2s; }
+    .plan-card:nth-child(4).anim-in { transition-delay: 0.3s; }
     .plan-card:hover { transform: translateY(-6px); box-shadow: 0 28px 64px rgba(0,0,0,0.09); border-color: #d8d8de; }
 
     /* Featured (middle) card */
@@ -1107,7 +1090,7 @@
 
     .value-strip-inner, .faq-inner { max-width: 1120px; }
     .pricing { max-width: 1120px; }
-    .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .pricing-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 
     .plan-card {
       padding: 34px 30px 30px;
@@ -1489,6 +1472,164 @@
       .pricing { width: 85%; }
       .plan-card { padding: 20px 16px 18px; }
     }
+    /* ═══════════════════════════════════════════════════════════
+       HORIZONTAL DEVICE TRACK — one layout for phone and desktop
+       Scroll-snap row that bleeds to the screen edge, with a
+       two-way switch: On the Go (battery) / At Home (plug-in).
+    ═══════════════════════════════════════════════════════════ */
+    .device-switch { text-align: center; margin: 0 0 8px; }
+    .seg {
+      position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
+      padding: 4px; border-radius: var(--radius-full);
+      background: #ececf0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+    }
+    .seg-thumb {
+      position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
+      border-radius: var(--radius-full); background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform 0.5s var(--ease-out);
+    }
+    .seg[data-g="1"] .seg-thumb { transform: translateX(100%); }
+    .seg-btn {
+      position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-width: 138px; padding: 11px 22px; border: none; background: none; cursor: pointer;
+      font-family: 'Figtree', sans-serif; font-size: 0.86rem; font-weight: 600; letter-spacing: -0.005em;
+      color: var(--ink-3); border-radius: var(--radius-full); transition: color 0.3s ease;
+    }
+    .seg-btn svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .seg-btn.is-active { color: var(--ink); }
+    .seg-caption { margin: 14px 0 0; font-size: 0.82rem; color: var(--ink-3); min-height: 1.3em; transition: opacity 0.25s ease; }
+
+    .pricing-grid.is-track {
+      --track-gap: 20px;
+      --card-w: min(320px, 78vw);
+      position: relative; display: flex; align-items: stretch; gap: var(--track-gap);
+      margin: 0 calc(-1 * var(--gut, 24px)) -52px; padding: 28px var(--gut, 24px) 96px; /* room for card shadows */
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--gut, 24px);
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+      grid-template-columns: none; max-width: none; justify-content: flex-start;
+    }
+    .pricing-grid.is-track::-webkit-scrollbar { display: none; }
+    .pricing-grid.is-track:focus-visible { outline-offset: -4px; border-radius: 22px; }
+    .pricing-grid.is-track .plan-card {
+      display: flex; grid-row: auto; grid-template-rows: none; align-content: normal;
+      flex: 0 0 var(--card-w); scroll-snap-align: start;
+      opacity: 1; transform: none; cursor: default;
+    }
+    .pricing-grid.is-track .plan-card:hover { transform: translateY(-4px); }
+    .pricing-grid.is-track .plan-card .feature-list { flex: 1; }
+    .pricing-grid.is-track .plan-card .card-subtitle { min-height: 6em; }
+    /* quiet gap between the two groups */
+    .pricing-grid.is-track .plan-card:nth-child(3) { margin-left: clamp(8px, 2vw, 28px); }
+
+    @media (min-width: 641px) { .pricing-grid.is-track { --card-w: 340px; } }
+    @media (min-width: 1101px) {
+      .pricing-grid.is-track { --card-w: calc((100% - 2 * var(--track-gap)) / 3); }
+      .pricing-grid.is-track .plan-card { padding-top: 28px; }
+      .selector-controls { position: relative; z-index: 1; margin-top: 4px; gap: 14px; }
+      .sel-arrow.is-disabled { opacity: 0.3; pointer-events: none; }
+    }
+    @media (max-width: 400px) { .seg-btn { min-width: 118px; padding: 11px 14px; } }
+    @media (prefers-reduced-motion: reduce) { .pricing-grid.is-track { scroll-behavior: auto; } }
+    /* ─── Swipe cues (phone & tablet only) ─── */
+    .swipe-cue { display: none; }
+    @media (max-width: 1100px) {
+      .swipe-cue { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; }
+      .swipe-dot { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--ink-4); opacity: 0.6; transition: width 0.3s var(--ease-out), opacity 0.3s ease; }
+      .swipe-dot.is-active { width: 18px; background: var(--ink-2); opacity: 1; }
+      .swipe-hint { margin-left: 6px; font-size: 0.72rem; font-weight: 600; color: var(--ink-3); transition: opacity 0.4s ease; }
+      .swipe-cue.is-used .swipe-hint { opacity: 0; }
+      .pricing-grid.is-track.is-nudging .plan-card { animation: swipeNudge 1.2s var(--ease-in-out); }
+    }
+    @keyframes swipeNudge {
+      0%, 100% { transform: translateX(0); }
+      40%      { transform: translateX(-36px); }
+      70%      { transform: translateX(3px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .pricing-grid.is-track.is-nudging .plan-card { animation: none; } }
+
+    /* Soft charcoal shadow under the dark home cards, same shape as the Pro card's */
+    .pricing-grid.is-track .plan-card.featured { box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 20px 52px rgba(20,20,24,0.22); }
+    .pricing-grid.is-track .plan-card.featured:hover { box-shadow: 0 28px 64px rgba(20,20,24,0.28); }
+
+    /* ═══════════════════════════════════════════════════════════
+       RISK-FREE PROMISE — sits below the devices, above the FAQ
+    ═══════════════════════════════════════════════════════════ */
+    .promise { padding: 0 24px; margin: 0 auto 96px; }
+    .promise-inner { max-width: 1240px; margin: 0 auto; }
+    .promise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .promise-item {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 30px 28px 28px; position: relative; overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 14px 36px rgba(0,0,0,0.04);
+      opacity: 0; transform: translateY(16px);
+    }
+    .promise-item::before {
+      content: ''; position: absolute; top: -60px; right: -60px; width: 160px; height: 160px;
+      background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%); pointer-events: none;
+    }
+    .promise-item.anim-in { animation: revealUp 0.7s var(--ease-out) forwards; }
+    .promise-item:nth-child(2).anim-in { animation-delay: 0.1s; }
+    .promise-item:nth-child(3).anim-in { animation-delay: 0.2s; }
+    .promise-icon {
+      width: 40px; height: 40px; border-radius: 12px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--red-glow); border: 1px solid rgba(215,60,89,0.18);
+    }
+    .promise-icon svg { width: 18px; height: 18px; stroke: var(--red); stroke-width: 1.4; fill: none; }
+    .promise-title { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.045em; line-height: 1.1; color: var(--ink); margin-bottom: 10px; }
+    .promise-title span { color: var(--red); }
+    .promise-text { font-size: 0.84rem; line-height: 1.65; color: var(--ink-2); position: relative; }
+    .promise-text strong { color: var(--ink); font-weight: 700; }
+    @media (min-width: 721px) and (max-width: 960px) {
+      .promise-item { padding: 24px 20px; }
+      .promise-title { font-size: 1.3rem; }
+    }
+    @media (max-width: 720px) {
+      .promise { padding: 0 16px; margin-bottom: 72px; }
+      .promise-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin: 0 auto; gap: 14px; }
+      .promise-item { padding: 24px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .promise-item { opacity: 1; transform: none; }
+      .promise-item.anim-in { animation: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CENTRED SNAP — the selected device always sits in the middle
+       of the screen at full size; its neighbours are dimmed.
+    ═══════════════════════════════════════════════════════════ */
+    .pricing-grid.is-track {
+      --card-w: min(320px, 78vw);
+      padding-left: var(--side, 24px); padding-right: var(--side, 24px);
+      scroll-padding-inline: 0;
+      scroll-snap-type: x mandatory;
+    }
+    @media (min-width: 641px)  { .pricing-grid.is-track { --card-w: 350px; } }
+    @media (min-width: 1101px) { .pricing-grid.is-track { --card-w: 380px; } }
+    .pricing-grid.is-track .plan-card:nth-child(3) { margin-left: 0; }
+    .pricing-grid.is-track .plan-card {
+      scroll-snap-align: center; scroll-snap-stop: always;
+      opacity: 0.5; transform: scale(0.93); transform-origin: center 40%;
+      cursor: pointer;
+      transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out),
+                  box-shadow 0.45s var(--ease-out), border-color 0.3s ease;
+    }
+    .pricing-grid.is-track .plan-card:hover { opacity: 0.8; transform: scale(0.95); }
+    .pricing-grid.is-track .plan-card.is-active,
+    .pricing-grid.is-track .plan-card.is-active:hover { opacity: 1; transform: scale(1); cursor: default; }
+    .pricing-grid.is-track .plan-card.is-active { box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 28px 64px rgba(20,20,24,0.26); }
+    .pricing-grid.is-track .plan-card.pro.is-active { box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 28px 64px rgba(215,60,89,0.22); }
+    .pricing-grid.is-track .plan-card:not(.is-active) .btn-cta { pointer-events: none; }
+    .swipe-cue { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; }
+    .swipe-dot { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--ink-4); opacity: 0.6; transition: width 0.3s var(--ease-out), opacity 0.3s ease, background 0.3s ease; }
+    .swipe-dot.is-active { width: 18px; background: var(--ink-2); opacity: 1; }
+    @media (min-width: 1101px) { .swipe-hint { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .pricing-grid.is-track .plan-card { transition: none; } }
+
+    /* Spacing under the hero now that the value strip is gone */
+    .hero { margin-bottom: clamp(48px, 8vw, 80px); }
   </style>
 </head>
 <body>
@@ -1612,24 +1753,6 @@
   </div>
 </section>
 
-<!-- VALUE STRIP -->
-<div class="value-strip">
-  <div class="value-strip-inner">
-    <div class="value-item">
-      <div class="vi-number"><span>No</span> Limits</div>
-      <div class="vi-label"><strong>Full-Speed Freedom.</strong><br>No caps, no throttling, and no restrictions on how you use your internet.</div>
-    </div>
-    <div class="value-item">
-      <div class="vi-number"><span>No</span> Contract</div>
-      <div class="vi-label"><strong>Total Freedom.</strong><br>Month-to-month service. Keep it only as long as it works for you.</div>
-    </div>
-    <div class="value-item">
-      <div class="vi-number"><span>30-Day</span> Risk-Free</div>
-      <div class="vi-label"><strong>Try It Risk-Free.</strong><br>Try it for 30 days. Not for you? Send it back for a refund<a href="/terms" target="_blank" aria-label="Terms apply" style="color:inherit;text-decoration:none;opacity:0.6;">*</a></div>
-    </div>
-  </div>
-</div>
-
 <!-- PRICING -->
 <section class="pricing" id="pricing">
   <div class="section-eyebrow">Choose Your Device</div>
@@ -1649,7 +1772,193 @@
     </ul>
   </div>
 
-  <div class="pricing-grid">
+  <div class="device-switch">
+    <div class="seg" role="group" aria-label="Browse devices by use">
+      <span class="seg-thumb" aria-hidden="true"></span>
+      <button type="button" class="seg-btn is-active" data-g="0" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>At Home
+      </button>
+      <button type="button" class="seg-btn" data-g="1" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 17-7-4-7 4z"/></svg>On the Go
+      </button>
+    </div>
+    <p class="seg-caption" id="segCaption" aria-live="polite">Plug-in power. Built for the whole household.</p>
+    <div class="swipe-cue" id="swipeCue" aria-hidden="true"></div>
+  </div>
+
+  <div class="pricing-grid is-track" id="deviceTrack" tabindex="0" role="region" aria-label="Devices — scroll sideways to browse">
+
+    <!-- Card 2: Home & Office (Featured) -->
+    <div class="plan-card featured" id="card-home">
+      <div class="card-badges"><div class="card-badge ship">Free Shipping</div></div>
+      <div class="card-category">Mostly at Home?</div>
+      <div class="card-title">Home Hub</div>
+      <div class="card-subtitle">Whole home Wi-Fi with 5G where available. Plug it in and connect &mdash; simple, reliable internet for the home.</div>
+
+      <div class="card-device-row">
+        <div class="card-price-block">
+          <div class="price-label">Total Upfront Cost</div>
+          <div class="price-main">
+            <span class="price-currency">$</span>
+            <span class="price-number">249</span>
+          </div>
+          <div class="price-qualifier">+ applicable tax</div>
+        </div>
+        <img src="assets/img/products/FX3100.png" alt="Home Hub" class="card-device-img">
+      </div>
+
+      <div class="card-divider"></div>
+      <div class="included-label">You Own the Device + 1st Month Included</div>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Plug-In Power &mdash; Built to Stay On</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Wi-Fi 6 Connects Up to 64 Devices</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>5G Where Available, LTE Elsewhere</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>2 Gigabit Ethernet Ports for Wired Devices</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>External Antenna Ports for Weak-Signal Areas</span>
+        </li>
+      </ul>
+
+      <div class="included-label included-label-service">Unlimited Internet. Complete Freedom.</div>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Truly Unlimited Internet &mdash; No Caps, No Throttling</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Canada-Wide Coverage &mdash; Not Tied to One Address</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Month-to-Month &mdash; Cancel Anytime, Reactivate Later</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Setup in Minutes &mdash; No Installation Needed</span>
+        </li>
+      </ul>
+
+      <a href="/checkout/fx3100" class="btn-cta accent">
+        Order Home Hub &middot; $249
+        <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
+        </svg>
+      </a>
+
+      <div class="card-footer">
+        <div class="renewal-note">
+          <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 8a5.5 5.5 0 0 1 9.5-3.8"/>
+            <path d="M13.5 8a5.5 5.5 0 0 1-9.5 3.8"/>
+            <polyline points="9.5,1.5 11.5,4.2 8.5,4.8"/>
+            <polyline points="6.5,14.5 4.5,11.8 7.5,11.2"/>
+          </svg>
+          Renews at <strong>$110/mo</strong>&nbsp;after the first month
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Pro at Home -->
+    <div class="plan-card featured" id="card-enterprise">
+      <div class="card-badges"><div class="card-badge pro">Pro Series</div><div class="card-badge ship">Free Shipping</div></div>
+      <div class="card-category">Pro at Home?</div>
+      <div class="card-title">Home Hub Pro</div>
+      <div class="card-subtitle">Wi-Fi 7 and 5G where available, with backup battery &mdash; pro-level performance for the home.</div>
+
+      <div class="card-device-row">
+        <div class="card-price-block">
+          <div class="price-label">Total Upfront Cost</div>
+          <div class="price-main">
+            <span class="price-currency">$</span>
+            <span class="price-number">349</span>
+          </div>
+          <div class="price-qualifier">+ applicable tax</div>
+        </div>
+        <img src="assets/img/products/FX4200.png" alt="Home Hub Pro" class="card-device-img">
+      </div>
+
+      <div class="card-divider"></div>
+      <div class="included-label">You Own the Device + 1st Month Included</div>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Wi-Fi 7 Connects Up to 256 Devices</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Built-In Backup Battery for Power Outages</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>5G Where Available, LTE Elsewhere</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>2 &times; 2.5 Gigabit + 2 &times; 1 Gigabit Ethernet Ports</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>4 External Antenna Ports for Weak-Signal Areas</span>
+        </li>
+      </ul>
+
+      <div class="included-label included-label-service">Unlimited Internet. Complete Freedom.</div>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Truly Unlimited Internet &mdash; No Caps, No Throttling</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Canada-Wide Coverage &mdash; Not Tied to One Address</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Month-to-Month &mdash; Cancel Anytime, Reactivate Later</span>
+        </li>
+        <li class="feature-item">
+          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
+          <span>Setup in Minutes &mdash; No Installation Needed</span>
+        </li>
+      </ul>
+
+      <a href="/checkout/fx4200" class="btn-cta accent">
+        Order Home Hub Pro &middot; $349
+        <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
+        </svg>
+      </a>
+
+      <div class="card-footer">
+        <div class="renewal-note">
+          <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 8a5.5 5.5 0 0 1 9.5-3.8"/>
+            <path d="M13.5 8a5.5 5.5 0 0 1-9.5 3.8"/>
+            <polyline points="9.5,1.5 11.5,4.2 8.5,4.8"/>
+            <polyline points="6.5,14.5 4.5,11.8 7.5,11.2"/>
+          </svg>
+          Renews at <strong>$110/mo</strong>&nbsp;after the first month
+        </div>
+      </div>
+    </div>
 
     <!-- Card 1: Mobile Essential -->
     <div class="plan-card" id="card-mobile">
@@ -1667,7 +1976,7 @@
           </div>
           <div class="price-qualifier">+ applicable tax</div>
         </div>
-        <img src="assets/img/products/mr1100.png" alt="NETGEAR Nighthawk M1" class="card-device-img">
+        <img src="assets/img/products/mr1100.png" alt="Nighthawk M1" class="card-device-img">
       </div>
 
       <div class="card-divider"></div>
@@ -1717,94 +2026,8 @@
         </li>
       </ul>
 
-      <a href="/checkout/essential" class="btn-cta dark">
+      <a href="/checkout/mr1100" class="btn-cta dark">
         Order Nighthawk M1 &middot; $199
-        <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
-        </svg>
-      </a>
-
-      <div class="card-footer">
-        <div class="renewal-note">
-          <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2.5 8a5.5 5.5 0 0 1 9.5-3.8"/>
-            <path d="M13.5 8a5.5 5.5 0 0 1-9.5 3.8"/>
-            <polyline points="9.5,1.5 11.5,4.2 8.5,4.8"/>
-            <polyline points="6.5,14.5 4.5,11.8 7.5,11.2"/>
-          </svg>
-          Renews at <strong>$110/mo</strong>&nbsp;after the first month
-        </div>
-      </div>
-    </div>
-
-    <!-- Card 2: Home & Office (Featured) -->
-    <div class="plan-card featured" id="card-home">
-      <div class="card-badges"><div class="card-badge ship">Free Shipping</div></div>
-      <div class="card-category">Mostly at Home?</div>
-      <div class="card-title">Orbi</div>
-      <div class="card-subtitle">A faster modem, larger cellular antennas for better reliability, and a larger Wi-Fi range for a home.</div>
-
-      <div class="card-device-row">
-        <div class="card-price-block">
-          <div class="price-label">Total Upfront Cost</div>
-          <div class="price-main">
-            <span class="price-currency">$</span>
-            <span class="price-number">249</span>
-          </div>
-          <div class="price-qualifier">+ applicable tax</div>
-        </div>
-        <img src="assets/img/products/LBR20.png" alt="NETGEAR Orbi" class="card-device-img">
-      </div>
-
-      <div class="card-divider"></div>
-      <div class="included-label">You Own the Device + 1st Month Included</div>
-
-      <ul class="feature-list">
-        <li class="feature-item">
-          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
-          <span>Plug-In Power &mdash; Built to Stay On</span>
-        </li>
-        <li class="feature-item">
-          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
-          <span>Tri-Band Wi-Fi Covering Up to 2,000 sq ft</span>
-        </li>
-        <li class="feature-item">
-          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
-          <span>Connects Up to 64 Devices for the Whole Household</span>
-        </li>
-        <li class="feature-item">
-          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
-          <span>Larger Cellular Antennas + 2 External Antenna Ports</span>
-        </li>
-        <li class="feature-item">
-          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
-          <span>2 Gigabit Ethernet Ports for Wired Devices</span>
-        </li>
-      </ul>
-
-      <div class="included-label included-label-service">Unlimited Internet. Complete Freedom.</div>
-
-      <ul class="feature-list">
-        <li class="feature-item">
-          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
-          <span>Truly Unlimited Internet &mdash; No Caps, No Throttling</span>
-        </li>
-        <li class="feature-item">
-          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
-          <span>Canada-Wide Coverage &mdash; Not Tied to One Address</span>
-        </li>
-        <li class="feature-item">
-          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
-          <span>Month-to-Month &mdash; Cancel Anytime, Reactivate Later</span>
-        </li>
-        <li class="feature-item">
-          <div class="feat-check"><svg viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2"/></svg></div>
-          <span>Setup in Minutes &mdash; No Installation Needed</span>
-        </li>
-      </ul>
-
-      <a href="/checkout/home" class="btn-cta accent">
-        Order Orbi &middot; $249
         <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
           <line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
         </svg>
@@ -1839,7 +2062,7 @@
           </div>
           <div class="price-qualifier">+ applicable tax</div>
         </div>
-        <img src="assets/img/products/mr6110.png" alt="NETGEAR Nighthawk M6" class="card-device-img">
+        <img src="assets/img/products/mr6110.png" alt="Nighthawk M6" class="card-device-img">
       </div>
 
       <div class="card-divider"></div>
@@ -1893,7 +2116,7 @@
         </li>
       </ul>
 
-      <a href="/checkout/performance" class="btn-cta pro">
+      <a href="/checkout/mr6100" class="btn-cta pro">
         Order Nighthawk M6 &middot; $349
         <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round">
           <line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/>
@@ -1919,14 +2142,43 @@
     <button type="button" class="sel-arrow prev" id="selPrev" aria-label="Previous device">
       <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="14" y1="8" x2="3" y2="8"/><polyline points="7,4 3,8 7,12"/></svg>
     </button>
-    <div class="sel-tabs">
-      <button type="button" class="sel-tab" data-i="0">Nighthawk M1</button>
-      <button type="button" class="sel-tab" data-i="1">Orbi</button>
-      <button type="button" class="sel-tab" data-i="2">Nighthawk M6</button>
-    </div>
     <button type="button" class="sel-arrow next" id="selNext" aria-label="Next device">
       <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
     </button>
+  </div>
+</section>
+
+<!-- RISK-FREE PROMISE -->
+<section class="promise" id="promise" aria-label="Our promise">
+  <div class="promise-inner">
+    <div class="section-eyebrow">Buy With Confidence</div>
+    <div class="promise-grid">
+
+      <div class="promise-item">
+        <div class="promise-icon">
+          <svg viewBox="0 0 14 14" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13s5.5-2.8 5.5-7V3L7 1 1.5 3v3C1.5 10.2 7 13 7 13z"/><path d="M4.5 7.5 L6 9 L9.5 5.5"/></svg>
+        </div>
+        <div class="promise-title"><span>30-Day</span> Risk-Free</div>
+        <p class="promise-text"><strong>Try It Risk-Free.</strong> Try it for 30 days. Not for you? Send it back for a refund<a href="/terms" target="_blank" aria-label="Terms apply" style="color:inherit;text-decoration:none;opacity:0.6;">*</a></p>
+      </div>
+
+      <div class="promise-item">
+        <div class="promise-icon">
+          <svg viewBox="0 0 14 14" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="8" height="6" rx="1.5"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/><path d="M5.5 9.5 L8.5 9.5"/></svg>
+        </div>
+        <div class="promise-title"><span>No</span> Contract</div>
+        <p class="promise-text"><strong>Total Freedom.</strong> Month-to-month service. Keep it only as long as it works for you.</p>
+      </div>
+
+      <div class="promise-item">
+        <div class="promise-icon">
+          <svg viewBox="0 0 14 14" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5.5"/><path d="M4.5 7 L6.2 8.8 L9.5 5.5"/></svg>
+        </div>
+        <div class="promise-title"><span>You Own</span> the Device</div>
+        <p class="promise-text"><strong>Free Shipping.</strong> The device is yours to keep, and it ships free to your door.</p>
+      </div>
+
+    </div>
   </div>
 </section>
 
@@ -2004,7 +2256,7 @@
             <div class="accordion-toggle"></div>
           </button>
           <div class="accordion-body">
-            <p><strong>Choose by How You&rsquo;ll Use It.</strong> Mostly on the go? Pick the Nighthawk M1. Need pro-level speed and capacity on the go? Pick the Nighthawk M6. Mostly at home? Pick the Orbi. All three work anywhere service is available, but the one built for your use will perform best.</p>
+            <p><strong>Choose by How You&rsquo;ll Use It.</strong> Mostly on the go? Pick the Nighthawk M1. Need pro-level speed and capacity on the go? Pick the Nighthawk M6. Mostly at home? Pick the Home Hub. Want pro-level performance at home? Pick the Home Hub Pro. All four work anywhere service is available, but the one built for your use will perform best.</p>
           </div>
         </div>
       </div>
@@ -2047,7 +2299,7 @@
             <div class="accordion-toggle"></div>
           </button>
           <div class="accordion-body">
-            <p><strong>Yes.</strong> Your service isn&rsquo;t tied to a single address, and all three devices are fully portable. The Nighthawk M1 and M6 run on battery; the Orbi needs constant power, so you&rsquo;ll need an outlet wherever you set it up.</p>
+            <p><strong>Yes.</strong> Your service isn&rsquo;t tied to a single address, and all four devices are portable. The Nighthawk M1 and M6 run on battery; the Home Hub and Home Hub Pro are made to run plugged in, so you&rsquo;ll need an outlet wherever you set it up.</p>
           </div>
         </div>
 
@@ -2188,7 +2440,7 @@
     });
   }, { threshold: 0.12 });
 
-  document.querySelectorAll('.plan-card, .value-item').forEach(function (el) { io.observe(el); });
+  document.querySelectorAll('.plan-card, .promise-item').forEach(function (el) { io.observe(el); });
 
   /* Accordion */
   document.querySelectorAll('.accordion-header').forEach(function (btn) {
@@ -2658,57 +2910,120 @@
 })();
 </script>
 <script>
-/* Product selector — desktop carousel behaviour (stacked layout below 1101px is unchanged) */
+/* Device track — centred scroll-snap with an At Home / On the Go switch */
 (function () {
   'use strict';
-  var grid = document.querySelector('.pricing-grid');
-  if (!grid) return;
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.plan-card'));
-  var tabs  = Array.prototype.slice.call(document.querySelectorAll('.sel-tab'));
-  var mq    = window.matchMedia('(min-width: 1101px)');
-  var cur   = 0; /* start with the Nighthawk M1 highlighted */
+  var track = document.getElementById('deviceTrack');
+  if (!track) return;
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.plan-card'));
+  var seg   = document.querySelector('.seg');
+  var btns  = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  var cap   = document.getElementById('segCaption');
+  var prev  = document.getElementById('selPrev');
+  var next  = document.getElementById('selNext');
+  var FIRST_PORTABLE = 2; /* cards 0-1 are home, 2-3 are portable */
+  var captions = [
+    'Plug-in power. Built for the whole household.',
+    'Battery-powered and portable. Take your internet anywhere.'
+  ];
+  var group = 0, active = -1, ticking = false;
 
-  function render() {
-    cards.forEach(function (c, i) {
-      var d = (i - cur + 3) % 3;
-      var pos = d === 2 ? -1 : d;
-      c.style.setProperty('--pos', pos);
-      c.classList.toggle('is-selected', pos === 0);
-      var cta = c.querySelector('.btn-cta');
-      if (cta) cta.tabIndex = (pos === 0 || !mq.matches) ? 0 : -1;
-    });
-    tabs.forEach(function (t, i) {
-      t.classList.toggle('is-active', i === cur);
-      t.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
-    });
+  var cue = document.getElementById('swipeCue');
+  var dots = cards.map(function (c, i) {
+    var d = cue.appendChild(document.createElement('span'));
+    d.className = 'swipe-dot';
+    return d;
+  });
+  var hint = cue.appendChild(document.createElement('span'));
+  hint.className = 'swipe-hint';
+  hint.textContent = 'Swipe \u2192';
+
+  /* gutter lets the track bleed to the screen edge; side padding lets the first and last card reach the centre */
+  function layout() {
+    track.style.setProperty('--gut', Math.max(0, track.parentElement.getBoundingClientRect().left) + 'px');
+    track.style.setProperty('--side', Math.max(0, (track.clientWidth - cards[0].offsetWidth) / 2) + 'px');
   }
-  function go(n) { cur = (n + 3) % 3; render(); }
+  function centreLeft(i) { return cards[i].offsetLeft + cards[i].offsetWidth / 2 - track.clientWidth / 2; }
 
-  document.getElementById('selPrev').addEventListener('click', function () { go(cur - 1); });
-  document.getElementById('selNext').addEventListener('click', function () { go(cur + 1); });
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { go(parseInt(t.getAttribute('data-i'), 10)); });
-  });
+  function setGroup(g) {
+    if (g === group) return;
+    group = g;
+    seg.setAttribute('data-g', g);
+    btns.forEach(function (b, i) {
+      b.classList.toggle('is-active', i === g);
+      b.setAttribute('aria-pressed', i === g ? 'true' : 'false');
+    });
+    cap.style.opacity = 0;
+    setTimeout(function () { cap.textContent = captions[g]; cap.style.opacity = 1; }, 160);
+  }
 
-  /* Clicking a side card brings it to the centre instead of following its link */
-  grid.addEventListener('click', function (e) {
-    if (!mq.matches) return;
-    var c = e.target.closest('.plan-card');
-    if (c && !c.classList.contains('is-selected')) {
-      e.preventDefault();
-      go(cards.indexOf(c));
+  function setActive(i) {
+    if (i !== active) {
+      active = i;
+      cards.forEach(function (c, k) {
+        c.classList.toggle('is-active', k === i);
+        if (k === i) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      });
+      dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
+      setGroup(i >= FIRST_PORTABLE ? 1 : 0);
     }
-  }, true);
+    if (prev) prev.classList.toggle('is-disabled', i === 0);
+    if (next) next.classList.toggle('is-disabled', i === cards.length - 1);
+  }
 
-  document.getElementById('pricing').addEventListener('keydown', function (e) {
-    if (!mq.matches) return;
-    if (e.key === 'ArrowLeft')  { go(cur - 1); }
-    if (e.key === 'ArrowRight') { go(cur + 1); }
+  function update() {
+    ticking = false;
+    var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bestD = Infinity;
+    cards.forEach(function (c, i) {
+      var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    setActive(best);
+    if (track.scrollLeft > 20) cue.classList.add('is-used');
+  }
+
+  function goTo(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    track.scrollTo({ left: Math.max(0, centreLeft(i)), behavior: 'smooth' });
+  }
+
+  track.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    layout();
+    track.scrollLeft = Math.max(0, centreLeft(Math.max(0, active)));
+    update();
   });
 
-  if (mq.addEventListener) mq.addEventListener('change', render); else mq.addListener(render);
-  grid.classList.add('is-selector');
-  render();
+  /* tapping a side card centres it instead of opening it, so only the centred device can be ordered */
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function (e) {
+      if (c.classList.contains('is-active')) return;
+      e.preventDefault(); e.stopPropagation();
+      goTo(i);
+    }, true);
+  });
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = parseInt(b.getAttribute('data-g'), 10);
+      goTo(g === 0 ? 0 : FIRST_PORTABLE);
+    });
+  });
+  if (prev) prev.addEventListener('click', function () { goTo(active - 1); });
+  if (next) next.addEventListener('click', function () { goTo(active + 1); });
+
+  track.addEventListener('keydown', function (e) {
+    if (e.target !== track) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(active - 1); }
+  });
+
+  layout();
+  track.scrollLeft = Math.max(0, centreLeft(0));
+  update();
+  window.addEventListener('load', function () { layout(); track.scrollLeft = Math.max(0, centreLeft(Math.max(0, active))); update(); });
 })();
 </script>
 </body>
