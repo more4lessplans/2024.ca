@@ -1627,6 +1627,9 @@
     .field.valid .field-tick { opacity: 1; transform: scale(1); }
     .field.valid .field-tick polyline { stroke-dashoffset: 0; }
     .field.valid > input:not([readonly]) { padding-right: 42px; }
+    /* Province dropdown: tick sits just left of the chevron */
+    .field-tick.on-select { right: 38px; }
+    .field.valid > select { padding-right: 64px; }
 
     /* Email: two entries combine into one confirmed field */
     #fg-email > label {
@@ -2994,16 +2997,17 @@
     'f-first': nonEmpty, 'f-last': nonEmpty, 'f-phone': isPhone,
     'f-bill-street': streetWithCity('f-bill-city'), 'f-bill-city': nonEmpty, 'f-bill-postal': isPostal,
     'f-ship-street': streetWithCity('f-ship-city'), 'f-ship-city': nonEmpty, 'f-ship-postal': isPostal,
-    'f-card-name': nonEmpty
+    'f-card-name': nonEmpty,
+    'f-bill-province': nonEmpty, 'f-ship-province': nonEmpty
   };
   var FIELD_SEL = '.field input, .field select, .promo-row input';
 
   // One tick element per field (email's tick is driven by the confirm/merge logic instead)
   document.querySelectorAll('.field').forEach(function (f) {
-    var inp = f.querySelector('input:not([readonly])');
+    var inp = f.querySelector('input:not([readonly]), select');
     if (!inp || f.id === 'fg-email-confirm' || f.querySelector('.field-tick')) return;
     var t = document.createElement('span');
-    t.className = 'field-tick';
+    t.className = 'field-tick' + (inp.tagName === 'SELECT' ? ' on-select' : '');
     t.setAttribute('aria-hidden', 'true');
     t.innerHTML = TICK_SVG;
     f.appendChild(t);
@@ -3575,7 +3579,7 @@
                '<strong class="renewal-discounted">' + fmtMoney(discounted) + ' / month</strong>' + qualifier;
     var termsHtml = '<s style="opacity:0.45;margin-right:3px;">$' + RENEWAL_PRICE + '/month</s>' +
                     '<strong style="color:var(--green)">' + fmtMoney(discounted) + '/month</strong>';
-    var mobileHtml = '<s style="opacity:0.45;margin-right:3px;">$' + RENEWAL_PRICE + '/mo</s>' +
+    var mobileHtml = '<s style="color:var(--ink-on-dark-2);font-weight:500;margin-right:4px;text-decoration-thickness:1px;">$' + RENEWAL_PRICE + '/mo</s>' +
                      fmtMoney(discounted) + '/mo' + qualifier;
     var period = (durationType === 'limited_period') ? (window._couponPeriod || '') : '';
     var payHtml = '<strong class="rn-promo">' + fmtMoney(discounted) + '/mo</strong> <span class="rn-tax">+ tax' +
