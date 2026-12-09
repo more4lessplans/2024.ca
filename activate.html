@@ -218,7 +218,8 @@
             flex-direction: column;
             text-align: center;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             background: var(--bg-nav);
             transition: height 0.7s cubic-bezier(0.4, 0, 0.2, 1),
                         max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1);
@@ -262,7 +263,8 @@
             align-items: center;
             width: 100%;
             max-width: 820px;
-            padding: 60px 24px 70px;
+            padding: 48px 24px 56px;
+            margin: auto;
         }
 
         .hero-eyebrow {
@@ -316,7 +318,7 @@
         .hero-sub {
             font-size: 1.1rem;
             color: var(--on-dark-2);
-            margin-bottom: 56px;
+            margin-bottom: 20px;
             font-weight: 400;
             opacity: 0;
             animation: fadeUp 0.7s ease 0.3s forwards;
@@ -337,125 +339,187 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* ─── SERVICE CARDS ──────────────────────────────────────── */
-        .service-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            width: 100%;
-            max-width: 680px;
+        /* ─── SERVICE PICKER (horizontal scroll) ─────────────────── */
+        .picker {
+            --card: min(290px, 68vw);
+            width: calc(100% + 48px);
+            margin: 0 -24px;
             opacity: 0;
             animation: fadeUp 0.7s ease 0.4s forwards;
         }
 
-        .activate-hero.compact .service-grid {
-            margin-top: 36px;
+        .track {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            position: relative;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            padding: 26px calc(50% - var(--card) / 2) 34px;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+                    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
         }
+        .track::-webkit-scrollbar { display: none; }
 
         .service-card {
-            background: rgba(255,255,255,0.05);
-            border: 1.5px solid rgba(255,255,255,0.11);
-            border-radius: var(--card-radius);
-            padding: 44px 32px 38px;
+            flex: 0 0 var(--card);
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
+            font-family: inherit;
+            color: inherit;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-            transition:
-                border-color 0.28s ease,
-                background 0.28s ease,
-                box-shadow 0.28s ease,
-                transform 0.32s var(--spring),
-                opacity 0.32s ease;
+            padding: 26px 22px 24px;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.07);
+            background: linear-gradient(165deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 55%, rgba(255,255,255,0.035) 100%);
+            transform: scale(0.86);
+            opacity: 0.45;
+            transition: transform 0.45s var(--ease-out), opacity 0.45s ease, border-color 0.3s, box-shadow 0.45s;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .service-card::after {
+        .service-card::before {
             content: '';
             position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 2px;
-            background: var(--brand-red);
-            border-radius: 0 0 var(--card-radius) var(--card-radius);
-            transform: scaleX(0);
-            transition: transform 0.32s var(--ease-out);
+            top: 0; left: 14%; right: 14%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.40), transparent);
         }
 
-        .service-card:hover {
-            border-color: rgba(255,255,255,0.22);
-            background: rgba(255,255,255,0.08);
-            transform: translateY(-5px);
-            box-shadow: 0 18px 48px rgba(0,0,0,0.32);
+        .service-card.active {
+            transform: scale(1);
+            opacity: 1;
+            border-color: rgba(255,255,255,0.14);
+            box-shadow: 0 0 0 1px rgba(215,60,89,0.40), 0 16px 30px rgba(0,0,0,0.38), 0 0 44px rgba(215,60,89,0.12);
         }
 
-        .service-card:hover::after,
-        .service-card.selected::after { transform: scaleX(1); }
-
-        .service-card.selected {
-            border-color: var(--brand-red);
-            background: var(--brand-red-glow);
-            box-shadow: 0 0 0 4px var(--brand-red-glow), 0 18px 48px rgba(0,0,0,0.32);
-            transform: translateY(-5px);
-        }
-
-        .service-card.unselected {
-            opacity: 0.28;
-            transform: none;
-        }
-
-        .card-badge {
-            position: absolute;
-            top: 12px; right: 12px;
-            background: var(--brand-red);
-            color: #fff;
-            font-size: 0.62rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 3px 9px;
-            border-radius: var(--r-full);
-            opacity: 0;
-            transform: scale(0.75) translateY(-4px);
-            transition: opacity 0.28s ease, transform 0.28s var(--spring);
-        }
-
-        .service-card.selected .card-badge { opacity: 1; transform: scale(1) translateY(0); }
+        .service-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
         .card-icon-wrap {
-            height: 76px;
+            width: 100%;
+            height: 128px;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
+            background: radial-gradient(ellipse 60% 50% at 50% 55%, rgba(215,60,89,0.20), transparent 70%);
         }
 
-        .card-icon-wrap img {
-            max-height: 100%;
-            max-width: 78px;
-            width: auto;
-            object-fit: contain;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.35));
-            transition: transform 0.38s var(--spring);
+        .card-icon-wrap svg {
+            width: 68px;
+            height: 68px;
+            fill: none;
+            stroke: var(--on-dark);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            overflow: visible;
+            transition: transform 0.6s var(--ease-out);
         }
-
-        .service-card:hover .card-icon-wrap img,
-        .service-card.selected .card-icon-wrap img { transform: scale(1.06) translateY(-3px); }
+        .card-icon-wrap svg .accent { stroke: var(--brand-red); }
+        .card-icon-wrap svg .accent-fill { fill: var(--brand-red); stroke: none; }
+        .service-card.active .card-icon-wrap svg { transform: translateY(-3px) scale(1.05); }
 
         .card-title {
-            font-size: 1.15rem;
+            font-size: 1.3rem;
             font-weight: 800;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.03em;
             margin-bottom: 8px;
             color: var(--on-dark);
         }
 
         .card-desc {
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             color: var(--on-dark-3);
-            line-height: 1.6;
+            line-height: 1.55;
         }
+
+        .card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 16px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--brand-red);
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.4s ease, transform 0.4s var(--ease-out);
+        }
+        .card-cta svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+        .service-card.active .card-cta { opacity: 1; transform: none; }
+
+        .picker-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            position: relative;
+            z-index: 2;
+            margin-top: -14px;
+        }
+
+        .arrow {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, opacity 0.2s;
+        }
+        .arrow:hover { background: rgba(255,255,255,0.13); }
+        .arrow:disabled { opacity: 0.25; cursor: default; }
+        .arrow svg, .open-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+
+        .dots { display: flex; gap: 4px; }
+        .dot {
+            width: 18px; height: 24px;
+            background: none; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .dot::before {
+            content: '';
+            width: 7px; height: 7px;
+            border-radius: var(--r-full);
+            background: rgba(255,255,255,0.25);
+            transition: width 0.3s var(--ease-out), background 0.3s;
+        }
+        .dot[aria-current="true"] { width: 30px; }
+        .dot[aria-current="true"]::before { width: 22px; background: var(--brand-red); }
+
+        .open-btn {
+            margin-top: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: #fff;
+            border: none;
+            border-radius: var(--r-full);
+            padding: 16px 34px;
+            background: linear-gradient(180deg, #e0455f 0%, var(--brand-red) 55%, var(--brand-red-dark) 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 30px rgba(215,60,89,0.38);
+            transition: transform 0.28s var(--spring), filter 0.2s;
+        }
+        .open-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+        .open-btn svg { transition: transform 0.28s var(--spring); }
+        .open-btn:hover svg { transform: translateX(3px); }
+
+        .activate-hero.compact .picker { margin-top: 10px; }
+        .activate-hero.compact .open-btn { display: none; }
+        .activate-hero.compact .card-cta { display: none; }
 
         /* ─── DETAIL PANEL ───────────────────────────────────────── */
         .detail-wrap {
@@ -692,14 +756,19 @@
         }
 
         /* ─── RESPONSIVE ─────────────────────────────────────────── */
+        @media (max-height: 740px) {
+            .hero-eyebrow { display: none; }
+            .hero-headline { font-size: 2.3rem; }
+            .card-icon-wrap { height: 96px; margin-bottom: 10px; }
+            .card-icon-wrap svg { width: 56px; height: 56px; }
+            .open-btn { margin-top: 10px; padding: 13px 28px; }
+        }
+
         @media (max-width: 768px) {
             .nav-links-desktop { display: none; }
             .menu-trigger { display: block; }
 
-            .service-grid { gap: 12px; }
-            .service-card { padding: 30px 18px 26px; border-radius: 22px; }
-            .card-desc { display: none; }
-            .card-title { font-size: 1rem; }
+            .service-card { padding: 22px 18px 20px; border-radius: 24px; }
             .hero-headline { font-size: 2.4rem; }
 
             .cta-card {
@@ -756,29 +825,48 @@
         <h1 class="hero-headline" id="heroHeadline">What are we<br><em>activating</em> today?</h1>
         <p class="hero-sub" id="heroSub">Select your service type below to get started.</p>
 
-        <div class="service-grid">
+        <div class="picker" role="group" aria-label="Choose your service">
+            <div class="track" id="track">
 
-            <!-- Wireless Internet -->
-            <div class="service-card" id="card-wireless" onclick="selectService('wireless')">
-                <div class="card-badge">Selected</div>
-                <div class="card-icon-wrap">
-                    <img src="assets/img/router.png" alt="Wireless Internet">
-                </div>
-                <div class="card-title">Wireless Internet</div>
-                <div class="card-desc">Requires a device purchased from us &amp; an unactivated SIM card</div>
+                <!-- Wireless Internet -->
+                <button type="button" class="service-card" id="card-wireless" data-service="wireless" aria-label="Wireless Internet">
+                    <span class="card-icon-wrap">
+                        <svg viewBox="0 0 64 64" aria-hidden="true">
+                            <path d="M9 24a32 32 0 0 1 46 0"/>
+                            <path d="M17 33a21 21 0 0 1 30 0"/>
+                            <path class="accent" d="M25 42a10 10 0 0 1 14 0"/>
+                            <circle class="accent-fill" cx="32" cy="51" r="3.2"/>
+                        </svg>
+                    </span>
+                    <span class="card-title">Wireless Internet</span>
+                    <span class="card-desc">Requires a device purchased from us &amp; an unactivated SIM card</span>
+                    <span class="card-cta">Select <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+                </button>
+
+                <!-- Talk, Text & Data -->
+                <button type="button" class="service-card" id="card-talk" data-service="talk" aria-label="Talk, Text and Data">
+                    <span class="card-icon-wrap">
+                        <svg viewBox="0 0 64 64" aria-hidden="true">
+                            <path d="M14 12h36a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H30l-12 10V46h-4a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z"/>
+                            <circle class="accent-fill" cx="22" cy="29" r="2.8"/>
+                            <circle class="accent-fill" cx="32" cy="29" r="2.8"/>
+                            <circle class="accent-fill" cx="42" cy="29" r="2.8"/>
+                        </svg>
+                    </span>
+                    <span class="card-title">Talk, Text &amp; Data</span>
+                    <span class="card-desc">Unlimited everything — prepaid, no contracts. Requires a compatible phone.</span>
+                    <span class="card-cta">Select <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+                </button>
+
             </div>
-
-            <!-- Talk, Text & Data -->
-            <div class="service-card" id="card-talk" onclick="selectService('talk')">
-                <div class="card-badge">Selected</div>
-                <div class="card-icon-wrap">
-                    <img src="assets/img/sim.png" alt="Talk, Text & Data">
-                </div>
-                <div class="card-title">Talk, Text & Data</div>
-                <div class="card-desc">Unlimited everything — prepaid, no contracts. Requires a compatible phone.</div>
+            <div class="picker-nav">
+                <button type="button" class="arrow" id="prevBtn" aria-label="Previous service"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="10,3 5,8 10,13"/></svg></button>
+                <div class="dots" id="dots"></div>
+                <button type="button" class="arrow" id="nextBtn" aria-label="Next service"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></button>
             </div>
-
+            <button type="button" class="open-btn" id="openBtn">Continue <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></button>
         </div>
+
     </div>
 </section>
 
@@ -967,6 +1055,83 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
+    var selectedType = null;
+
+    /* ── Service picker (horizontal scroll) ─────────── */
+    var track = document.getElementById('track');
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.service-card'));
+    var keys  = cards.map(function (c) { return c.getAttribute('data-service'); });
+    var prev  = document.getElementById('prevBtn');
+    var next  = document.getElementById('nextBtn');
+    var hero  = document.getElementById('hero');
+    var current = -1, target = null, settle;
+
+    var dots = cards.map(function (card, i) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 'dot';
+        d.setAttribute('aria-label', 'Show ' + card.getAttribute('aria-label'));
+        d.addEventListener('click', function () { goTo(i, true); });
+        document.getElementById('dots').appendChild(d);
+        return d;
+    });
+
+    function setActive(i) {
+        var changed = i !== current;
+        current = i;
+        cards.forEach(function (c, n) {
+            c.classList.toggle('active', n === i);
+            if (n === i) dots[n].setAttribute('aria-current', 'true'); else dots[n].removeAttribute('aria-current');
+        });
+        prev.disabled = i === 0;
+        next.disabled = i === cards.length - 1;
+        // Once a service is open, swiping to the other one switches the details
+        if (changed && hero.classList.contains('compact') && selectedType !== keys[i]) {
+            selectService(keys[i]);
+        }
+    }
+
+    function goTo(i, smooth) {
+        i = Math.max(0, Math.min(cards.length - 1, i));
+        var c = cards[i];
+        target = smooth ? i : null;
+        setActive(i);
+        track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    function nearest() {
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, gap = Infinity;
+        cards.forEach(function (c, i) {
+            var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+            if (d < gap) { gap = d; best = i; }
+        });
+        return best;
+    }
+
+    track.addEventListener('scroll', function () {
+        clearTimeout(settle);
+        settle = setTimeout(function () { target = null; setActive(nearest()); }, 120);
+        if (target === null) setActive(nearest());
+    }, { passive: true });
+
+    cards.forEach(function (c, i) {
+        c.addEventListener('click', function () {
+            if (i === current) selectService(keys[i]); else goTo(i, true);
+        });
+    });
+    track.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        goTo(current + step, true);
+        cards[current].focus({ preventScroll: true });
+    });
+    prev.addEventListener('click', function () { goTo(current - 1, true); });
+    next.addEventListener('click', function () { goTo(current + 1, true); });
+    document.getElementById('openBtn').addEventListener('click', function () { selectService(keys[current]); });
+    window.addEventListener('resize', function () { goTo(current, false); });
+
+    goTo(0, false);
+
     window.selectService = function (type) {
 
         var c = content[type];
@@ -974,11 +1139,8 @@ document.addEventListener('DOMContentLoaded', function () {
         // Update activate button href
         document.getElementById('activateBtn').href = c.href;
 
-        // Update card states
-        document.getElementById('card-wireless').className =
-            'service-card' + (type === 'wireless' ? ' selected' : ' unselected');
-        document.getElementById('card-talk').className =
-            'service-card' + (type === 'talk' ? ' selected' : ' unselected');
+        var firstPick = !document.getElementById('hero').classList.contains('compact');
+        selectedType = type;
 
         // Collapse the hero
         document.getElementById('hero').classList.add('compact');
@@ -1009,8 +1171,8 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
 
-        // Scroll into view on mobile
-        if (window.innerWidth < 768) {
+        // Scroll into view on mobile (first pick only)
+        if (firstPick && window.innerWidth < 768) {
             setTimeout(function () {
                 wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 400);
