@@ -337,20 +337,18 @@
 
 
     /* ═══════════════ PROMISE ═══════════════ */
-    .promise { padding:0 0 clamp(48px,8vw,72px); text-align:center; }
-    .promise-title { font-size:clamp(1.5rem,4vw,2rem); font-weight:800; letter-spacing:-0.04em; line-height:1.1; margin-bottom:22px; }
-    .promise-grid { list-style:none; display:grid; gap:14px; max-width:976px; margin:0 auto; text-align:left; }
-    .promise-card {
-      display:flex; align-items:flex-start; gap:16px; padding:22px; background:var(--bg-card);
-      border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:0 1px 2px rgba(0,0,0,0.04), 0 16px 40px rgba(0,0,0,0.05);
-    }
-    .promise-card .how-icon { flex-shrink:0; }
-    .promise-card h3 { font-size:1.05rem; font-weight:800; letter-spacing:-0.025em; margin-bottom:4px; }
-    .promise-card p { font-size:0.88rem; color:var(--ink-3); line-height:1.55; }
-    .promise-fine { font-size:0.76rem; color:var(--ink-3); margin-top:16px; }
-    @media (min-width:800px) {
-      .promise-grid { grid-template-columns:repeat(3,1fr); gap:18px; }
-      .promise-card { flex-direction:column; align-items:center; text-align:center; padding:28px 24px; }
+    .promise { padding:clamp(24px,5vw,48px) 0 clamp(56px,9vw,88px); text-align:center; }
+    .promise-title { font-size:clamp(1.75rem,4vw,2.25rem); font-weight:700; letter-spacing:-0.035em; line-height:1.1; margin-bottom:32px; }
+    .promise-grid { list-style:none; max-width:976px; margin:0 auto; border-block:1px solid var(--border); }
+    .promise-card { padding:24px 12px; border:0 solid var(--border); }
+    .promise-card + .promise-card { border-top-width:1px; }
+    .promise-card h3 { font-size:1.05rem; font-weight:700; letter-spacing:-0.02em; margin-bottom:6px; }
+    .promise-card p { max-width:270px; margin:0 auto; font-size:0.86rem; color:var(--ink-3); line-height:1.55; }
+    .promise-fine { max-width:560px; margin:18px auto 0; font-size:0.74rem; color:var(--ink-3); line-height:1.5; }
+    @media (min-width:700px) {
+      .promise-grid { display:grid; grid-template-columns:repeat(3,1fr); padding:28px 0; }
+      .promise-card { padding:4px 24px; }
+      .promise-card + .promise-card { border-top-width:0; border-left-width:1px; }
     }
 
     /* ═══════════════ PRICING (single product) ═══════════════ */
@@ -733,58 +731,12 @@
 
     /* ═══════════════ PRICING INTRO + SHARED INCLUDES ═══════════════ */
     .pricing-intro .section-lead { max-width:660px; }
-    .shared-includes {
-      position:relative; max-width:976px; margin:0 auto clamp(26px,5vw,40px); padding:26px 22px 8px; overflow:hidden;
-      border:1px solid var(--border); border-radius:var(--radius-xl);
-      background:
-        radial-gradient(60% 140px at 50% 0%, rgba(215,60,89,0.06) 0%, rgba(215,60,89,0) 100%),
-        linear-gradient(180deg,#ffffff 0%,#fbfbfd 100%);
-      box-shadow:inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,0.04), 0 28px 60px -24px rgba(20,20,24,0.16);
-    }
-    /* fine accent line along the top edge */
-    .shared-includes::before {
-      content:''; position:absolute; top:0; left:50%; width:44%; max-width:320px; height:1px; transform:translateX(-50%);
-      background:linear-gradient(90deg, rgba(215,60,89,0), rgba(215,60,89,0.55), rgba(215,60,89,0)); pointer-events:none;
-    }
-    .shared-includes .eyebrow {
-      display:flex; align-items:center; justify-content:center; gap:14px; text-align:center; margin-bottom:6px;
-      font-size:0.68rem; letter-spacing:0.18em;
-    }
-    .shared-includes .eyebrow::before, .shared-includes .eyebrow::after {
-      content:''; flex:0 1 56px; height:1px;
-      background:linear-gradient(90deg, rgba(215,60,89,0), rgba(215,60,89,0.38));
-    }
-    .shared-includes .eyebrow::after { transform:scaleX(-1); }
-    @media (max-width:520px) {
-      .shared-includes .eyebrow { white-space:nowrap; gap:10px; font-size:0.62rem; letter-spacing:0.14em; }
-      .shared-includes .eyebrow::before, .shared-includes .eyebrow::after { flex:0 1 26px; }
-    }
-
-    .si-grid { list-style:none; display:grid; grid-template-columns:minmax(0,1fr); }
-    .si-item { position:relative; display:flex; align-items:center; gap:16px; padding:18px 4px; border-top:1px solid var(--border-soft); }
-    .si-item:first-child { border-top:none; }
-
-    .si-icon {
-      position:relative; flex-shrink:0; width:44px; height:44px; border-radius:50%;
-      display:flex; align-items:center; justify-content:center;
-      background:radial-gradient(circle at 30% 22%, #4d4e55 0%, #38393e 48%, #26272b 100%);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 2px rgba(20,20,24,0.20), 0 10px 22px -6px rgba(20,20,24,0.34);
-      transition:transform .6s var(--ease-premium, cubic-bezier(0.16,1,0.3,1)), box-shadow .6s var(--ease-premium, cubic-bezier(0.16,1,0.3,1));
-    }
-    .si-icon svg { width:19px; height:19px; stroke:#fff; stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round; }
-    /* tiny "included" tick on each icon */
-    .si-icon::after {
-      content:''; position:absolute; right:-3px; bottom:-3px; width:16px; height:16px; border-radius:50%;
-      box-shadow:0 0 0 2px #fff; pointer-events:none;
-      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%2316a05a'/%3E%3Cpath d='M4.6 8.3l2.2 2.2 4.6-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-    }
-    @media (hover:hover) and (pointer:fine) {
-      .si-item:hover .si-icon { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.18), 0 1px 2px rgba(20,20,24,0.20), 0 16px 28px -8px rgba(20,20,24,0.40); }
-    }
-
-    .si-text { display:block; min-width:0; }
-    .si-text strong { display:block; font-size:0.97rem; font-weight:700; color:var(--ink); letter-spacing:-0.02em; line-height:1.25; }
-    .si-text span { display:block; font-size:0.83rem; color:var(--ink-3); margin-top:3px; line-height:1.45; letter-spacing:-0.003em; }
+    .shared-includes { max-width:976px; margin:0 auto clamp(28px,5vw,40px); text-align:center; border-block:1px solid var(--border); padding:22px 0; }
+    .si-head { font-size:0.8rem; font-weight:500; color:var(--ink-3); margin-bottom:18px; }
+    .si-grid { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:20px; }
+    .si-item { padding:0 10px; }
+    .si-text strong { display:block; font-size:0.95rem; font-weight:700; color:var(--ink); letter-spacing:-0.02em; line-height:1.3; }
+    .si-text span { display:block; font-size:0.8rem; color:var(--ink-3); margin-top:4px; line-height:1.45; }
 
     /* entrance (only when JS has marked the block for reveal) */
     .js .shared-includes.rv .si-item { opacity:0; transform:translateY(10px); transition:opacity .8s cubic-bezier(0.16,1,0.3,1), transform .8s cubic-bezier(0.16,1,0.3,1); }
@@ -794,30 +746,10 @@
     .js .shared-includes.rv.in .si-item:nth-child(3) { transition-delay:.26s; }
     .js .shared-includes.rv.in .si-item:nth-child(4) { transition-delay:.33s; }
 
-    @media (min-width:700px) {
-      .shared-includes { padding:30px 36px 10px; }
-      .si-grid { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:0; }
-      .si-item { padding:20px 0; }
-      .si-item:nth-child(2) { border-top:none; }
-      .si-item:nth-child(even) { padding-left:36px; }
-      .si-item:nth-child(odd) { padding-right:36px; }
-      .si-item:nth-child(even)::before {
-        content:''; position:absolute; left:0; top:18px; bottom:18px; width:1px;
-        background:linear-gradient(180deg, rgba(0,0,0,0), var(--border) 30%, var(--border) 70%, rgba(0,0,0,0));
-      }
-    }
-    @media (min-width:980px) {
-      .shared-includes { padding:32px 12px 34px; }
-      .shared-includes .eyebrow { margin-bottom:26px; }
+    @media (min-width:860px) {
       .si-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
-      .si-item { flex-direction:column; align-items:flex-start; gap:16px; padding:6px 28px; border-top:none !important; }
-      .si-item:nth-child(odd), .si-item:nth-child(even) { padding-left:28px; padding-right:28px; }
-      .si-item + .si-item::before {
-        content:''; position:absolute; left:0; top:4px; bottom:4px; width:1px;
-        background:linear-gradient(180deg, rgba(0,0,0,0), var(--border) 25%, var(--border) 75%, rgba(0,0,0,0));
-      }
-      .si-icon { width:48px; height:48px; }
-      .si-icon svg { width:21px; height:21px; }
+      .si-item { padding:0 20px; }
+      .si-item + .si-item { border-left:1px solid var(--border); }
     }
 
     /* ═══════════════ DEVICE SWITCH (mobile only) ═══════════════ */
@@ -987,8 +919,9 @@
     .device-features { padding-top:8px; padding-bottom:14px; border-top:1px solid var(--hairline); }
     .device .feature-item { padding:13px 0; font-size:0.9rem; border-bottom:1px solid rgba(255,255,255,0.06); }
     .device .feature-item:last-child { border-bottom:none; }
-    .device .feat-check { width:16px; height:16px; margin-top:2px; background:transparent; border:1px solid rgba(95,214,155,0.45); }
-    .device .feat-check svg { width:8px; height:8px; stroke:#5fd69b; }
+    .device .feat-check { width:16px; height:16px; margin-top:2px; background:none; border:0; border-radius:0; }
+    .device .feat-check svg { width:11px; height:11px; stroke:#ff8aa0; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+    .device .feature-item strong { font-weight:500; color:inherit; }
     .js .device .feature-item {
       opacity:0; transform:translateY(8px);
       transition:opacity .7s var(--ease-premium), transform .7s var(--ease-premium);
@@ -1184,12 +1117,12 @@
     </div>
 
 <div class="shared-includes">
-  <div class="eyebrow">Included With Every Device</div>
+  <div class="si-head">Included with every device</div>
   <ul class="si-grid">
-    <li class="si-item"><span class="si-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12c-1.6-2.2-3-3.5-4.8-3.5a3.5 3.5 0 0 0 0 7C9 15.5 10.4 14.2 12 12z"/><path d="M12 12c1.6 2.2 3 3.5 4.8 3.5a3.5 3.5 0 0 0 0-7C15 8.5 13.6 9.8 12 12z"/></svg></span><span class="si-text"><strong>Unlimited Data</strong><span>No caps or throttling</span></span></li>
-    <li class="si-item"><span class="si-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><span class="si-text"><strong>Works Across Canada</strong><span>Use it wherever major cell service is available</span></span></li>
-    <li class="si-item"><span class="si-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 0-13-5.1L4.5 9"/><path d="M4.5 4.5V9H9"/><path d="M4.5 12a7.5 7.5 0 0 0 13 5.1l2-2.1"/><path d="M19.5 19.5V15H15"/></svg></span><span class="si-text"><strong>Month to Month</strong><span>No contract. Cancel anytime.</span></span></li>
-    <li class="si-item"><span class="si-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></span><span class="si-text"><strong>Ready Out of the Box</strong><span>Free shipping and activation. No installer needed.</span></span></li>
+    <li class="si-item"><span class="si-text"><strong>Unlimited Data</strong><span>No caps or throttling</span></span></li>
+    <li class="si-item"><span class="si-text"><strong>Works Across Canada</strong><span>Use it wherever major cell service is available</span></span></li>
+    <li class="si-item"><span class="si-text"><strong>Month to Month</strong><span>No contract. Cancel anytime.</span></span></li>
+    <li class="si-item"><span class="si-text"><strong>Ready Out of the Box</strong><span>Free shipping and activation. No installer needed.</span></span></li>
   </ul>
 </div>
 
@@ -1277,15 +1210,12 @@
     <h2 class="promise-title" id="promise-title">Try It for 30 Days.</h2>
     <ul class="promise-grid">
       <li class="promise-card">
-        <span class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.5"/></svg></span>
         <div><h3>30-Day Refund</h3><p>Cancel within 30 days for a refund of your monthly service fee.</p></div>
       </li>
       <li class="promise-card">
-        <span class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg></span>
         <div><h3>Month to Month</h3><p>No contract. Cancel anytime in your customer portal, with no cancellation fees.</p></div>
       </li>
       <li class="promise-card">
-        <span class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5"/><path d="M12 12v9"/></svg></span>
         <div><h3>Device Included</h3><p>Device rental, shipping and activation are included. No hardware purchase required.</p></div>
       </li>
     </ul>
@@ -1396,7 +1326,7 @@
 
           <div class="crp-speed-fields">
             <input type="text"  id="speedName"  placeholder="Your full name" autocomplete="name">
-            <input type="tel"   id="speedPhone" placeholder="Phone number (10 digits)" autocomplete="tel" inputmode="numeric">
+            <input type="tel"   id="speedPhone" placeholder="Phone number (10 digits)" autocomplete="tel" inputmode="tel">
           </div>
           <div class="crp-speed-error" id="crpSpeedError">Please enter your name and a valid 10-digit phone number.</div>
           <button type="submit" class="crp-speed-submit" id="crpSpeedSubmit">Request Speed Estimate</button>
@@ -1744,6 +1674,8 @@
     var name  = speedNameEl.value.trim();
     var phone = speedPhoneEl.value.trim();
     var phoneDigits = phone.replace(/\D/g, '');
+    /* autofill often adds the +1 country code: drop it before validating */
+    if (phoneDigits.length === 11 && phoneDigits.charAt(0) === '1') phoneDigits = phoneDigits.slice(1);
 
     if (!name || phoneDigits.length !== 10) {
       speedError.style.display = 'block';
