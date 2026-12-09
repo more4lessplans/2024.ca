@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://maps.googleapis.com">
+  <link rel="preload" as="image" href="banner.webp" type="image/webp" fetchpriority="high">
 
   <!-- 3. SEO Title & Description -->
   <title>Wireless Internet | High-Speed LTE & 5G Internet Across Canada</title>
@@ -246,19 +247,92 @@
       background: #16161a;
     }
 
-    /* Hero background — dark base, soft radial glows and a repeating ring pattern */
+    /* ─── Hero background ───────────────────────────────────────
+       Layer stack (bottom → top), all inside .hero-bg:
+         ::before      photo (banner.webp) with a one-time settle zoom
+         .hero-scrim   tonal grade: brand glow at the signal source,
+                       legibility pool behind the copy, vignette, bottom fade
+         .hero-waves   SVG radio field: masked concentric rings, dashed
+                       "telemetry" rings, three broadcast pulses
+         ::after       dot grid + film grain to kill gradient banding
+       Signal source sits just above the top edge, centered.
+    ──────────────────────────────────────────────────────────── */
     .hero-bg {
+      --hw-src-x: 50%;
+      --hw-src-y: -8%;
       position: absolute; inset: 0; z-index: 0;
-      background-color: #16161a;
-      background-image:
-        radial-gradient(ellipse 55% 50% at 50% 0%, rgba(215,60,89,0.34) 0%, rgba(215,60,89,0) 70%),
-        radial-gradient(ellipse 45% 45% at 8% 85%, rgba(92,98,140,0.28) 0%, rgba(92,98,140,0) 70%),
-        radial-gradient(ellipse 45% 45% at 92% 75%, rgba(215,60,89,0.14) 0%, rgba(215,60,89,0) 70%),
-        repeating-radial-gradient(circle at 50% -10%, transparent 0 79px, rgba(255,255,255,0.045) 79px 80px);
+      overflow: hidden;
+      background-color: #121216;
+      isolation: isolate;
+      contain: paint;
     }
     .hero-bg::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(22,22,26,0) 55%, rgba(22,22,26,0.85) 100%);
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: #121216 url('banner.webp') center / cover no-repeat;
+      transform: scale(1.06);
+      animation: heroSettle 2.4s var(--ease-out) forwards;
+      will-change: transform;
+    }
+    @keyframes heroSettle { to { transform: scale(1); } }
+
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        /* brand-tinted glow at the transmitter */
+        radial-gradient(ellipse 55% 38% at var(--hw-src-x) var(--hw-src-y), rgba(215,60,89,0.30) 0%, rgba(215,60,89,0.08) 45%, transparent 72%),
+        /* soft legibility pool behind headline + checker */
+        radial-gradient(ellipse 62% 48% at 50% 46%, rgba(10,10,14,0.52) 0%, rgba(10,10,14,0.18) 55%, transparent 78%),
+        /* edge vignette */
+        radial-gradient(ellipse 120% 95% at 50% 45%, transparent 52%, rgba(6,6,9,0.62) 100%),
+        /* vertical grade, resolving to the section colour */
+        linear-gradient(180deg, rgba(14,14,18,0.72) 0%, rgba(14,14,18,0.30) 28%, rgba(14,14,18,0.42) 48%, rgba(16,16,20,0.68) 64%, rgba(18,18,22,0.90) 78%, #16161a 90%, #16161a 100%);
+    }
+
+    .hero-waves {
+      position: absolute; inset: 0; z-index: 2;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .hero-waves .hw-ring   { stroke: #fff; stroke-opacity: 0.11; stroke-width: 1; }
+    .hero-waves .hw-dash   { stroke: #fff; stroke-opacity: 0.20; stroke-width: 1; stroke-dasharray: 1 7; stroke-linecap: round; }
+    .hero-waves .hw-accent { stroke: var(--red); stroke-opacity: 0.32; stroke-width: 1.25; stroke-dasharray: 64 18 4 18; }
+    .hero-waves .hw-pulse {
+      stroke: #fff; stroke-width: 1.5;
+      transform-box: view-box;
+      transform-origin: 720px -72px;
+      transform: scale(0.08);
+      opacity: 0;
+      animation: hwPulse 7.5s cubic-bezier(0.25, 0.6, 0.3, 1) infinite;
+    }
+    .hero-waves .hw-pulse:nth-of-type(2) { animation-delay: 2.5s; stroke: var(--red); }
+    .hero-waves .hw-pulse:nth-of-type(3) { animation-delay: 5s; }
+    @keyframes hwPulse {
+      0%   { transform: scale(0.08); opacity: 0; }
+      8%   { opacity: 0.55; }
+      100% { transform: scale(1);    opacity: 0; }
+    }
+
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0; z-index: 3;
+      pointer-events: none;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        radial-gradient(circle, rgba(255,255,255,0.075) 1px, transparent 1.4px);
+      background-size: 160px 160px, 24px 24px;
+      opacity: 0.55;
+      mix-blend-mode: overlay;
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at var(--hw-src-x) 20%, #000 0%, rgba(0,0,0,0.35) 60%, transparent 100%);
+              mask-image: radial-gradient(ellipse 75% 70% at var(--hw-src-x) 20%, #000 0%, rgba(0,0,0,0.35) 60%, transparent 100%);
+    }
+
+    @media (max-width: 640px) {
+      .hero-waves .hw-dash { stroke-opacity: 0.14; }
+      .hero-bg::after { opacity: 0.4; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg::before { animation: none; transform: none; }
+      .hero-waves .hw-pulse { animation: none; display: none; }
     }
 
     .hero-inner {
@@ -1661,7 +1735,41 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg" role="presentation" aria-hidden="true"></div>
+  <div class="hero-bg" role="presentation" aria-hidden="true">
+    <div class="hero-scrim"></div>
+    <!-- Radio field: source at (720,-72) in a 1440×900 box; "slice" keeps it top-centred at every width -->
+    <svg class="hero-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" focusable="false">
+      <defs>
+        <radialGradient id="hwFade" cx="720" cy="-72" r="1050" gradientUnits="userSpaceOnUse">
+          <stop offset="0"    stop-color="#fff" stop-opacity="1"/>
+          <stop offset="0.35" stop-color="#fff" stop-opacity="0.75"/>
+          <stop offset="0.7"  stop-color="#fff" stop-opacity="0.22"/>
+          <stop offset="1"    stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="hwMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
+          <rect width="1440" height="900" fill="url(#hwFade)"/>
+        </mask>
+      </defs>
+      <g fill="none" mask="url(#hwMask)">
+        <circle class="hw-ring" cx="720" cy="-72" r="150"/>
+        <circle class="hw-ring" cx="720" cy="-72" r="235"/>
+        <circle class="hw-dash" cx="720" cy="-72" r="285"/>
+        <circle class="hw-ring" cx="720" cy="-72" r="330"/>
+        <circle class="hw-accent" cx="720" cy="-72" r="410"/>
+        <circle class="hw-ring" cx="720" cy="-72" r="500"/>
+        <circle class="hw-dash" cx="720" cy="-72" r="565"/>
+        <circle class="hw-ring" cx="720" cy="-72" r="640"/>
+        <circle class="hw-ring" cx="720" cy="-72" r="790"/>
+        <circle class="hw-dash" cx="720" cy="-72" r="870"/>
+        <circle class="hw-ring" cx="720" cy="-72" r="950"/>
+      </g>
+      <g fill="none" mask="url(#hwMask)">
+        <circle class="hw-pulse" cx="720" cy="-72" r="1000" vector-effect="non-scaling-stroke"/>
+        <circle class="hw-pulse" cx="720" cy="-72" r="1000" vector-effect="non-scaling-stroke"/>
+        <circle class="hw-pulse" cx="720" cy="-72" r="1000" vector-effect="non-scaling-stroke"/>
+      </g>
+    </svg>
+  </div>
   <div class="hero-inner">
     <div class="hero-badge">
       <span class="hero-badge-dot"></span>
