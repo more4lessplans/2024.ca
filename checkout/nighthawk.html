@@ -3177,7 +3177,9 @@
           showDiscountRow('Promo: ' + code, '−$' + rawDiscount.toFixed(2) + ' on device');
           resetRenewalPrice();
         } else if (targetsPlan && !targetsDevice) {
-          showDiscountRow('Promo: ' + code, '−$' + rawDiscount.toFixed(2) + '/mo on renewal');
+          // Plan discount also applies to today's first month
+          discountAmount = Math.min(rawDiscount, BASE_PRICE);
+          showDiscountRow('Promo: ' + code, '−$' + rawDiscount.toFixed(2) + (durationType === 'one_time' ? '' : '/mo'));
           updateRenewalPrice('fixed_amount', rawDiscount, durationType);
         } else {
           discountAmount = rawDiscount;
@@ -3192,7 +3194,9 @@
           resetRenewalPrice();
         } else if (targetsPlan && !targetsDevice) {
           var renewalDiscount = (RENEWAL_PRICE * pct) / 100;
-          showDiscountRow('Promo: ' + code + ' (' + pct + '% off renewal)', '−$' + renewalDiscount.toFixed(2) + '/mo');
+          // Plan discount also applies to today's first month
+          discountAmount = (BASE_PRICE * pct) / 100;
+          showDiscountRow('Promo: ' + code + ' (' + pct + '% off)', '−$' + renewalDiscount.toFixed(2) + (durationType === 'one_time' ? '' : '/mo'));
           updateRenewalPrice('percentage', pct, durationType);
         } else {
           discountAmount = (BASE_PRICE * pct) / 100;
