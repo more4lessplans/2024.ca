@@ -3489,7 +3489,7 @@
     fetch('/api/validate-coupon', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ coupon_id: code, plan_id: CB_PLAN_ID })
+      body: JSON.stringify({ coupon_id: code, plan_id: CB_PLAN_ID, addon_ids: [DEVICE_ADDON_ID] })
     })
     .then(function (res) { return res.json(); })
     .then(function (data) {
