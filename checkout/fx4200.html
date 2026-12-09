@@ -956,7 +956,7 @@
     .pay-summary-tax { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--ink-2); padding: 3px 0; }
     .mini-renewal {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 5px;
       margin-top: 9px;
       font-size: 0.71rem;
@@ -964,7 +964,14 @@
       padding-top: 9px;
       border-top: 1px solid var(--border-soft);
     }
-    .mini-renewal svg { width: 10px; height: 10px; stroke: currentColor; stroke-width: 1.8; fill: none; flex-shrink: 0; }
+    .mini-renewal svg { width: 10px; height: 10px; stroke: currentColor; stroke-width: 1.8; fill: none; flex-shrink: 0; margin-top: 3px; }
+    .mini-renewal .rn-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .mini-renewal .rn-line { font-size: 0.8rem; color: var(--ink-2); line-height: 1.4; }
+    .mini-renewal .rn-line strong { font-weight: 700; color: var(--ink); }
+    .mini-renewal .rn-line .rn-promo { color: var(--green); }
+    .mini-renewal .rn-line .rn-tax { font-size: 0.72rem; color: var(--ink-3); font-weight: 400; }
+    .mini-renewal .rn-fine { font-size: 0.71rem; color: var(--ink-3); line-height: 1.4; }
+    .mini-renewal .rn-fine s { opacity: 0.6; }
 
     /* ═══════════════════════════════════════════════════════════════
        RIGHT PANEL — DARK ORDER SUMMARY
@@ -1876,7 +1883,7 @@
 
             <div class="field" id="fg-phone">
               <label for="f-phone">Phone Number</label>
-              <input type="tel" id="f-phone" placeholder="(416) 555-0123" autocomplete="tel">
+              <input type="tel" id="f-phone" name="phone" placeholder="1 (416) 222 2222" autocomplete="tel" inputmode="tel">
               <div class="field-err">Please enter a valid 10-digit Canadian phone number.</div>
             </div>
           </div>
@@ -1920,26 +1927,26 @@
             <div class="field-row">
               <div class="field" id="fg-bill-city">
                 <label for="f-bill-city">City</label>
-                <input type="text" id="f-bill-city" placeholder="Toronto">
+                <input type="text" id="f-bill-city" placeholder="Toronto" autocomplete="billing address-level2">
                 <div class="field-err">Required.</div>
               </div>
               <div class="field" id="fg-bill-province">
                 <label for="f-bill-province">Province</label>
-                <select id="f-bill-province">
+                <select id="f-bill-province" name="billing_province" autocomplete="billing address-level1">
                   <option value="">Select…</option>
-                  <option value="AB">AB — Alberta</option>
-                  <option value="BC">BC — British Columbia</option>
-                  <option value="MB">MB — Manitoba</option>
-                  <option value="NB">NB — New Brunswick</option>
-                  <option value="NL">NL — Newfoundland &amp; Labrador</option>
-                  <option value="NS">NS — Nova Scotia</option>
-                  <option value="NT">NT — Northwest Territories</option>
-                  <option value="NU">NU — Nunavut</option>
-                  <option value="ON">ON — Ontario</option>
-                  <option value="PE">PE — Prince Edward Island</option>
-                  <option value="QC">QC — Quebec</option>
-                  <option value="SK">SK — Saskatchewan</option>
-                  <option value="YT">YT — Yukon</option>
+                  <option value="AB">Alberta</option>
+                  <option value="BC">British Columbia</option>
+                  <option value="MB">Manitoba</option>
+                  <option value="NB">New Brunswick</option>
+                  <option value="NL">Newfoundland and Labrador</option>
+                  <option value="NS">Nova Scotia</option>
+                  <option value="NT">Northwest Territories</option>
+                  <option value="NU">Nunavut</option>
+                  <option value="ON">Ontario</option>
+                  <option value="PE">Prince Edward Island</option>
+                  <option value="QC">Quebec</option>
+                  <option value="SK">Saskatchewan</option>
+                  <option value="YT">Yukon</option>
                 </select>
                 <div class="field-err">Required.</div>
               </div>
@@ -1947,7 +1954,7 @@
             <div class="field-row">
               <div class="field" id="fg-bill-postal">
                 <label for="f-bill-postal">Postal Code</label>
-                <input type="text" id="f-bill-postal" placeholder="M5V 2T6" maxlength="7">
+                <input type="text" id="f-bill-postal" placeholder="M5V 2T6" maxlength="10" autocomplete="billing postal-code">
                 <div class="field-err">Enter a valid Canadian postal code (e.g. M5V 2T6).</div>
               </div>
               <div class="field">
@@ -1979,26 +1986,26 @@
               <div class="field-row">
                 <div class="field" id="fg-ship-city">
                   <label for="f-ship-city">City</label>
-                  <input type="text" id="f-ship-city" placeholder="Toronto">
+                  <input type="text" id="f-ship-city" placeholder="Toronto" autocomplete="shipping address-level2">
                   <div class="field-err">Required.</div>
                 </div>
                 <div class="field" id="fg-ship-province">
                   <label for="f-ship-province">Province</label>
-                  <select id="f-ship-province">
+                  <select id="f-ship-province" name="shipping_province" autocomplete="shipping address-level1">
                     <option value="">Select…</option>
-                    <option value="AB">AB — Alberta</option>
-                    <option value="BC">BC — British Columbia</option>
-                    <option value="MB">MB — Manitoba</option>
-                    <option value="NB">NB — New Brunswick</option>
-                    <option value="NL">NL — Newfoundland &amp; Labrador</option>
-                    <option value="NS">NS — Nova Scotia</option>
-                    <option value="NT">NT — Northwest Territories</option>
-                    <option value="NU">NU — Nunavut</option>
-                    <option value="ON">ON — Ontario</option>
-                    <option value="PE">PE — Prince Edward Island</option>
-                    <option value="QC">QC — Quebec</option>
-                    <option value="SK">SK — Saskatchewan</option>
-                    <option value="YT">YT — Yukon</option>
+                    <option value="AB">Alberta</option>
+                    <option value="BC">British Columbia</option>
+                    <option value="MB">Manitoba</option>
+                    <option value="NB">New Brunswick</option>
+                    <option value="NL">Newfoundland and Labrador</option>
+                    <option value="NS">Nova Scotia</option>
+                    <option value="NT">Northwest Territories</option>
+                    <option value="NU">Nunavut</option>
+                    <option value="ON">Ontario</option>
+                    <option value="PE">Prince Edward Island</option>
+                    <option value="QC">Quebec</option>
+                    <option value="SK">Saskatchewan</option>
+                    <option value="YT">Yukon</option>
                   </select>
                   <div class="field-err">Required.</div>
                 </div>
@@ -2006,7 +2013,7 @@
               <div class="field-row">
                 <div class="field" id="fg-ship-postal">
                   <label for="f-ship-postal">Postal Code</label>
-                  <input type="text" id="f-ship-postal" placeholder="M5V 2T6" maxlength="7">
+                  <input type="text" id="f-ship-postal" placeholder="M5V 2T6" maxlength="10" autocomplete="shipping postal-code">
                   <div class="field-err">Enter a valid Canadian postal code (e.g. M5V 2T6).</div>
                 </div>
                 <div class="field">
@@ -2149,7 +2156,10 @@
                   <polyline points="9.5,1.5 11.5,4.2 8.5,4.8"/>
                   <polyline points="6.5,14.5 4.5,11.8 7.5,11.2"/>
                 </svg>
-                Then <span id="renewal-price-pay" style="margin:0 3px;font-weight:600;color:var(--ink-2)">$110 / month</span><span class="price-tax-note">&nbsp;+ tax</span> — no contract, cancel anytime.
+                <div class="rn-body">
+                  <div class="rn-line">Then <span id="renewal-price-pay"><strong>$110/mo</strong> <span class="rn-tax">+ tax</span></span></div>
+                  <div class="rn-fine" id="renewal-fine">No contract · cancel anytime</div>
+                </div>
               </div>
             </div>
           </div>
@@ -2494,7 +2504,7 @@
     set('f-bill-street',   params.get('billing_street'));
     set('f-bill-apt',      params.get('billing_apt'));
     set('f-bill-city',     params.get('billing_city'));
-    set('f-bill-province', params.get('billing_province'));
+    set('f-bill-province', (typeof provCode === 'function' ? provCode(params.get('billing_province')) : '') || params.get('billing_province'));
     set('f-bill-postal',   params.get('billing_postal'));
 
     if (params.get('shipping_same_as_billing') === 'false') {
@@ -2508,7 +2518,7 @@
       set('f-ship-street',   params.get('shipping_street'));
       set('f-ship-apt',      params.get('shipping_apt'));
       set('f-ship-city',     params.get('shipping_city'));
-      set('f-ship-province', params.get('shipping_province'));
+      set('f-ship-province', (typeof provCode === 'function' ? provCode(params.get('shipping_province')) : '') || params.get('shipping_province'));
       set('f-ship-postal',   params.get('shipping_postal'));
     }
 
@@ -2799,14 +2809,33 @@
     if (g) g.classList.add('has-err');
   }
 
-  /* Phone: require exactly 10 digits, format as (NXX) NXX-XXXX */
-  function formatPhone(raw) {
-    var digits = raw.replace(/\D/g, '').slice(0, 10);
-    if (digits.length <= 3) return digits.length ? '(' + digits : '';
-    if (digits.length <= 6) return '(' + digits.slice(0,3) + ') ' + digits.slice(3);
-    return '(' + digits.slice(0,3) + ') ' + digits.slice(3,6) + '-' + digits.slice(6);
+  /* Phone: one canonical display format -> 1 (416) 222 2222
+     phoneDigits() always returns the 10-digit national number, whatever the
+     source (typed, pasted, autofilled "+14162222222", "416-222-2222",
+     "(416) 222-2222", "1 (416) 222 2222"). Canadian/US area codes never
+     start with 0 or 1, so a leading 1 is always the country code. */
+  function phoneDigits(raw) {
+    var d = String(raw || '').replace(/\D/g, '');
+    if (d.indexOf('001') === 0) d = d.slice(3);       // 001 international prefix
+    if (d.charAt(0) === '1') d = d.slice(1);          // country code
+    return d.slice(0, 10);
   }
-  function isPhone(v) { return v.replace(/\D/g,'').length === 10; }
+  function formatPhone(raw) {
+    var d = phoneDigits(raw);
+    if (!d.length) return '';
+    if (d.length <= 3) return '1 (' + d;
+    if (d.length <= 6) return '1 (' + d.slice(0,3) + ') ' + d.slice(3);
+    return '1 (' + d.slice(0,3) + ') ' + d.slice(3,6) + ' ' + d.slice(6);
+  }
+  function isPhone(v) { return phoneDigits(v).length === 10; }
+  window.__phoneDigits = phoneDigits;
+  /* Abandon-cart webhook keeps receiving the legacy (416) 222-2222 style */
+  function legacyPhone(raw) {
+    var d = phoneDigits(raw);
+    if (d.length <= 3) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0,3) + ') ' + d.slice(3);
+    return '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
+  }
 
   /* Postal code: auto-format A1A 1A1, validate regex */
   var POSTAL_RE = /^[A-Za-z]\d[A-Za-z] \d[A-Za-z]\d$/;
@@ -2819,21 +2848,60 @@
 
   function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
-  /* Live phone formatting */
+  /* Live phone formatting — also catches browser autofill, which often
+     fires no keystroke (and sometimes no event at all). */
   (function () {
     var ph = document.getElementById('f-phone');
     if (!ph) return;
-    ph.addEventListener('input', function () {
-      var pos = this.selectionStart;
-      var prev = this.value;
-      var formatted = formatPhone(this.value);
-      this.value = formatted;
-      // Adjust caret: if we added chars before caret, nudge it
-      var diff = formatted.length - prev.length;
-      try { this.setSelectionRange(pos + diff, pos + diff); } catch(e){}
-      this.classList.remove('err');
-      var p = this.closest('.field'); if (p) p.classList.remove('has-err');
+
+    function digitsBefore(str, pos) {
+      return str.slice(0, pos).replace(/\D/g, '').length;
+    }
+    function apply(keepCaret) {
+      var prev = ph.value;
+      var formatted = formatPhone(prev);
+      if (formatted === prev) return false;
+      var caretDigits = keepCaret && document.activeElement === ph
+        ? digitsBefore(prev, ph.selectionStart || 0) : -1;
+      // a stripped leading country code shouldn't count toward the caret
+      if (caretDigits > 0 && prev.replace(/\D/g, '').charAt(0) === '1' && prev.replace(/\D/g, '').length > 10) caretDigits -= 1;
+      ph.value = formatted;
+      if (caretDigits >= 0) {
+        // formatted always starts with the "1" country code — skip it
+        var seen = -1, idx = formatted.length;
+        if (caretDigits === 0) { idx = formatted.length; }
+        else {
+          for (var i = 0; i < formatted.length; i++) {
+            if (/\d/.test(formatted.charAt(i))) { seen++; if (seen === caretDigits) { idx = i + 1; break; } }
+          }
+        }
+        try { ph.setSelectionRange(idx, idx); } catch (e) {}
+      }
+      return true;
+    }
+    function clearErr() {
+      ph.classList.remove('err');
+      var p = ph.closest('.field'); if (p) p.classList.remove('has-err');
+    }
+
+    ph.addEventListener('input', function () { apply(true); clearErr(); });
+    ['change', 'blur', 'keyup', 'paste', 'animationstart'].forEach(function (ev) {
+      ph.addEventListener(ev, function () {
+        // paste fires before the value lands
+        if (ev === 'paste') { setTimeout(function () { apply(false); refreshFieldStates(); }, 0); return; }
+        if (apply(false)) { clearErr(); refreshFieldStates(); }
+      });
     });
+
+    // Autofill safety net: re-check after load and for a few seconds after,
+    // plus when the tab regains focus/visibility (password-manager fills).
+    function sweep() { if (apply(false)) { clearErr(); refreshFieldStates(); } }
+    sweep();
+    [100, 400, 1000, 2000, 4000].forEach(function (ms) { setTimeout(sweep, ms); });
+    window.addEventListener('load', sweep);
+    window.addEventListener('pageshow', sweep);
+    document.addEventListener('visibilitychange', sweep);
+    ph.addEventListener('focus', sweep);
   })();
 
   /* Live postal formatting for billing & shipping */
@@ -2849,6 +2917,55 @@
       var p = this.closest('.field'); if (p) p.classList.remove('has-err');
     });
   });
+
+
+  /* ── PROVINCE: tolerant matching for autofill / prefill ───────────
+     Browsers may supply "Ontario", "ON", "Ont.", "Québec", "Que."… Match to
+     the <select>'s 2-letter value and fire change so validation updates.
+     The submitted value is still the same 2-letter code as before. */
+  var PROVINCE_ALIASES = {
+    AB:['ab','alberta','alta'], BC:['bc','britishcolumbia','colombiebritannique','cb'],
+    MB:['mb','manitoba','man'], NB:['nb','newbrunswick','nouveaubrunswick'],
+    NL:['nl','nf','newfoundlandandlabrador','newfoundlandlabrador','newfoundland','labrador','terreneuveetlabrador','nfld','nfldlab'],
+    NS:['ns','novascotia','nouvelleecosse'], NT:['nt','nwt','northwestterritories','territoiresdunordouest'],
+    NU:['nu','nunavut'], ON:['on','ont','ontario'], PE:['pe','pei','pqi','princeedwardisland','iledupreedouard'],
+    QC:['qc','pq','que','quebec'], SK:['sk','sask','saskatchewan'], YT:['yt','yukon','yukonterritory']
+  };
+  function provCode(raw) {
+    var k = String(raw || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
+    if (!k) return '';
+    for (var code in PROVINCE_ALIASES) {
+      if (PROVINCE_ALIASES[code].indexOf(k) !== -1) return code;
+    }
+    return '';
+  }
+  function normalizeProvince(sel) {
+    if (!sel) return false;
+    if (sel.value && Array.prototype.some.call(sel.options, function (o) { return o.value === sel.value && o.value; })) return false;
+    // browser may have left the visible label selected or the value odd — also try the label text
+    var code = provCode(sel.value) || provCode(sel.options[sel.selectedIndex] && sel.options[sel.selectedIndex].text);
+    if (!code) return false;
+    sel.value = code;
+    sel.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  }
+  (function () {
+    ['f-bill-province', 'f-ship-province'].forEach(function (id) {
+      var sel = document.getElementById(id); if (!sel) return;
+      sel.addEventListener('input', function () { normalizeProvince(sel); });
+      // Some browsers autofill the select with a value that has no matching <option>.
+      // Re-check once things settle after autofill / back-forward restore.
+      function sweep() { normalizeProvince(sel); }
+      [100, 500, 1500, 3000].forEach(function (ms) { setTimeout(sweep, ms); });
+      window.addEventListener('pageshow', sweep);
+      sel.addEventListener('blur', sweep);
+    });
+    // city/postal autofill: keep the province in step if the browser filled it after the postal code
+    ['f-bill-postal', 'f-ship-postal'].forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return;
+      el.addEventListener('change', function () { el.value = formatPostal(el.value); refreshFieldStates(); });
+    });
+  })();
 
   /* Clear-error listeners */
   ['f-first','f-last','f-email','f-email-confirm'].forEach(function (id) {
@@ -3021,7 +3138,7 @@
     }
     if (!ok) { var f = document.querySelector('.field.has-err input'); if (f) f.focus(); return null; }
     // Store phone as digits-only for the worker
-    var phoneDigits = phone.replace(/\D/g,'');
+    var phoneDigits = window.__phoneDigits(phone);
     return { plan_id: CB_PLAN_ID, sim_type: 'physical', first_name: first, last_name: last, phone: phoneDigits, email: email };
   }
 
@@ -3050,7 +3167,7 @@
   function collectAbandonSnapshot() {
     function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
     var email = v('f-email');
-    var phone = v('f-phone');
+    var phone = legacyPhone(v('f-phone'));
     // Require a plausible email OR a complete phone before this is worth sending —
     // a first name alone isn't enough to act on.
     if (!isEmail(email) && !isPhone(phone)) return null;
@@ -3140,7 +3257,16 @@
       fields: ['address_components'],
       types: ['address']
     });
-    input.addEventListener('input', function () {
+    var typing = false, typingTimer = null;
+    function markTyping() { typing = true; clearTimeout(typingTimer); typingTimer = setTimeout(function () { typing = false; }, 400); }
+    input.addEventListener('keydown', markTyping);
+    input.addEventListener('paste', markTyping);
+    input.addEventListener('cut', markTyping);
+    input.addEventListener('input', function (e) {
+      // Browser autofill fires "input" with no keystroke — don't wipe the
+      // fields it is filling in at the same moment.
+      var userEdit = typing || (e && e.inputType && e.inputType !== 'insertReplacementText' && e.inputType !== 'insertFromPaste' ? true : typing);
+      if (!userEdit) { refreshFieldStates(); return; }
       if (isBilling) billPlaceSelected = false;
       else           shipPlaceSelected = false;
       document.getElementById(cityId).value     = '';
@@ -3164,7 +3290,7 @@
       document.getElementById(cityId).value = city;
       // Province is now a <select> — set by value (2-letter code)
       var provSel = document.getElementById(provinceId);
-      if (provSel) provSel.value = province;
+      if (provSel) { provSel.value = province; if (provSel.value !== province) provSel.value = provCode(province) || ''; }
       // Postal: format as A1A 1A1
       document.getElementById(postalId).value = formatPostal(postal);
       input.classList.remove('err');
@@ -3451,12 +3577,20 @@
                     '<strong style="color:var(--green)">' + fmtMoney(discounted) + '/month</strong>';
     var mobileHtml = '<s style="opacity:0.45;margin-right:3px;">$' + RENEWAL_PRICE + '/mo</s>' +
                      fmtMoney(discounted) + '/mo' + qualifier;
+    var period = (durationType === 'limited_period') ? (window._couponPeriod || '') : '';
+    var payHtml = '<strong class="rn-promo">' + fmtMoney(discounted) + '/mo</strong> <span class="rn-tax">+ tax' +
+                  (durationType === 'limited_period' ? (period ? ' for ' + period + ' months' : ' for a limited time') : '') + '</span>';
+    var fineHtml = (durationType === 'limited_period'
+                     ? '<s>$' + RENEWAL_PRICE + '/mo</s> + tax after that · '
+                     : '') + 'No contract · cancel anytime';
     ids.forEach(function(id) {
       var el = document.getElementById(id); if (!el) return;
       if (id === 'renewal-price-terms') { el.innerHTML = termsHtml; }
       else if (id === 'renewal-price-msb') { el.innerHTML = mobileHtml; }
+      else if (id === 'renewal-price-pay') { el.innerHTML = payHtml; }
       else { el.innerHTML = html; }
     });
+    var fineEl = document.getElementById('renewal-fine'); if (fineEl) fineEl.innerHTML = fineHtml;
   }
 
   function resetRenewalPrice() {
@@ -3465,8 +3599,10 @@
       var el = document.getElementById(id); if (!el) return;
       if (id === 'renewal-price-terms') { el.innerHTML = '$110/month'; }
       else if (id === 'renewal-price-msb') { el.innerHTML = '$110/mo'; }
+      else if (id === 'renewal-price-pay') { el.innerHTML = '<strong>$' + RENEWAL_PRICE + '/mo</strong> <span class="rn-tax">+ tax</span>'; }
       else { el.innerHTML = '$110 / month'; }
     });
+    var fineEl = document.getElementById('renewal-fine'); if (fineEl) fineEl.innerHTML = 'No contract · cancel anytime';
   }
 
   window.applyPromo = function () {
