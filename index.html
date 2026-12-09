@@ -1704,6 +1704,23 @@
 
     /* Spacing under the hero now that the value strip is gone */
     .hero { margin-bottom: clamp(48px, 8vw, 80px); }
+    /* ═══════════════════════════════════════════════════════════
+       PHONE — larger device cards (90% of screen width, taller)
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 640px) {
+      /* gap 0: the 0.93 scale on side cards already leaves space, and lets their edge peek in */
+      .pricing-grid.is-track { --card-w: 90vw; --track-gap: 0px; }
+      .pricing-grid.is-track .plan-card { padding: 30px 22px 28px; }
+      .pricing-grid.is-track .plan-card .card-subtitle { min-height: 4.5em; margin-bottom: 22px; font-size: 0.84rem; }
+      .pricing-grid.is-track .plan-card .card-device-row { min-height: 120px; margin-bottom: 22px; }
+      .pricing-grid.is-track .plan-card .card-device-img { width: 116px; height: 116px; }
+      .pricing-grid.is-track .plan-card .price-number { font-size: 3.6rem; }
+      .pricing-grid.is-track .plan-card .card-divider { margin-bottom: 18px; }
+      .pricing-grid.is-track .plan-card .included-label { margin-bottom: 10px; }
+      .pricing-grid.is-track .plan-card .feature-list { margin-bottom: 22px; }
+      .pricing-grid.is-track .plan-card .feature-item { padding: 10px 0; font-size: 0.85rem; }
+      .pricing-grid.is-track .plan-card .btn-cta { padding: 18px 20px; }
+    }
   </style>
 </head>
 <body>
