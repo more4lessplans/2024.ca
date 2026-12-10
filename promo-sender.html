@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Promo Sender | More4Less</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDNt4XeQ5roadq0L-IpadA6s9e4CPm9FwI&libraries=places" defer></script>
+  <style>
+    :root{
+      --red:#D73C59; --green:#16a05a; --bg:#fbfbfd; --card:#fff; --dark:#2E2F33;
+      --ink:#1d1d1f; --ink-3:#6e6e73; --ink-4:#a1a1a6; --border:#e5e5ea;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh}
+    .nav{height:60px;background:var(--dark);display:flex;align-items:center;padding:0 20px}
+    .nav-inner{width:100%;max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+    .nav img{height:20px;display:block}
+    .tag{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b8b8c4}
+    main{max-width:640px;margin:0 auto;padding:40px 20px 64px}
+    .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+    h1{font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:8px}
+    .lead{color:var(--ink-3);margin-bottom:28px}
+    .promo-pill{display:inline-flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:24px;font-size:.84rem;color:var(--ink-3)}
+    .promo-pill code{font-family:'DM Mono',monospace;font-weight:500;color:var(--ink);font-size:.84rem}
+    .card{background:var(--card);border:1.5px solid var(--border);border-radius:24px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.05)}
+    label{display:block;font-size:.8rem;font-weight:700;color:var(--ink-3);margin:0 0 8px;letter-spacing:.02em}
+    .field{margin-bottom:18px}
+    input{width:100%;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;font-family:inherit;font-size:1rem;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+    input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(0,0,0,.05)}
+    input::placeholder{color:var(--ink-4)}
+    button.send{width:100%;height:52px;border:none;border-radius:16px;background:var(--dark);color:#fff;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+    button.send:hover{background:#1f2023;transform:translateY(-1px)}
+    button.send:disabled{background:var(--ink-4);cursor:not-allowed;transform:none}
+    .status{min-height:24px;margin-top:14px;font-size:.88rem;font-weight:600;text-align:center}
+    .ok{color:var(--green)} .err{color:var(--red)}
+    .log{margin-top:36px}
+    .log h2{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);margin-bottom:12px}
+    .log ul{list-style:none;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .log li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:.85rem;border-bottom:1px solid var(--border)}
+    .log li:last-child{border-bottom:none}
+    .log .who{font-weight:600;word-break:break-all}
+    .log .meta{color:var(--ink-4);white-space:nowrap}
+    .log .empty{color:var(--ink-4);justify-content:center}
+    .clear{background:none;border:none;color:var(--ink-4);font-family:inherit;font-size:.78rem;cursor:pointer;margin-top:10px}
+    .pac-container{border-radius:14px;border:1px solid var(--border);box-shadow:0 12px 32px rgba(0,0,0,.12);font-family:'Figtree',sans-serif;margin-top:6px}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="nav-inner">
+    <img src="https://more4lessplans.ca/assets/img/logos/logo.png" alt="More4Less">
+    <span class="tag">Internal</span>
+  </div></nav>
+
+  <main>
+    <div class="eyebrow">Promo Campaign</div>
+    <h1>Send a Promo Email.</h1>
+    <p class="lead">Enter the customer's details and the promotional email goes out automatically.</p>
+
+    <div class="promo-pill">Code <code id="codeLabel"></code> · <span>$10 off / month for 24 months</span></div>
+
+    <form class="card" id="promoForm" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="email">Customer email</label>
+        <input type="email" id="email" placeholder="name@example.com" inputmode="email" autocapitalize="off">
+      </div>
+      <div class="field">
+        <label for="address">Customer address</label>
+        <input type="text" id="address" placeholder="Start typing a street address…">
+      </div>
+      <button type="submit" class="send" id="sendBtn">Send Promo Email</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <section class="log">
+      <h2>Sent from this browser</h2>
+      <ul id="logList"></ul>
+      <button type="button" class="clear" id="clearLog">Clear list</button>
+    </section>
+  </main>
+
+  <script>
+  (function(){
+    // ── CONFIG ─────────────────────────────────────────────
+    var WEBHOOK_URL = 'https://hook.us1.make.com/xz1wtsmmibn30e9b7prh66zqq48lscit';
+    var PROMO_CODE  = 'SAVE10-24M-V8C3L7';
+    // ───────────────────────────────────────────────────────
+
+    var form = document.getElementById('promoForm');
+    var emailEl = document.getElementById('email');
+    var addrEl = document.getElementById('address');
+    var btn = document.getElementById('sendBtn');
+    var statusEl = document.getElementById('status');
+    var listEl = document.getElementById('logList');
+    var place = {street:'', city:'', province:'', postal:''};
+    var LOG_KEY = 'm4l_promo_log';
+
+    document.getElementById('codeLabel').textContent = PROMO_CODE;
+
+    function setStatus(msg, cls){ statusEl.textContent = msg; statusEl.className = 'status ' + (cls||''); }
+
+    // ── Google Places autocomplete (fails gracefully to manual entry) ──
+    function initPlaces(){
+      if(!(window.google && google.maps && google.maps.places)) return false;
+      var ac = new google.maps.places.Autocomplete(addrEl, {
+        componentRestrictions:{country:'ca'}, fields:['address_components','formatted_address'], types:['address']
+      });
+      ac.addListener('place_changed', function(){
+        var p = ac.getPlace(); if(!p || !p.address_components) return;
+        var c = {}; p.address_components.forEach(function(x){ x.types.forEach(function(t){ c[t] = x.short_name; }); });
+        place = {
+          street: ((c.street_number||'') + ' ' + (c.route||'')).trim(),
+          city: c.locality || c.sublocality || c.postal_town || '',
+          province: c.administrative_area_level_1 || '',
+          postal: c.postal_code || ''
+        };
+        addrEl.value = p.formatted_address || addrEl.value;
+      });
+      return true;
+    }
+    var tries = 0, t = setInterval(function(){ if(initPlaces() || ++tries > 40) clearInterval(t); }, 250);
+    addrEl.addEventListener('input', function(){ place = {street:'',city:'',province:'',postal:''}; });
+    addrEl.addEventListener('keydown', function(e){ if(e.key==='Enter' && document.querySelector('.pac-container .pac-item')) e.preventDefault(); });
+
+    // ── Log (this browser only) ──
+    function getLog(){ try{ return JSON.parse(localStorage.getItem(LOG_KEY)||'[]'); }catch(e){ return []; } }
+    function saveLog(a){ try{ localStorage.setItem(LOG_KEY, JSON.stringify(a.slice(0,25))); }catch(e){} }
+    function esc(s){ return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); }
+    function renderLog(){
+      var a = getLog();
+      if(!a.length){ listEl.innerHTML = '<li class="empty">Nothing sent yet</li>'; return; }
+      listEl.innerHTML = a.map(function(x){
+        return '<li><span class="who">'+esc(x.email)+'</span><span class="meta">'+esc(x.when)+'</span></li>';
+      }).join('');
+    }
+    document.getElementById('clearLog').addEventListener('click', function(){ saveLog([]); renderLog(); });
+    renderLog();
+
+    // ── Submit → Make.com webhook ──
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email = emailEl.value.trim();
+      var address = addrEl.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setStatus('Enter a valid email address.', 'err'); emailEl.focus(); return; }
+      if(address.length < 5){ setStatus('Enter the customer address.', 'err'); addrEl.focus(); return; }
+
+      var dupe = getLog().some(function(x){ return x.email.toLowerCase() === email.toLowerCase(); });
+      if(dupe && !confirm('You already sent a promo to ' + email + ' from this browser. Send again?')) return;
+
+      btn.disabled = true; setStatus('Sending…');
+      var body = new URLSearchParams({
+        email: email,
+        address: address,
+        street: place.street,
+        city: place.city,
+        province: place.province,
+        postal: place.postal,
+        coupon_id: PROMO_CODE,
+        sent_at: new Date().toISOString(),
+        source: 'promo-sender'
+      });
+
+      // no-cors: avoids browser CORS blocking; the request still reaches Make.
+      fetch(WEBHOOK_URL, { method:'POST', mode:'no-cors', body: body })
+        .then(function(){
+          var a = getLog();
+          a.unshift({ email: email, when: new Date().toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) });
+          saveLog(a); renderLog();
+          setStatus('Sent to ' + email, 'ok');
+          form.reset(); place = {street:'',city:'',province:'',postal:''}; emailEl.focus();
+        })
+        .catch(function(){ setStatus('Network error. Nothing was sent. Try again.', 'err'); })
+        .finally(function(){ btn.disabled = false; });
+    });
+  })();
+  </script>
+</body>
+</html>
