@@ -726,6 +726,32 @@
         .device-modal-close:hover { color: var(--ink); border-color: var(--ink-4); background: var(--bg); }
         .device-modal-close svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
 
+        /* ─── Step-by-step guide links (added) ───────────────────── */
+        .guide-links { margin: 26px 0 8px; padding-top: 18px; border-top: 1px solid var(--border-soft); }
+        .guide-links-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+        .troubleshooting-card .guide-links ul { margin: 0; }
+        .troubleshooting-card .guide-links li { padding-left: 0; margin-bottom: 8px; }
+        .troubleshooting-card .guide-links li::before { display: none; }
+        .troubleshooting-card .guide-links li a.gl {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 13px 16px; min-height: 48px;
+            border: 1.5px solid var(--border); border-radius: 12px;
+            font-weight: 600; font-size: 0.92rem; line-height: 1.35; color: var(--ink);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .troubleshooting-card .guide-links li a.gl::after { content: '\2192'; color: var(--ink-4); flex-shrink: 0; transition: transform 0.2s ease, color 0.2s ease; }
+        .troubleshooting-card .guide-links li a.gl:hover { border-color: var(--ink-4); background: var(--bg); }
+        .troubleshooting-card .guide-links li a.gl:hover::after { color: var(--ink); transform: translateX(3px); }
+
+        .tutorial-shortcut {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+            margin-top: 22px; padding: 16px 0; border-top: 1px solid var(--border-soft);
+            font-size: 0.9rem; color: var(--ink-3);
+        }
+        .tutorial-shortcut a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(26,26,28,0.25); }
+        .tutorial-shortcut a:hover { border-color: var(--ink); }
+        [data-device-filter] .gl-nodevice { display: none; }
+
         /* ─── Per-device content filtering ───────────────────────── */
         /* Default (no device chosen yet): every [data-device-only] block
            shows, so nothing regresses before a person picks a device. */
@@ -1117,6 +1143,17 @@
                     <span class="topic-chevron"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.5 2.5l4 3.5-4 3.5"/></svg></span>
                 </button>
             </div>
+        <div class="tutorial-shortcut">
+            <span class="ts-text">Prefer to go step by step on your own?</span>
+            <span class="ts-links">
+                <a class="gl-nodevice" href="tutorials" target="_blank" rel="noopener nofollow">Browse all tutorials</a>
+                <a data-device-only="mobile" href="tutorials#mobile" target="_blank" rel="noopener nofollow">Nighthawk M1 tutorials</a>
+                <a data-device-only="m6" href="tutorials#m6" target="_blank" rel="noopener nofollow">Nighthawk M6 tutorials</a>
+                <a data-device-only="fixed" href="tutorials#fixed" target="_blank" rel="noopener nofollow">Orbi tutorials</a>
+                <a data-device-only="inseego" href="tutorials#inseego" target="_blank" rel="noopener nofollow">FX-3100 tutorials</a>
+                <a data-device-only="fx4200" href="tutorials#fx4200" target="_blank" rel="noopener nofollow">FX-4200 tutorials</a>
+            </span>
+        </div>
         </div>
 
         <!-- Internet Not Working -->
@@ -1259,6 +1296,17 @@
                 </li>
             </ol>
 
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="tutorials#mobile-wifi-range" target="_blank" rel="noopener nofollow">Nighthawk M1: Wi-Fi range guide</a></li>
+                    <li data-device-only="m6"><a class="gl" href="tutorials#m6-wifi-range" target="_blank" rel="noopener nofollow">Nighthawk M6: Wi-Fi range guide</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="tutorials#fixed" target="_blank" rel="noopener nofollow">Orbi: Browse all tutorials</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego-placement" target="_blank" rel="noopener nofollow">FX-3100: Best-spot guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-placement" target="_blank" rel="noopener nofollow">FX-4200: Best-spot guide</a></li>
+                </ul>
+            </div>
+
             <div class="still-need-help">
                 <p>Still stuck after trying these steps? Open a ticket and we'll carry over what you've already tried, so you won't have to repeat yourself.</p>
                 <a href="/ticket.html" class="btn-primary" data-ticket-cta="internet-too-slow">Create a Support Ticket</a>
@@ -1318,6 +1366,19 @@
             <div class="note-inline">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
                 <span>More4Less doesn't sell or supply extenders, access points, or dedicated routers — any of the equipment above is sourced through a retailer of your choice.</span>
+            </div>
+
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="tutorials#mobile-wifi-range" target="_blank" rel="noopener nofollow">Nighthawk M1: Wi-Fi range guide</a></li>
+                    <li data-device-only="m6"><a class="gl" href="tutorials#m6-wifi-range" target="_blank" rel="noopener nofollow">Nighthawk M6: Wi-Fi range guide</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="tutorials#fixed" target="_blank" rel="noopener nofollow">Orbi: Browse all tutorials</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego-placement" target="_blank" rel="noopener nofollow">FX-3100: Best-spot guide</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego-antenna" target="_blank" rel="noopener nofollow">FX-3100: External antenna guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-placement" target="_blank" rel="noopener nofollow">FX-4200: Best-spot guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-antenna" target="_blank" rel="noopener nofollow">FX-4200: External antenna guide</a></li>
+                </ul>
             </div>
 
             <div class="still-need-help">
@@ -1385,6 +1446,17 @@
                 </li>
             </ol>
 
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="tutorials#mobile" target="_blank" rel="noopener nofollow">Nighthawk M1: Browse all tutorials</a></li>
+                    <li data-device-only="m6"><a class="gl" href="tutorials#m6-battery-free" target="_blank" rel="noopener nofollow">Nighthawk M6: Battery-free guide</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="tutorials#fixed" target="_blank" rel="noopener nofollow">Orbi: Browse all tutorials</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego-lights" target="_blank" rel="noopener nofollow">FX-3100: What the lights mean</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-lights" target="_blank" rel="noopener nofollow">FX-4200: What the lights mean</a></li>
+                </ul>
+            </div>
+
             <div class="still-need-help">
                 <p>Still stuck after trying these steps? Open a ticket and we'll carry over what you've already tried, so you won't have to repeat yourself.</p>
                 <a href="/ticket.html" class="btn-primary" data-ticket-cta="router-not-turning-on">Create a Support Ticket</a>
@@ -1447,6 +1519,17 @@
                 <span>Prefer a full walkthrough with screenshots? See the <a href="tutorials#fixed-wifi-name" target="_blank" rel="nofollow">Orbi Wi-Fi Name & Password guide</a>.</span>
             </div>
 
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="tutorials#mobile" target="_blank" rel="noopener nofollow">Nighthawk M1: Browse all tutorials</a></li>
+                    <li data-device-only="m6"><a class="gl" href="tutorials#m6" target="_blank" rel="noopener nofollow">Nighthawk M6: Browse all tutorials</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="tutorials#fixed-wifi-name" target="_blank" rel="noopener nofollow">Orbi: Wi-Fi name & password guide</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego-wifi-name" target="_blank" rel="noopener nofollow">FX-3100: Wi-Fi name & password guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-wifi-name" target="_blank" rel="noopener nofollow">FX-4200: Wi-Fi name & password guide</a></li>
+                </ul>
+            </div>
+
             <div class="still-need-help">
                 <p>Still stuck after trying these steps? Open a ticket and we'll carry over what you've already tried, so you won't have to repeat yourself.</p>
                 <a href="/ticket.html" class="btn-primary" data-ticket-cta="change-wifi-name">Create a Support Ticket</a>
@@ -1506,6 +1589,17 @@
                 <li data-device-only="inseego fx4200">Your router's admin password has been set to <em>More4Less$</em> rather than the one printed on its label. If you've changed it since and can't recall it, open a ticket below and we can help verify your account and get you back in. Please don't factory reset the router unless our support team asks you to — it erases the custom settings your plan relies on.</li>
                 <li>If neither option works, open a ticket below and we can help verify your account and get you back in.</li>
             </ul>
+
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="tutorials#mobile" target="_blank" rel="noopener nofollow">Nighthawk M1: Browse all tutorials</a></li>
+                    <li data-device-only="m6"><a class="gl" href="tutorials#m6" target="_blank" rel="noopener nofollow">Nighthawk M6: Browse all tutorials</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="tutorials#fixed-factory-reset" target="_blank" rel="noopener nofollow">Orbi: Factory reset guide</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego" target="_blank" rel="noopener nofollow">FX-3100: Browse all tutorials</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200" target="_blank" rel="noopener nofollow">FX-4200: Browse all tutorials</a></li>
+                </ul>
+            </div>
 
             <div class="still-need-help">
                 <p>Still stuck after trying these steps? Open a ticket and we'll carry over what you've already tried, so you won't have to repeat yourself.</p>
@@ -1674,6 +1768,19 @@
                 </li>
             </ol>
 
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="/getting_started#mobile" target="_blank" rel="noopener nofollow">Nighthawk M1: Quick start guide</a></li>
+                    <li data-device-only="m6"><a class="gl" href="/getting_started#m6" target="_blank" rel="noopener nofollow">Nighthawk M6: Quick start guide</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="/getting_started#fixed" target="_blank" rel="noopener nofollow">Orbi: Quick start guide</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="/getting_started#inseego" target="_blank" rel="noopener nofollow">FX-3100: Quick start guide</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego-placement" target="_blank" rel="noopener nofollow">FX-3100: Best-spot guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="/getting_started#fx4200" target="_blank" rel="noopener nofollow">FX-4200: Quick start guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-placement" target="_blank" rel="noopener nofollow">FX-4200: Best-spot guide</a></li>
+                </ul>
+            </div>
+
             <div class="still-need-help">
                 <p>Still stuck after trying these steps? Open a ticket and we'll carry over what you've already tried, so you won't have to repeat yourself.</p>
                 <a href="/ticket.html" class="btn-primary" data-ticket-cta="first-time-setup">Create a Support Ticket</a>
@@ -1762,6 +1869,18 @@
                     <li><strong>Blinking red:</strong> no service or a SIM problem. Contact support.</li>
                     <li><strong>Solid yellow:</strong> updating. Leave it plugged in.</li>
                     <li><strong>Blinking white:</strong> factory reset in progress. Contact support.</li>
+                </ul>
+            </div>
+
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="tutorials#mobile" target="_blank" rel="noopener nofollow">Nighthawk M1: Browse all tutorials</a></li>
+                    <li data-device-only="m6"><a class="gl" href="tutorials#m6" target="_blank" rel="noopener nofollow">Nighthawk M6: Browse all tutorials</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="tutorials#fixed" target="_blank" rel="noopener nofollow">Orbi: Browse all tutorials</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego-lights" target="_blank" rel="noopener nofollow">FX-3100: Lights guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-lights" target="_blank" rel="noopener nofollow">FX-4200: Lights guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-display" target="_blank" rel="noopener nofollow">FX-4200: Screen guide</a></li>
                 </ul>
             </div>
 
@@ -1868,6 +1987,17 @@
                 </li>
             </ol>
 
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="tutorials#mobile" target="_blank" rel="noopener nofollow">Nighthawk M1: Browse all tutorials</a></li>
+                    <li data-device-only="m6"><a class="gl" href="tutorials#m6" target="_blank" rel="noopener nofollow">Nighthawk M6: Browse all tutorials</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="tutorials#fixed" target="_blank" rel="noopener nofollow">Orbi: Browse all tutorials</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego-connect" target="_blank" rel="noopener nofollow">FX-3100: Connect your devices guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-connect" target="_blank" rel="noopener nofollow">FX-4200: Connect your devices guide</a></li>
+                </ul>
+            </div>
+
             <div class="still-need-help">
                 <p>Still stuck after trying these steps? Open a ticket and we'll carry over what you've already tried, so you won't have to repeat yourself.</p>
                 <a href="/ticket.html" class="btn-primary" data-ticket-cta="device-limit">Create a Support Ticket</a>
@@ -1917,6 +2047,17 @@
             <div class="note-inline">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
                 <span>Not sure if you need one yet? Try the placement and network selection steps in <a href="javascript:void(0)" onclick="goToView('internet-not-working','forward')">Internet isn't working</a> first — an antenna helps most once placement alone can't get you further.</span>
+            </div>
+
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="tutorials#mobile" target="_blank" rel="noopener nofollow">Nighthawk M1: Browse all tutorials</a></li>
+                    <li data-device-only="m6"><a class="gl" href="tutorials#m6" target="_blank" rel="noopener nofollow">Nighthawk M6: Browse all tutorials</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="tutorials#fixed" target="_blank" rel="noopener nofollow">Orbi: Browse all tutorials</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego-antenna" target="_blank" rel="noopener nofollow">FX-3100: External antenna guide</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200-antenna" target="_blank" rel="noopener nofollow">FX-4200: External antenna guide</a></li>
+                </ul>
             </div>
 
             <div class="still-need-help">
@@ -2087,6 +2228,17 @@
                     <ul><li>If it's more than a year or two old, or visibly swollen, it likely just needs replacing. Open a ticket and we can point you to a compatible replacement.</li></ul>
                 </li>
             </ol>
+
+            <div class="guide-links">
+                <div class="guide-links-title">Step-by-step guides</div>
+                <ul>
+                    <li data-device-only="mobile"><a class="gl" href="tutorials#mobile-battery-free" target="_blank" rel="noopener nofollow">Nighthawk M1: Battery-free guide</a></li>
+                    <li data-device-only="m6"><a class="gl" href="tutorials#m6-battery-free" target="_blank" rel="noopener nofollow">Nighthawk M6: Battery-free guide</a></li>
+                    <li data-device-only="fixed"><a class="gl" href="tutorials#fixed" target="_blank" rel="noopener nofollow">Orbi: Browse all tutorials</a></li>
+                    <li data-device-only="inseego"><a class="gl" href="tutorials#inseego" target="_blank" rel="noopener nofollow">FX-3100: Browse all tutorials</a></li>
+                    <li data-device-only="fx4200"><a class="gl" href="tutorials#fx4200" target="_blank" rel="noopener nofollow">FX-4200: Browse all tutorials</a></li>
+                </ul>
+            </div>
 
             <div class="still-need-help">
                 <p>Still stuck after trying these steps? Open a ticket and we'll carry over what you've already tried, so you won't have to repeat yourself.</p>

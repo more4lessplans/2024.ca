@@ -788,6 +788,62 @@
     .led-row b { display: block; font-size: 0.88rem; color: var(--on-dark); }
     .support-link { display: inline-block; margin: 20px 0 0 18px; color: var(--on-dark); font-size: 0.87rem; font-weight: 600; }
 
+    /* ── PLUG & PLAY BANNER ──────────────────────────────────────── */
+    .pnp { background: var(--dark); border-radius: var(--rXL); padding: 22px; margin: -18px 0 28px; color: var(--on-dark-2); }
+    .pnp-title { display: flex; align-items: center; gap: 12px; color: var(--on-dark); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .pnp-title i { width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(22,160,90,0.22); }
+    .pnp p { font-size: 0.93rem; line-height: 1.65; }
+    .pnp p strong { color: var(--on-dark); }
+    .pnp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pnp-links button { font: 600 0.82rem 'Figtree', sans-serif; color: var(--on-dark); background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--rFull); padding: 9px 15px; cursor: pointer; }
+    .pnp-links button:hover { background: rgba(255,255,255,0.15); }
+    [data-jump] { scroll-margin-top: var(--nav-h); }
+
+    /* ── ADVANCED SETTINGS & TUTORIALS ───────────────────────────── */
+    .adv-intro { font-size: 1.02rem; color: var(--ink-2); line-height: 1.6; margin-bottom: 26px; }
+    .adv-all {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--red); color: #fff; text-decoration: none;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em;
+      padding: 18px 22px; border-radius: var(--rLG); min-height: 60px;
+      box-shadow: 0 8px 22px rgba(215,60,89,0.25);
+      transition: background 0.2s, transform 0.25s var(--spring);
+    }
+    .adv-all:hover { background: var(--red-deep); transform: translateY(-1px); }
+    .adv-all svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .adv-group {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink-3); margin: 32px 0 12px;
+    }
+    .adv-list { display: grid; gap: 10px; }
+    .adv-item {
+      display: flex; align-items: center; gap: 16px;
+      min-height: 72px; padding: 14px 18px;
+      background: var(--bg-card); color: var(--ink); text-decoration: none;
+      border: 1.5px solid var(--border); border-radius: var(--rLG);
+      transition: border-color 0.2s, box-shadow 0.25s, transform 0.25s var(--spring);
+    }
+    .adv-item:hover { border-color: var(--red); box-shadow: 0 8px 22px rgba(0,0,0,0.07); transform: translateY(-1px); }
+    .adv-ic {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      background: var(--red-glow); color: var(--red);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .adv-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .adv-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .adv-t { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
+    .adv-s { font-size: 0.88rem; color: var(--ink-3); line-height: 1.4; }
+    .adv-chev { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--ink-4); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--spring), stroke 0.2s; }
+    .adv-item:hover .adv-chev { stroke: var(--red); transform: translateX(3px); }
+    .adv-foot { margin-top: 36px; font-size: 0.95rem; color: var(--ink-3); }
+    .adv-foot a { color: var(--red); font-weight: 700; }
+    .pnp-links button.pnp-adv { background: var(--red); border-color: var(--red); color: #fff; }
+    .pnp-links button.pnp-adv:hover { background: var(--red-deep); }
+    @media (max-width: 640px) {
+      .adv-item { padding: 14px; gap: 14px; }
+      .adv-ic { width: 42px; height: 42px; }
+    }
+
     /* ── VISIBILITY HELPERS ──────────────────────────────────────── */
     [data-for][hidden] { display: none !important; }
 
@@ -829,6 +885,23 @@
   </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.400 5.800 12 3z"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 20v-4M9 20v-8M14 20V8M19 20V4"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.500 18a9 9 0 1 1 15 0"/><path d="M12 14l4-5"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3"/><path d="M7 12h4"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.500 9a15 15 0 0 1 19 0M5.500 12.500a10.500 10.500 0 0 1 13 0M8.700 16a6 6 0 0 1 6.600 0"/><circle cx="12" cy="19.500" r="0.800"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800"/><path d="M4 4v5h5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l5 3.500-5 3.500z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="10" rx="1.500"/><path d="M1.500 19h16"/><rect x="18" y="9" width="4" height="9" rx="1"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.400-1.600 1-2.100A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M9 7h6M9 11h6"/></symbol>
+    <symbol id="i-antenna" viewBox="0 0 24 24"><path d="M12 12v9M8 21h8"/><circle cx="12" cy="10" r="1.800"/><path d="M7.500 5.500a6.400 6.400 0 0 0 0 9M16.500 5.500a6.400 6.400 0 0 1 0 9"/></symbol>
+  </defs>
+</svg>
 
 <!-- ══ NAV ══════════════════════════════════════════════════════ -->
 <nav class="nav">
@@ -858,7 +931,7 @@
   <div class="hero-inner">
     <div class="hero-badge">
       <span class="badge-dot"></span>
-      Tips &amp; Tricks Inside
+      Plug &amp; Play Ready
     </div>
 
     <h1 class="hero-headline" id="heroHeadline">
@@ -866,7 +939,7 @@
     </h1>
 
     <p class="hero-sub" id="heroSub">
-      Your device is active and ready to go. Just turn it on. Choose yours for your quick start guide.
+      Every device is plug and play ready. Just power it up and wait 5 minutes. Choose yours to see how to connect and more.
     </p>
 
     <div class="picker" role="group" aria-label="Choose your device">
@@ -927,6 +1000,19 @@
       <div class="device-name" id="deviceName"></div>
       <h2 class="section-title" id="hwTitle">Quick Start</h2>
 
+      <div class="pnp">
+        <div class="pnp-title"><i aria-hidden="true"></i>Plug and play ready</div>
+        <p data-for="mobile m6">Your device is already set up. <strong>Press the power button or plug in a USB-C cord, wait 5 minutes, and it’s ready.</strong></p>
+        <p data-for="fixed inseego fx4200">Your device is already set up. <strong>Just plug it in, wait 5 minutes, and it’s ready.</strong> There’s no power switch.</p>
+        <p>This guide shows you how to connect, change your Wi-Fi name, and get the best signal.</p>
+        <div class="pnp-links">
+          <button type="button" class="pnp-adv" data-go="adv">Advanced settings &amp; tutorials</button>
+          <button type="button" data-go="connect">How to connect</button>
+          <button type="button" data-go="wifi">Change Wi-Fi name</button>
+          <button type="button" data-go="tips">Tips &amp; tricks</button>
+        </div>
+      </div>
+
       <!-- MOBILE STEPS -->
 
       <div class="step-row" data-for="mobile">
@@ -947,7 +1033,7 @@
         <div class="step-body">
           <div class="step-name">Power On</div>
           <p class="step-text">
-            Press and hold the power button for about 3 seconds. It can take up to a minute to connect.
+            Your battery arrives about <strong>50% charged</strong>. Press and hold the power button, or plug in a USB-C cord. Then <strong>wait 5 minutes</strong> while it starts up, connects to the signal and optimizes with the cell tower.
           </p>
         </div>
       </div>
@@ -956,13 +1042,33 @@
         <div class="step-body">
           <div class="step-name">The Battery</div>
           <p class="step-text">
-            It's already installed. To remove it, slide the back cover up and off, then charge fully before first use.
+            It's already installed. To remove it, slide the back cover up and off. It arrives about 50% charged, so you can use it right away and top it up with a USB-C cord.
           </p>
           <p class="step-text"><strong>Running it plugged in 24/7?</strong> We recommend taking the battery out.</p>
         </div>
       </div>
 
-      <div class="step-row" data-for="mobile">
+      <div class="step-row" data-for="mobile" data-jump="connect">
+        <div class="step-body">
+          <div class="step-name">Connect Your Devices</div>
+          <p class="step-text">Your <strong>Wi-Fi name and password</strong> show on the device screen. On your phone, laptop or TV, open Wi-Fi settings, pick that name and enter the password.</p>
+        </div>
+      </div>
+
+      <div class="step-row" data-for="mobile" data-jump="wifi">
+        <div class="step-body">
+          <div class="step-name">Change Your Wi-Fi Name</div>
+          <ul class="step-list">
+            <li>Connect to the device’s Wi-Fi</li>
+            <li>Open the Nighthawk app, or go to <strong>192.168.1.1</strong> in a web browser</li>
+            <li>Sign in with the admin login shown under <strong>Your App</strong> below</li>
+            <li>Open the Wi-Fi settings, enter your new name and password, then save</li>
+          </ul>
+          <p class="step-text">Your connected devices will disconnect. Reconnect them using the new name and password.</p>
+        </div>
+      </div>
+
+      <div class="step-row" data-for="mobile" data-jump="tips">
         <div class="step-body">
           <div class="step-name">Find a Good Spot</div>
           <p class="step-text">
@@ -991,7 +1097,7 @@
         <div class="step-body">
           <div class="step-name">Power On</div>
           <p class="step-text">
-            Press and hold the power button for about 3 seconds. It can take up to a minute to connect.
+            Your battery arrives about <strong>50% charged</strong>. Press and hold the power button, or plug in a USB-C cord. Then <strong>wait 5 minutes</strong> while it starts up, connects to the signal and optimizes with the cell tower.
           </p>
         </div>
       </div>
@@ -1000,13 +1106,33 @@
         <div class="step-body">
           <div class="step-name">The Battery</div>
           <p class="step-text">
-            It's already installed. To remove it, take off the back cover, then charge fully before first use.
+            It's already installed. To remove it, take off the back cover. It arrives about 50% charged, so you can use it right away and top it up with a USB-C cord.
           </p>
           <p class="step-text"><strong>Running it plugged in 24/7?</strong> We recommend taking the battery out.</p>
         </div>
       </div>
 
-      <div class="step-row" data-for="m6">
+      <div class="step-row" data-for="m6" data-jump="connect">
+        <div class="step-body">
+          <div class="step-name">Connect Your Devices</div>
+          <p class="step-text">Your <strong>Wi-Fi name and password</strong> show on the device screen. On your phone, laptop or TV, open Wi-Fi settings, pick that name and enter the password.</p>
+        </div>
+      </div>
+
+      <div class="step-row" data-for="m6" data-jump="wifi">
+        <div class="step-body">
+          <div class="step-name">Change Your Wi-Fi Name</div>
+          <ul class="step-list">
+            <li>Connect to the device’s Wi-Fi</li>
+            <li>Open the Nighthawk app, or go to <strong>192.168.1.1</strong> in a web browser</li>
+            <li>Sign in with the admin login shown under <strong>Your App</strong> below</li>
+            <li>Open the Wi-Fi settings, enter your new name and password, then save</li>
+          </ul>
+          <p class="step-text">Your connected devices will disconnect. Reconnect them using the new name and password.</p>
+        </div>
+      </div>
+
+      <div class="step-row" data-for="m6" data-jump="tips">
         <div class="step-body">
           <div class="step-name">Find a Good Spot</div>
           <p class="step-text">
@@ -1034,12 +1160,12 @@
         <div class="step-body">
           <div class="step-name">Connect Power</div>
           <p class="step-text">
-            Plug in the included power adapter and make sure the switch on the back is on. The LED ring lights up as it starts.
+            Plug in the included power adapter. There’s no power switch, so it starts on its own. Then <strong>wait 5 minutes</strong> while it starts up, connects to the signal and optimizes with the cell tower.
           </p>
         </div>
       </div>
 
-      <div class="step-row" data-for="fixed">
+      <div class="step-row" data-for="fixed" data-jump="tips">
         <div class="step-body">
           <div class="step-name">Find a Good Spot</div>
           <p class="step-text">
@@ -1048,12 +1174,25 @@
         </div>
       </div>
 
-      <div class="step-row" data-for="fixed">
+      <div class="step-row" data-for="fixed" data-jump="connect">
         <div class="step-body">
           <div class="step-name">Connect Your Devices</div>
           <p class="step-text">
             Your Wi-Fi name and password are printed on the bottom of the Orbi. Connect up to 64 devices.
           </p>
+        </div>
+      </div>
+
+      <div class="step-row" data-for="fixed" data-jump="wifi">
+        <div class="step-body">
+          <div class="step-name">Change Your Wi-Fi Name</div>
+          <ul class="step-list">
+            <li>Connect to your Orbi’s Wi-Fi</li>
+            <li>Open the Orbi app, or go to <strong>orbilogin.com</strong> in a web browser</li>
+            <li>Sign in with the admin login shown under <strong>Your App</strong> below</li>
+            <li>Open the Wi-Fi (Wireless) settings, enter your new name and password, then save</li>
+          </ul>
+          <p class="step-text">Your connected devices will disconnect. Reconnect them using the new name and password.</p>
         </div>
       </div>
 
@@ -1085,11 +1224,11 @@
       <div class="step-row" data-for="inseego fx4200">
         <div class="step-body">
           <div class="step-name">Connect Power</div>
-          <p class="step-text">Connect the included power adapter and plug it into the wall. If your router has a power switch or button, turn it on. Give it a few minutes to start up and connect.</p>
+          <p class="step-text">Connect the included power adapter and plug it into the wall. There’s no power switch, so it starts on its own. Then <strong>wait 5 minutes</strong> while it starts up, connects to the signal and optimizes with the cell tower.</p>
         </div>
       </div>
 
-      <div class="step-row" data-for="inseego fx4200">
+      <div class="step-row" data-for="inseego fx4200" data-jump="tips">
         <div class="step-body">
           <div class="step-name">Find a Good Spot</div>
           <p class="step-text">Your router gets its internet wirelessly from nearby cell towers, so <strong>where you put it makes a big difference.</strong></p>
@@ -1099,11 +1238,11 @@
             <li>Avoid basements, metal, concrete walls and large appliances</li>
           </ul>
           <div class="tip"><b>Pro tip: use your cell phone as a signal finder.</b>Turn Wi-Fi off, walk around, and see where you get the most bars. Start there. Phones on other networks may read differently, so use it as a guide.</div>
-          <p class="step-text" style="margin-top:14px"><strong>Feel free to experiment.</strong> After each move, plug it back in, wait a few minutes, and see which spot works best.</p>
+          <p class="step-text" style="margin-top:14px"><strong>Feel free to experiment.</strong> After each move, plug it back in, wait 5 minutes, and see which spot works best.</p>
         </div>
       </div>
 
-      <div class="step-row" data-for="inseego fx4200">
+      <div class="step-row" data-for="inseego fx4200" data-jump="connect">
         <div class="step-body">
           <div class="step-name">Connect Your Devices</div>
           <p class="step-text">Your <strong>Wi-Fi network name</strong> and <strong>Wi-Fi password</strong> are printed on the label on the <strong>bottom of your router</strong>.</p>
@@ -1122,6 +1261,19 @@
         </div>
       </div>
 
+      <div class="step-row" data-for="inseego fx4200" data-jump="wifi">
+        <div class="step-body">
+          <div class="step-name">Change Your Wi-Fi Name</div>
+          <ul class="step-list">
+            <li>Connect to your router’s Wi-Fi</li>
+            <li>In a web browser, go to <strong>192.168.1.1</strong> and sign in with the admin password <strong>More4Less$</strong></li>
+            <li>Select <strong>Network</strong>, then the <strong>Wi-Fi</strong> tab</li>
+            <li>Edit the primary network name and password, then select <strong>Save</strong></li>
+          </ul>
+          <p class="step-text">Your connected devices will disconnect. Reconnect them using the new name and password.</p>
+        </div>
+      </div>
+
       <div class="step-row" data-for="inseego fx4200">
         <div class="step-body">
           <div class="step-name">What the Light Means</div>
@@ -1131,7 +1283,7 @@
             <div class="led-row"><i class="blink" style="--c:#3b9dff" aria-hidden="true"></i><span><b>Blinking Blue</b>Weak 5G signal (1–2 bars). Try another spot.</span></div>
             <div class="led-row"><i class="" style="--c:#22b866" aria-hidden="true"></i><span><b>Solid Green</b>Strong 4G signal (3–5 bars)</span></div>
             <div class="led-row"><i class="blink" style="--c:#22b866" aria-hidden="true"></i><span><b>Blinking Green</b>Weak 4G signal (1–2 bars). Try another spot.</span></div>
-            <div class="led-row"><i class="" style="--c:#e5404f" aria-hidden="true"></i><span><b>Solid Red</b>Starting up. Give it a few minutes.</span></div>
+            <div class="led-row"><i class="" style="--c:#e5404f" aria-hidden="true"></i><span><b>Solid Red</b>Starting up. Give it 5 minutes.</span></div>
             <div class="led-row"><i class="blink" style="--c:#e5404f" aria-hidden="true"></i><span><b>Blinking Red</b>No service or SIM problem. Contact support.</span></div>
             <div class="led-row"><i class="" style="--c:#f5c518" aria-hidden="true"></i><span><b>Solid Yellow</b>Updating. Leave it plugged in.</span></div>
             <div class="led-row"><i class="blink" style="--c:#ffffff" aria-hidden="true"></i><span><b>Blinking White</b>Factory reset in progress. Contact support.</span></div>
@@ -1348,17 +1500,105 @@
         </div>
       </div>
 
-      <div class="step-row" data-for="mobile m6 fixed">
-        <div class="step-body">
-          <div class="step-name">Tips &amp; Tricks</div>
-          <p class="step-text">Want even better performance? Our tutorials cover placement, Wi-Fi optimization, and troubleshooting.</p>
-          <a href="/tutorials" class="step-link" id="tutorialsLink">
-            Browse Tutorials
-            <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
-          </a>
+
+    </div>
+  </div>
+
+  <!-- ── SECTION: Advanced Settings & Tutorials ───────────────── -->
+  <div class="guide-section" id="sec-adv" data-jump="adv">
+    <div class="guide-inner">
+      <h2 class="section-title" style="margin-bottom:12px">Advanced Settings &amp; Tutorials</h2>
+      <p class="adv-intro">Need more help? Tap anything below to open a simple step-by-step guide for your device.</p>
+
+      <div data-for="mobile">
+        <a class="adv-all" href="/tutorials#mobile">
+          <span>See all Nighthawk M1 tutorials</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+        </a>
+        <h3 class="adv-group">Something not working?</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#mobile-update-apn"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="adv-txt"><span class="adv-t">No internet connection</span><span class="adv-s">Update your APN settings</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#mobile-manual-network"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"/></svg></span><span class="adv-txt"><span class="adv-t">Can’t find or join the network</span><span class="adv-s">Choose your network by hand</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#mobile-band-locking"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="adv-txt"><span class="adv-t">Slow or unstable speeds</span><span class="adv-s">Improve your speed with band locking</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+        </div>
+        <h3 class="adv-group">Change a setting or learn more</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#mobile-wifi-range"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wifi"/></svg></span><span class="adv-txt"><span class="adv-t">Wi-Fi doesn’t reach far enough</span><span class="adv-s">Get Wi-Fi to more of your home</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#mobile-battery-free"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-battery"/></svg></span><span class="adv-txt"><span class="adv-t">Use it without the battery</span><span class="adv-s">Run your device on power only</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+        </div>
+      </div>
+      <div data-for="m6">
+        <a class="adv-all" href="/tutorials#m6">
+          <span>See all Nighthawk M6 tutorials</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+        </a>
+        <h3 class="adv-group">Something not working?</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#m6-update-apn"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="adv-txt"><span class="adv-t">No internet connection</span><span class="adv-s">Update your APN settings</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#m6-manual-network"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"/></svg></span><span class="adv-txt"><span class="adv-t">Can’t find or join the network</span><span class="adv-s">Choose your network by hand</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#m6-band-locking"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="adv-txt"><span class="adv-t">Slow or unstable speeds</span><span class="adv-s">Improve your speed with band locking</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+        </div>
+        <h3 class="adv-group">Change a setting or learn more</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#m6-wifi-range"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wifi"/></svg></span><span class="adv-txt"><span class="adv-t">Wi-Fi doesn’t reach far enough</span><span class="adv-s">Get Wi-Fi to more of your home</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#m6-battery-free"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-battery"/></svg></span><span class="adv-txt"><span class="adv-t">Use it without the battery</span><span class="adv-s">Run your device on power only</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+        </div>
+      </div>
+      <div data-for="fixed">
+        <a class="adv-all" href="/tutorials#fixed">
+          <span>See all Orbi tutorials</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+        </a>
+        <h3 class="adv-group">Something not working?</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#fixed-update-apn"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="adv-txt"><span class="adv-t">No internet connection</span><span class="adv-s">Update your APN settings</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#fixed-manual-network"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signal"/></svg></span><span class="adv-txt"><span class="adv-t">Can’t find or join the network</span><span class="adv-s">Choose your network by hand</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#fixed-factory-reset"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reset"/></svg></span><span class="adv-txt"><span class="adv-t">Start over (factory reset)</span><span class="adv-s">Put the Orbi back to how it came</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+        </div>
+        <h3 class="adv-group">Change a setting or learn more</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#fixed-wifi-name"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span><span class="adv-txt"><span class="adv-t">Change your Wi-Fi name or password</span><span class="adv-s">Make it easy to remember</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+        </div>
+      </div>
+      <div data-for="inseego">
+        <a class="adv-all" href="/tutorials#inseego">
+          <span>See all FX-3100 tutorials</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+        </a>
+        <h3 class="adv-group">Something not working?</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#inseego-lights"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="adv-txt"><span class="adv-t">What do the lights mean?</span><span class="adv-s">Understand what each light is telling you</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#inseego-connect"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-devices"/></svg></span><span class="adv-txt"><span class="adv-t">Connect your phone, TV or laptop</span><span class="adv-s">Join your devices to Wi-Fi</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#inseego-antenna"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-antenna"/></svg></span><span class="adv-txt"><span class="adv-t">Boost a weak signal</span><span class="adv-s">Add an external antenna</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+        </div>
+        <h3 class="adv-group">Change a setting or learn more</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#inseego-wifi-name"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span><span class="adv-txt"><span class="adv-t">Change your Wi-Fi name or password</span><span class="adv-s">Make it easy to remember</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#inseego-placement"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="adv-txt"><span class="adv-t">Find the best spot</span><span class="adv-s">Where to place your device for the best signal</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#inseego-setup"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span><span class="adv-txt"><span class="adv-t">First-time setup</span><span class="adv-s">Get connected step by step</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+        </div>
+      </div>
+      <div data-for="fx4200">
+        <a class="adv-all" href="/tutorials#fx4200">
+          <span>See all FX-4200 tutorials</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
+        </a>
+        <h3 class="adv-group">Something not working?</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#fx4200-lights"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bulb"/></svg></span><span class="adv-txt"><span class="adv-t">What do the lights mean?</span><span class="adv-s">Understand what each light is telling you</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#fx4200-connect"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-devices"/></svg></span><span class="adv-txt"><span class="adv-t">Connect your phone, TV or laptop</span><span class="adv-s">Join your devices to Wi-Fi</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#fx4200-antenna"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-antenna"/></svg></span><span class="adv-txt"><span class="adv-t">Boost a weak signal</span><span class="adv-s">Add an external antenna</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+        </div>
+        <h3 class="adv-group">Change a setting or learn more</h3>
+        <div class="adv-list">
+          <a class="adv-item" href="/tutorials#fx4200-wifi-name"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span><span class="adv-txt"><span class="adv-t">Change your Wi-Fi name or password</span><span class="adv-s">Make it easy to remember</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#fx4200-placement"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="adv-txt"><span class="adv-t">Find the best spot</span><span class="adv-s">Where to place your device for the best signal</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#fx4200-setup"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span><span class="adv-txt"><span class="adv-t">First-time setup</span><span class="adv-s">Get connected step by step</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
+          <a class="adv-item" href="/tutorials#fx4200-display"><span class="adv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-screen"/></svg></span><span class="adv-txt"><span class="adv-t">Using the screen</span><span class="adv-s">What you can see and do on the display</span></span><svg class="adv-chev" viewBox="0 0 16 16" aria-hidden="true"><polyline points="6,3 11,8 6,13"/></svg></a>
         </div>
       </div>
 
+      <p class="adv-foot">Can’t find what you need? <a href="/contact">Contact us any time</a>.</p>
     </div>
   </div>
 
@@ -1522,6 +1762,14 @@
   document.getElementById('openBtn').addEventListener('click', function () { open(keys[current]); });
   window.addEventListener('resize', function () { goTo(current, false); });
 
+  /* ── Banner jump buttons ─────────────────────────── */
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.querySelector('[data-jump="' + b.getAttribute('data-go') + '"]:not([hidden])');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
   /* ── Guide: each device has its own link (#mobile, #fixed, #m6, #inseego) ── */
   var openedHere = false;
 
@@ -1540,7 +1788,6 @@
       el.hidden = el.getAttribute('data-for').split(' ').indexOf(type) === -1;
     });
     document.getElementById('deviceName').textContent = cards[i].getAttribute('data-name');
-    document.getElementById('tutorialsLink').setAttribute('href', '/tutorials#' + (type === 'm6' ? 'mobile' : type));
     hero.classList.add('compact');
     guide.classList.add('visible');
     window.scrollTo(0, 0);
