@@ -47,13 +47,31 @@
     .log .empty{color:var(--ink-4);justify-content:center}
     .clear{background:none;border:none;color:var(--ink-4);font-family:inherit;font-size:.78rem;cursor:pointer;margin-top:10px}
     .pac-container{border-radius:14px;border:1px solid var(--border);box-shadow:0 12px 32px rgba(0,0,0,.12);font-family:'Figtree',sans-serif;margin-top:6px}
+    /* ── password gate ── */
+    body.locked main, body.locked .nav .tag{visibility:hidden}
+    .gate{position:fixed;inset:60px 0 0 0;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+    body.locked .gate{display:flex}
+    .gate-card{width:100%;max-width:360px;background:#fff;border:1.5px solid var(--border);border-radius:24px;padding:28px 24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.05)}
+    .gate-card h2{font-size:1.4rem;font-weight:800;letter-spacing:-.03em;margin-bottom:6px}
+    .gate-card p{color:var(--ink-3);font-size:.9rem;margin-bottom:18px}
+    .gate-err{min-height:22px;margin-top:10px;font-size:.85rem;font-weight:600;color:var(--red);text-align:center}
   </style>
 </head>
-<body>
+<body class="locked">
   <nav class="nav"><div class="nav-inner">
     <img src="https://more4lessplans.ca/assets/img/logos/logo.png" alt="More4Less">
     <span class="tag">Internal</span>
   </div></nav>
+
+  <div class="gate" id="gate">
+    <form class="gate-card" id="gateForm" autocomplete="off">
+      <h2>Enter Password</h2>
+      <p>This page is private.</p>
+      <div class="field"><input type="password" id="gatePw" placeholder="Password" autofocus></div>
+      <button type="submit" class="send">Unlock</button>
+      <div class="gate-err" id="gateErr" role="alert"></div>
+    </form>
+  </div>
 
   <main>
     <div class="eyebrow">Promo Campaign</div>
@@ -83,6 +101,30 @@
   </main>
 
   <script>
+  // ── Password gate (client-side; keeps bots and casual visitors out) ──
+  (function(){
+    var HASH = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918'; // SHA-256 of the password
+    var KEY = 'm4l_promo_unlocked';
+    function sha(str){
+      if(!(window.crypto && crypto.subtle)) return Promise.resolve(null);
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(b){
+        return Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    function unlock(){ document.body.classList.remove('locked'); }
+    try{ if(sessionStorage.getItem(KEY) === '1'){ unlock(); return; } }catch(e){}
+    var f = document.getElementById('gateForm'), pw = document.getElementById('gatePw'), err = document.getElementById('gateErr');
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      sha(pw.value).then(function(h){
+        if(h === HASH){ try{ sessionStorage.setItem(KEY,'1'); }catch(x){} unlock(); }
+        else { err.textContent = 'Incorrect password.'; pw.value = ''; pw.focus(); }
+      });
+    });
+    pw.focus();
+  })();
+  </script>
+  <script>
   (function(){
     // ── CONFIG ─────────────────────────────────────────────
     var WEBHOOK_URL = 'https://hook.us1.make.com/xz1wtsmmibn30e9b7prh66zqq48lscit';
@@ -95,7 +137,7 @@
     var btn = document.getElementById('sendBtn');
     var statusEl = document.getElementById('status');
     var listEl = document.getElementById('logList');
-    var place = {street:'', city:'', province:'', postal:''};
+    var place = {street:'', apt:'', city:'', province:'', postal:''};
     var LOG_KEY = 'm4l_promo_log';
 
     document.getElementById('codeLabel').textContent = PROMO_CODE;
@@ -113,6 +155,7 @@
         var c = {}; p.address_components.forEach(function(x){ x.types.forEach(function(t){ c[t] = x.short_name; }); });
         place = {
           street: ((c.street_number||'') + ' ' + (c.route||'')).trim(),
+          apt: c.subpremise || '',
           city: c.locality || c.sublocality || c.postal_town || '',
           province: c.administrative_area_level_1 || '',
           postal: c.postal_code || ''
@@ -122,7 +165,7 @@
       return true;
     }
     var tries = 0, t = setInterval(function(){ if(initPlaces() || ++tries > 40) clearInterval(t); }, 250);
-    addrEl.addEventListener('input', function(){ place = {street:'',city:'',province:'',postal:''}; });
+    addrEl.addEventListener('input', function(){ place = {street:'',apt:'',city:'',province:'',postal:''}; });
     addrEl.addEventListener('keydown', function(e){ if(e.key==='Enter' && document.querySelector('.pac-container .pac-item')) e.preventDefault(); });
 
     // ── Log (this browser only) ──
@@ -154,7 +197,8 @@
       var body = new URLSearchParams({
         email: email,
         address: address,
-        street: place.street,
+        street: place.street || address,   // falls back to the typed text if autocomplete wasn't used
+        apt: place.apt,
         city: place.city,
         province: place.province,
         postal: place.postal,
@@ -170,7 +214,7 @@
           a.unshift({ email: email, when: new Date().toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) });
           saveLog(a); renderLog();
           setStatus('Sent to ' + email, 'ok');
-          form.reset(); place = {street:'',city:'',province:'',postal:''}; emailEl.focus();
+          form.reset(); place = {street:'',apt:'',city:'',province:'',postal:''}; emailEl.focus();
         })
         .catch(function(){ setStatus('Network error. Nothing was sent. Try again.', 'err'); })
         .finally(function(){ btn.disabled = false; });
