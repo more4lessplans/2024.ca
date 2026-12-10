@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://maps.googleapis.com">
-  <link rel="preload" as="image" href="banner.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/gallery/banner.webp" type="image/webp" fetchpriority="high">
 
   <!-- 3. SEO Title & Description -->
   <title>Wireless Internet | High-Speed LTE & 5G Internet Across Canada</title>
@@ -249,7 +249,7 @@
 
     /* ─── Hero background ───────────────────────────────────────
        Layer stack (bottom → top), all inside .hero-bg:
-         ::before      photo (banner.webp) with a one-time settle zoom
+         ::before      photo (assets/img/gallery/banner.webp) with a one-time settle zoom
          .hero-scrim   tonal grade: brand glow at the signal source,
                        legibility pool behind the copy, vignette, bottom fade
          .hero-waves   SVG radio field: masked concentric rings, dashed
@@ -268,7 +268,7 @@
     }
     .hero-bg::before {
       content: ''; position: absolute; inset: 0; z-index: 0;
-      background: #121216 url('banner.webp') center / cover no-repeat;
+      background: #121216 url('assets/img/gallery/banner.webp') center / cover no-repeat;
       transform: scale(1.06);
       animation: heroSettle 2.4s var(--ease-out) forwards;
       will-change: transform;
@@ -1691,7 +1691,7 @@
       scroll-snap-type: x mandatory;
     }
     @media (min-width: 641px)  { .pricing-grid.is-track { --card-w: 350px; } }
-    @media (min-width: 1101px) { .pricing-grid.is-track { --card-w: 380px; } }
+    @media (min-width: 1101px) { .pricing-grid.is-track { --card-w: 420px; } }
     .pricing-grid.is-track .plan-card:nth-child(3) { margin-left: 0; }
     .pricing-grid.is-track .plan-card {
       scroll-snap-align: center; scroll-snap-stop: always;
@@ -1711,6 +1711,108 @@
     .swipe-dot.is-active { width: 18px; background: var(--ink-2); opacity: 1; }
     @media (min-width: 1101px) { .swipe-hint { display: none; } }
     @media (prefers-reduced-motion: reduce) { .pricing-grid.is-track .plan-card { transition: none; } }
+
+    /* ═══════════════════════════════════════════════════════════
+       FIT HINT — desktop only. A quiet, debossed mini-track that
+       fills the empty space left of the first card and shows the
+       row can be browsed. Fades away once the visitor moves on.
+    ═══════════════════════════════════════════════════════════ */
+    .fit-hint { display: none; }
+    @media (min-width: 900px) {
+      .fit-hint { display: block; position: relative; height: 0; z-index: 1; pointer-events: none; }
+      .fit-hint-inner {
+        position: absolute; top: 150px; left: var(--fit-x, 0px); width: var(--fit-w, 0px);
+        display: flex; justify-content: flex-end;
+        opacity: 0; transform: translateX(-14px);
+        transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out);
+      }
+      .fit-hint.is-in.is-start .fit-hint-inner { opacity: 1; transform: none; }
+      .fit-hint.is-narrow .fit-hint-inner { display: none; }
+      .fit-body { width: 100%; max-width: 380px; }
+      .fit-eyebrow {
+        font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--ink-4); margin-bottom: 10px;
+      }
+      .fit-title {
+        font-size: 1.32rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15;
+        color: var(--ink-3); margin-bottom: 8px;
+      }
+      .fit-title span { color: var(--ink-2); }
+      .fit-text { font-size: 0.78rem; line-height: 1.6; color: var(--ink-4); margin: 0 0 22px; max-width: 290px; }
+
+      .fit-row { display: flex; align-items: center; gap: 14px; }
+      /* the debossed rail — pressed into the page like the switch track above */
+      .fit-rail {
+        position: relative; flex: 0 0 auto; display: flex; gap: 8px; padding: 6px;
+        border-radius: 14px; background: #ececf0;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.06), inset 0 0 0 1px rgba(0,0,0,0.035), 0 1px 0 rgba(255,255,255,0.9);
+      }
+      .fit-slot {
+        position: relative; width: 30px; height: 40px; border-radius: 8px;
+        background: rgba(0,0,0,0.025); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.035);
+      }
+      .fit-slot:nth-child(3) { margin-left: 8px; } /* small gap between Home and Go */
+      .fit-slot::before, .fit-slot::after {
+        content: ''; position: absolute; left: 7px; height: 2px; border-radius: 2px; background: rgba(0,0,0,0.07);
+      }
+      .fit-slot::before { top: 9px; width: 12px; }
+      .fit-slot::after  { top: 15px; width: 16px; }
+      /* the lifted thumb — same white, same shadow as .seg-thumb */
+      .fit-lift {
+        position: absolute; top: 6px; left: 6px; width: 30px; height: 40px; border-radius: 8px;
+        background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.07);
+        animation: fitStep 8s var(--ease-out) infinite; animation-play-state: paused;
+      }
+      .fit-lift::before, .fit-lift::after {
+        content: ''; position: absolute; left: 7px; height: 2px; border-radius: 2px; background: var(--ink-4);
+      }
+      .fit-lift::before { top: 9px; width: 12px; background: var(--red); opacity: 0.55; }
+      .fit-lift::after  { top: 15px; width: 16px; opacity: 0.6; }
+      .fit-hint.is-in .fit-lift, .fit-hint.is-in .fit-line::after { animation-play-state: running; }
+
+      /* hairline that leads the eye to the card, with a travelling glint */
+      .fit-line {
+        position: relative; flex: 1; height: 1px; min-width: 40px;
+        background: linear-gradient(90deg, rgba(0,0,0,0.10), rgba(0,0,0,0.04));
+      }
+      .fit-line::after {
+        content: ''; position: absolute; top: -1px; left: 0; width: 56px; height: 3px; border-radius: 3px;
+        background: linear-gradient(90deg, transparent, rgba(215,60,89,0.45), transparent);
+        animation: fitGlint 8s var(--ease-in-out) infinite; animation-play-state: paused;
+      }
+
+      .fit-legend {
+        display: flex; gap: 0; margin-top: 9px; padding-left: 6px;
+        font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4);
+      }
+      .fit-legend span:first-child { width: 84px; }
+    }
+    /* half-screen windows: slightly smaller type; the arrow buttons aren't shown here */
+    .fit-copy-narrow { display: none; }
+    @media (max-width: 1100px) { .fit-copy-wide { display: none; } .fit-copy-narrow { display: inline; } }
+    @media (min-width: 900px) and (max-width: 1239px) {
+      .fit-title { font-size: 1.15rem; }
+      .fit-text { font-size: 0.74rem; }
+      .fit-line { min-width: 16px; }
+    }
+    /* slot x-offsets: 0, 38, 84 (extra 8px group gap), 122 */
+    @keyframes fitStep {
+      0%, 12%   { transform: translateX(0); }
+      20%, 32%  { transform: translateX(38px); }
+      40%, 52%  { transform: translateX(84px); }
+      60%, 72%  { transform: translateX(122px); }
+      84%, 100% { transform: translateX(0); }
+    }
+    @keyframes fitGlint {
+      0%, 14%   { left: 0; opacity: 0; }
+      22%       { opacity: 1; }
+      44%       { left: calc(100% - 56px); opacity: 0; }
+      100%      { left: calc(100% - 56px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fit-lift, .fit-line::after { animation: none !important; }
+      .fit-hint-inner { transition: opacity 0.3s ease; transform: none !important; }
+    }
 
     /* Spacing under the hero now that the value strip is gone */
     .hero { margin-bottom: clamp(48px, 8vw, 80px); }
@@ -1754,6 +1856,31 @@
       /* two pulses are plenty on a narrow screen, spaced evenly */
       .hw-pulse:nth-of-type(3) { display: none; }
       .hw-pulse:nth-of-type(2) { animation-delay: 3.75s; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       PHONE — shorter cards (spacing only; text and images unchanged)
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 640px) {
+      .pricing-grid.is-track .plan-card { padding: 22px 22px 20px; }
+      .pricing-grid.is-track .plan-card .card-badges { margin-bottom: 8px; }
+      .pricing-grid.is-track .plan-card .card-subtitle { margin-bottom: 14px; }
+      .pricing-grid.is-track .plan-card .card-device-row { min-height: 0; margin-bottom: 14px; }
+      .pricing-grid.is-track .plan-card .card-divider { margin-bottom: 12px; }
+      .pricing-grid.is-track .plan-card .included-label { margin-bottom: 6px; }
+      .pricing-grid.is-track .plan-card .feature-list { margin-bottom: 14px; }
+      .pricing-grid.is-track .plan-card .feature-item { padding: 7px 0; }
+      .pricing-grid.is-track .plan-card .btn-cta { padding: 16px 20px; }
+      .pricing-grid.is-track .plan-card .card-footer { padding-top: 10px; }
+    }
+    /* shorter phones: trim a little more */
+    @media (max-width: 640px) and (max-height: 750px) {
+      .pricing-grid.is-track .plan-card { padding-top: 18px; padding-bottom: 16px; }
+      .pricing-grid.is-track .plan-card .card-subtitle { margin-bottom: 10px; }
+      .pricing-grid.is-track .plan-card .card-device-row { margin-bottom: 10px; }
+      .pricing-grid.is-track .plan-card .feature-item { padding: 5px 0; }
+      .pricing-grid.is-track .plan-card .feature-list { margin-bottom: 12px; }
+      .pricing-grid.is-track .plan-card .btn-cta { padding: 14px 20px; }
     }
   </style>
 </head>
@@ -1942,6 +2069,24 @@
     </div>
     <p class="seg-caption" id="segCaption" aria-live="polite">Plug-in power. Built for the whole household.</p>
     <div class="swipe-cue" id="swipeCue" aria-hidden="true"></div>
+  </div>
+
+  <div class="fit-hint is-start" id="fitHint" aria-hidden="true">
+    <div class="fit-hint-inner">
+      <div class="fit-body">
+        <div class="fit-eyebrow">4 Devices &middot; 2 Ways to Connect</div>
+        <div class="fit-title">Browse them all. <span>Pick your best fit.</span></div>
+        <p class="fit-text"><span class="fit-copy-wide">Scroll sideways, tap a card or use the arrows</span><span class="fit-copy-narrow">Scroll sideways or tap a card</span> to compare every device.</p>
+        <div class="fit-row">
+          <div class="fit-rail">
+            <span class="fit-slot"></span><span class="fit-slot"></span><span class="fit-slot"></span><span class="fit-slot"></span>
+            <span class="fit-lift"></span>
+          </div>
+          <span class="fit-line"></span>
+        </div>
+        <div class="fit-legend"><span>At Home</span><span>On the Go</span></div>
+      </div>
+    </div>
   </div>
 
   <div class="pricing-grid is-track" id="deviceTrack" tabindex="0" role="region" aria-label="Devices — scroll sideways to browse">
@@ -2616,13 +2761,32 @@
     });
   });
 
+  /* Pricing links: centre the device card in the space below the nav.
+     If the card is taller than that space, show it from its top. */
+  function scrollToCards(behavior) {
+    var card = document.querySelector('#deviceTrack .plan-card.is-active') ||
+               document.querySelector('#deviceTrack .plan-card');
+    if (!card) return;
+    var navH = document.querySelector('.nav').offsetHeight;
+    var rect = card.getBoundingClientRect();
+    var gap  = Math.max(8, (window.innerHeight - navH - rect.height) / 2);
+    window.scrollTo({ top: rect.top + window.pageYOffset - navH - gap, behavior: behavior });
+  }
+  /* same position when arriving from another page via /#pricing */
+  if (location.hash === '#pricing') {
+    window.addEventListener('load', function () { scrollToCards('auto'); });
+  }
+
   /* Smooth scroll + mobile close */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var target = document.querySelector(a.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      var doScroll = function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      var doScroll = function () {
+        if (a.getAttribute('href') === '#pricing') scrollToCards('smooth');
+        else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
       if (overlay.classList.contains('active')) { toggleMenu(); setTimeout(doScroll, 380); }
       else doScroll();
     });
@@ -3097,10 +3261,28 @@
   hint.textContent = 'Swipe \u2192';
 
   /* gutter lets the track bleed to the screen edge; side padding lets the first and last card reach the centre */
+  var fit = document.getElementById('fitHint');
   function layout() {
     track.style.setProperty('--gut', Math.max(0, track.parentElement.getBoundingClientRect().left) + 'px');
-    track.style.setProperty('--side', Math.max(0, (track.clientWidth - cards[0].offsetWidth) / 2) + 'px');
+    var side = Math.max(0, (track.clientWidth - cards[0].offsetWidth) / 2);
+    track.style.setProperty('--side', side + 'px');
+    /* fit hint spans from the section edge to just short of the centred first card */
+    if (fit) {
+      var cardLeft = track.getBoundingClientRect().left + side;
+      var fitLeft  = fit.getBoundingClientRect().left;
+      var start = fitLeft, w = cardLeft - start - 56;
+      /* on narrower windows, borrow the page margin so there is still room */
+      if (w < 300) { start = Math.min(fitLeft, 24); w = cardLeft - start - 28; }
+      fit.style.setProperty('--fit-x', (start - fitLeft) + 'px');
+      fit.style.setProperty('--fit-w', Math.max(0, w) + 'px');
+      fit.classList.toggle('is-narrow', w < 210);
+    }
   }
+  if (fit && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { fit.classList.toggle('is-in', e.isIntersecting); });
+    }, { rootMargin: '0px 0px -25% 0px' }).observe(track);
+  } else if (fit) { fit.classList.add('is-in'); }
   function centreLeft(i) { return cards[i].offsetLeft + cards[i].offsetWidth / 2 - track.clientWidth / 2; }
 
   function setGroup(g) {
@@ -3124,6 +3306,7 @@
       });
       dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); });
       setGroup(i >= FIRST_PORTABLE ? 1 : 0);
+      if (fit) fit.classList.toggle('is-start', i === 0);
     }
     if (prev) prev.classList.toggle('is-disabled', i === 0);
     if (next) next.classList.toggle('is-disabled', i === cards.length - 1);
