@@ -1,40 +1,22 @@
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
-  <!-- ── CHARACTER & COMPATIBILITY ────────────────────────────── -->
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-  <!-- ── VIEWPORT ──────────────────────────────────────────────── -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-
-  <!-- ── PRIMARY META ──────────────────────────────────────────── -->
-  <title>Getting Started | More4Less Wireless Internet</title>
-  <meta name="description" content="Set up your More4Less device in minutes. Follow this step-by-step guide to power on your device, connect to Wi-Fi, and start using your unlimited LTE &amp; 5G internet plan.">
+  <title>SIM Card Guide | More4Less Wireless Internet</title>
+  <meta name="description" content="Got your new SIM card? Choose your device and see how to put it in, then check your APN settings.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="author" content="More4Less Wireless Internet">
-  <link rel="canonical" href="https://more4lessplans.ca/getting-started">
 
-  <!-- ── OPEN GRAPH (Facebook, LinkedIn, iMessage, etc.) ───────── -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="More4Less Wireless Internet">
-  <meta property="og:url" content="https://more4lessplans.ca/getting-started">
-  <meta property="og:title" content="Getting Started | More4Less Wireless Internet">
-  <meta property="og:description" content="Set up your More4Less device in minutes. Step-by-step guide for your unlimited LTE &amp; 5G internet plan — no technician required.">
+  <meta property="og:title" content="SIM Card Guide | More4Less Wireless Internet">
+  <meta property="og:description" content="Choose your device and see how to put in your new SIM card.">
   <meta property="og:image" content="https://more4lessplans.ca/assets/img/og-main.webp">
-  <meta property="og:image:alt" content="More4Less Wireless Internet — Quick Start Guide">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_CA">
 
-  <!-- ── TWITTER / X CARD ──────────────────────────────────────── -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Getting Started | More4Less Wireless Internet">
-  <meta name="twitter:description" content="Set up your More4Less device in minutes. Step-by-step guide for your unlimited LTE &amp; 5G internet plan — no technician required.">
-  <meta name="twitter:image" content="https://more4lessplans.ca/assets/img/og-main.webp">
-  <meta name="twitter:image:alt" content="More4Less Wireless Internet — Quick Start Guide">
-
-  <!-- ── THEME & APP ────────────────────────────────────────────── -->
   <meta name="theme-color" content="#2E2F33">
   <meta name="color-scheme" content="dark">
   <meta name="application-name" content="More4Less">
@@ -44,14 +26,12 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="format-detection" content="telephone=no">
 
-  <!-- ── FAVICONS ───────────────────────────────────────────────── -->
   <link rel="icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
   <link rel="manifest" href="assets/img/favicons/site.webmanifest">
 
-  <!-- ── FONTS ─────────────────────────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
@@ -310,82 +290,125 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ── DEVICE CARDS ────────────────────────────────────────────── */
-    .device-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 14px; width: 100%; max-width: 580px;
-      opacity: 0; transform: translateY(14px);
+    /* ── DEVICE SELECTOR ─────────────────────────────────────────── */
+    .setup-hero { overflow-y: auto; overflow-x: hidden; align-items: stretch; }
+    .setup-hero::before, .setup-hero::after { position: fixed; }
+    .hero-inner { margin: auto; padding: calc(var(--nav-h) + 24px) 0 28px; max-width: 980px; }
+    .hero-badge { margin-bottom: 20px; }
+    .hero-sub { margin-bottom: 14px; padding: 0 20px; }
+    .picker {
+      --card: min(270px, 62vw);
+      width: 100%; opacity: 0;
       animation: revealUp 0.75s var(--ease-out) 0.44s forwards;
     }
-
+    .track {
+      display: flex; gap: 16px; overflow-x: auto; position: relative;
+      scroll-snap-type: x mandatory; scrollbar-width: none;
+      padding: 18px calc(50% - var(--card) / 2) 30px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+    .track::-webkit-scrollbar { display: none; }
     .device-card {
-      background: rgba(255,255,255,0.05);
-      border: 1.5px solid rgba(255,255,255,0.11);
-      border-radius: var(--rXL);
-      padding: 32px 20px 26px;
-      cursor: pointer;
-      display: flex; flex-direction: column; align-items: center;
-      text-align: center; position: relative; overflow: hidden;
-      transition:
-        border-color 0.28s ease,
-        background 0.28s ease,
-        box-shadow 0.28s ease,
-        transform 0.32s var(--spring),
-        opacity 0.32s ease;
+      flex: 0 0 var(--card); scroll-snap-align: center; scroll-snap-stop: always;
+      font-family: inherit; color: inherit; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 24px 18px 22px; border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.025));
+      transform: scale(0.88); opacity: 0.55;
+      transition: transform 0.45s var(--ease-out), opacity 0.45s ease, border-color 0.3s, box-shadow 0.45s;
+      -webkit-tap-highlight-color: transparent;
     }
-    .device-card::after {
-      content: ''; position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px; background: var(--red);
-      border-radius: 0 0 var(--rXL) var(--rXL);
-      transform: scaleX(0);
-      transition: transform 0.32s var(--ease-out);
+    .device-card.active {
+      transform: scale(1); opacity: 1;
+      border-color: rgba(215,60,89,0.55);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 14px 26px rgba(0,0,0,0.30);
     }
-    .device-card:hover {
-      border-color: rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.08);
-      transform: translateY(-3px);
-      box-shadow: 0 18px 48px rgba(0,0,0,0.32);
-    }
-    .device-card:hover::after { transform: scaleX(1); }
-    .device-card.selected {
-      border-color: var(--red);
-      background: rgba(215,60,89,0.08);
-      box-shadow: 0 0 0 4px rgba(215,60,89,0.14), 0 18px 48px rgba(0,0,0,0.32);
-      transform: translateY(-3px);
-    }
-    .device-card.selected::after { transform: scaleX(1); }
-    .device-card.unselected { opacity: 0.28; transform: none; }
-
-    .sel-badge {
-      position: absolute; top: 12px; right: 12px;
-      background: var(--red); color: #fff;
-      font-size: 0.59rem; font-weight: 800;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 3px 9px; border-radius: var(--rFull);
-      opacity: 0; transform: scale(0.75) translateY(-4px);
-      transition: opacity 0.28s ease, transform 0.28s var(--spring);
-    }
-    .device-card.selected .sel-badge { opacity: 1; transform: scale(1) translateY(0); }
-
+    .device-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     .card-img-wrap {
-      height: 110px; display: flex;
-      align-items: center; justify-content: center;
-      margin-bottom: 16px;
+      width: 100%; height: 150px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 55%, rgba(215,60,89,0.16), transparent 62%);
     }
-    .card-img-wrap img {
-      max-height: 100%; width: auto;
-      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.26));
-      transition: transform 0.38s var(--spring);
+    .card-img-wrap img { max-width: 88%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.35)); }
+    .dc-title { display: block; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.025em; color: var(--on-dark); margin-bottom: 4px; }
+    .dc-desc { display: block; font-size: 0.82rem; color: var(--on-dark-2); line-height: 1.5; }
+    .picker-nav { display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .arrow {
+      width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #fff;
+      display: flex; align-items: center; justify-content: center; transition: background 0.2s, opacity 0.2s;
     }
-    .device-card:hover .card-img-wrap img,
-    .device-card.selected .card-img-wrap img { transform: scale(1.06) translateY(-3px); }
+    .arrow:hover { background: rgba(255,255,255,0.13); }
+    .arrow:disabled { opacity: 0.25; cursor: default; }
+    .arrow svg, .open-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+    .dots { display: flex; gap: 4px; }
+    .dot { width: 18px; height: 24px; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .dot::before { content: ''; width: 7px; height: 7px; border-radius: var(--rFull); background: rgba(255,255,255,0.25); transition: width 0.3s var(--ease-out), background 0.3s; }
+    .dot[aria-current="true"] { width: 30px; }
+    .dot[aria-current="true"]::before { width: 22px; background: var(--red); }
+    .open-btn {
+      margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+      font-family: inherit; font-size: 0.98rem; font-weight: 700; color: #fff;
+      background: var(--red); border: none; border-radius: var(--rFull); padding: 15px 32px;
+      box-shadow: 0 10px 28px rgba(215,60,89,0.35); transition: background 0.2s, transform 0.28s var(--spring);
+    }
+    .open-btn:hover { background: var(--red-deep); transform: translateY(-1px); }
 
-    .dc-title {
-      font-size: 0.95rem; font-weight: 800;
-      letter-spacing: -0.02em; color: var(--on-dark); margin-bottom: 4px;
+    /* ── PREMIUM POLISH ──────────────────────────────────────────── */
+    .setup-hero { background: radial-gradient(ellipse 90% 60% at 50% 0%, #3a3b41 0%, var(--dark) 60%); }
+    .hero-badge { letter-spacing: 0.16em; font-weight: 600; border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); }
+    .hero-headline { font-weight: 800; letter-spacing: -0.045em; line-height: 1.04; padding: 0 20px; }
+    .hero-sub { font-size: 1rem; max-width: 400px; color: var(--on-dark-3); line-height: 1.65; }
+    .track { padding-top: 52px; padding-bottom: 60px; margin: -26px 0 -22px; }
+    .picker-nav { position: relative; z-index: 2; }
+    .device-card {
+      position: relative; overflow: hidden;
+      padding: 26px 20px 22px; border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: linear-gradient(165deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 55%, rgba(255,255,255,0.035) 100%);
+      transform: scale(0.86); opacity: 0.45;
     }
-    .dc-desc { font-size: 0.76rem; color: var(--on-dark-3); line-height: 1.5; }
+    .device-card::before {
+      content: ''; position: absolute; top: 0; left: 14%; right: 14%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.40), transparent);
+    }
+    .device-card.active {
+      border-color: rgba(255,255,255,0.14);
+      box-shadow: 0 0 0 1px rgba(215,60,89,0.40), 0 16px 30px rgba(0,0,0,0.38), 0 0 44px rgba(215,60,89,0.12);
+    }
+    .card-img-wrap { height: 170px; margin-bottom: 18px; background: radial-gradient(ellipse 60% 50% at 50% 58%, rgba(215,60,89,0.20), transparent 70%); }
+    .card-img-wrap img { transition: transform 0.6s var(--ease-out); }
+    .device-card.active .card-img-wrap img { transform: translateY(-4px) scale(1.04); }
+    .dc-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .dc-desc { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-3); }
+    .dc-cta {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
+      font-size: 0.78rem; font-weight: 700; color: var(--red); letter-spacing: 0.01em;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.4s ease, transform 0.4s var(--ease-out);
+    }
+    .dc-cta svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+    .device-card.active .dc-cta { opacity: 1; transform: none; }
+    .arrow { border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); }
+    .open-btn {
+      margin-top: 22px; padding: 16px 34px; letter-spacing: 0.01em;
+      background: linear-gradient(180deg, #e0455f 0%, var(--red) 55%, var(--red-deep) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 30px rgba(215,60,89,0.38);
+    }
+    .open-btn:hover { background: linear-gradient(180deg, #e44b65 0%, #cf3652 55%, #a92942 100%); }
+    .open-btn svg { transition: transform 0.28s var(--spring); }
+    .open-btn:hover svg { transform: translateX(3px); }
+    .section-title { letter-spacing: -0.045em; }
+
+    @media (max-height: 740px) {
+      .hero-badge { display: none; }
+      .hero-headline { font-size: 2.3rem; }
+      .card-img-wrap { height: 110px; margin-bottom: 10px; }
+      .dc-cta { margin-top: 10px; }
+      .device-card { padding: 16px 14px; }
+      .open-btn { margin-top: 10px; padding: 13px 28px; }
+    }
 
     /* ── GUIDE ───────────────────────────────────────────────────── */
     .guide-wrap {
@@ -726,10 +749,83 @@
     }
     .btn-cta:hover svg { transform: translateX(2px); }
 
+    /* ── ROUTER LABEL, TIP, LIGHTS ───────────────────────────────── */
+    .device-name { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+    .label-card { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--rLG); background: var(--bg); padding: 4px 18px 14px; }
+    .label-head { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); padding: 12px 0 10px; border-bottom: 1px dashed var(--ink-4); }
+    .label-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+    .label-row small { display: block; font-size: 0.75rem; color: var(--ink-3); }
+    .label-row code { font-family: 'Courier New', monospace; font-weight: 700; color: var(--red); white-space: nowrap; }
+    .label-note { font-size: 0.77rem; color: var(--ink-3); margin-top: 10px; }
+    .tip { margin-top: 16px; padding: 18px 20px; border-radius: var(--rLG); background: var(--dark); color: var(--on-dark-2); font-size: 0.86rem; line-height: 1.7; }
+    .tip b { display: block; color: var(--on-dark); }
+    .led-card { margin-top: 14px; background: var(--dark); border-radius: var(--rXL); padding: 6px 20px; }
+    .led-row { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-dark); font-size: 0.8rem; line-height: 1.5; color: var(--on-dark-2); }
+    .led-row:first-child { border-top: none; }
+    .led-row i { flex-shrink: 0; width: 22px; height: 6px; border-radius: var(--rFull); background: var(--c); box-shadow: 0 0 10px var(--c); }
+    .led-row i.blink { animation: blink 1.4s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0.18; box-shadow: none; } }
+    .led-row b { display: block; font-size: 0.88rem; color: var(--on-dark); }
+    .support-link { display: inline-block; margin: 20px 0 0 18px; color: var(--on-dark); font-size: 0.87rem; font-weight: 600; }
+
+    /* ── PLUG & PLAY BANNER ──────────────────────────────────────── */
+    .pnp { background: var(--dark); border-radius: var(--rXL); padding: 22px; margin: -18px 0 28px; color: var(--on-dark-2); }
+    .pnp-title { display: flex; align-items: center; gap: 12px; color: var(--on-dark); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .pnp-title i { width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(22,160,90,0.22); }
+    .pnp p { font-size: 0.93rem; line-height: 1.65; }
+    .pnp p strong { color: var(--on-dark); }
+    .pnp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pnp-links button { font: 600 0.82rem 'Figtree', sans-serif; color: var(--on-dark); background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); border-radius: var(--rFull); padding: 9px 15px; cursor: pointer; }
+    .pnp-links button:hover { background: rgba(255,255,255,0.15); }
+    [data-jump] { scroll-margin-top: var(--nav-h); }
+
+    /* ── ADVANCED SETTINGS & TUTORIALS ───────────────────────────── */
+    .adv-intro { font-size: 1.02rem; color: var(--ink-2); line-height: 1.6; margin-bottom: 26px; }
+    .adv-all {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--red); color: #fff; text-decoration: none;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em;
+      padding: 18px 22px; border-radius: var(--rLG); min-height: 60px;
+      box-shadow: 0 8px 22px rgba(215,60,89,0.25);
+      transition: background 0.2s, transform 0.25s var(--spring);
+    }
+    .adv-all:hover { background: var(--red-deep); transform: translateY(-1px); }
+    .adv-all svg { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .adv-group {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink-3); margin: 32px 0 12px;
+    }
+    .adv-list { display: grid; gap: 10px; }
+    .adv-item {
+      display: flex; align-items: center; gap: 16px;
+      min-height: 72px; padding: 14px 18px;
+      background: var(--bg-card); color: var(--ink); text-decoration: none;
+      border: 1.5px solid var(--border); border-radius: var(--rLG);
+      transition: border-color 0.2s, box-shadow 0.25s, transform 0.25s var(--spring);
+    }
+    .adv-item:hover { border-color: var(--red); box-shadow: 0 8px 22px rgba(0,0,0,0.07); transform: translateY(-1px); }
+    .adv-ic {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      background: var(--red-glow); color: var(--red);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .adv-ic svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .adv-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+    .adv-t { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
+    .adv-s { font-size: 0.88rem; color: var(--ink-3); line-height: 1.4; }
+    .adv-chev { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--ink-4); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--spring), stroke 0.2s; }
+    .adv-item:hover .adv-chev { stroke: var(--red); transform: translateX(3px); }
+    .adv-foot { margin-top: 36px; font-size: 0.95rem; color: var(--ink-3); }
+    .adv-foot a { color: var(--red); font-weight: 700; }
+    .pnp-links button.pnp-adv { background: var(--red); border-color: var(--red); color: #fff; }
+    .pnp-links button.pnp-adv:hover { background: var(--red-deep); }
+    @media (max-width: 640px) {
+      .adv-item { padding: 14px; gap: 14px; }
+      .adv-ic { width: 42px; height: 42px; }
+    }
+
     /* ── VISIBILITY HELPERS ──────────────────────────────────────── */
-    .mobile-only, .fixed-only { display: none !important; }
-    .mobile-only.show, .fixed-only.show { display: grid !important; }
-    .mobile-only.show-block, .fixed-only.show-block { display: block !important; }
+    [data-for][hidden] { display: none !important; }
 
     /* ── FOOTER ──────────────────────────────────────────────────── */
     .footer {
@@ -753,11 +849,6 @@
     }
 
     @media (max-width: 640px) {
-      .hero-inner  { padding: 56px 20px 60px; }
-      .device-grid { gap: 10px; }
-      .device-card { padding: 24px 14px 18px; border-radius: var(--rLG); }
-      .card-img-wrap { height: 86px; }
-      .dc-desc     { display: none; }
       .guide-inner { padding: 48px 0 56px; }
       .app-block-inner { flex-direction: column; gap: 14px; }
       .portal-feature-grid { grid-template-columns: 1fr; }
@@ -771,16 +862,30 @@
         transition-duration: 0.01ms !important;
       }
     }
+  
+    /* ── SIM GUIDE ADDITIONS ─────────────────────────────────────── */
+    .step-row.num { display: flex; gap: 16px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%;
+      background: var(--red-glow); color: var(--red);
+      font-weight: 800; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-row.num .step-body { flex: 1; }
+    .step-text { font-size: 0.95rem; }
+    .step-list li { font-size: 0.95rem; }
+    .app-block .cred-strip.solo { border-top: none; }
+    .own-sim { width: 96px; height: 96px; stroke: #fff; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.92; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.35)); }
+    .help-line { margin-top: 14px; font-size: 0.9rem; color: var(--ink-2); line-height: 1.7; }
+    .help-line a { color: var(--red); font-weight: 700; }
   </style>
 </head>
 <body>
-
 <!-- ══ NAV ══════════════════════════════════════════════════════ -->
 <nav class="nav">
   <div class="nav-inner">
-    <a class="nav-logo" href="/"><img src="assets/img/logos/logo.png" alt="More4Less"></a>
+    <a class="nav-logo" href="/"><img src="https://more4lessplans.ca/assets/img/logos/logo.png" alt="More4Less"></a>
     <ul class="nav-links" id="navLinks">
-     
       <li><a href="/contact">Contact</a></li>
       <li class="nav-portal"><a href="/portal">Dashboard</a></li>
     </ul>
@@ -792,7 +897,6 @@
 
 <div class="mobile-overlay" id="mobileOverlay">
   <ul class="mobile-nav-links">
-   
     <li><a href="/contact">Contact</a></li>
     <li class="portal-link"><a href="/portal">Dashboard</a></li>
   </ul>
@@ -803,35 +907,62 @@
   <div class="hero-inner">
     <div class="hero-badge">
       <span class="badge-dot"></span>
-      Quick Start Guide
+      SIM Card Setup
     </div>
 
     <h1 class="hero-headline" id="heroHeadline">
-      Setup<br><em>Made Simple.</em>
+      Your SIM Card<br><em>Guide.</em>
     </h1>
 
     <p class="hero-sub" id="heroSub">
-      Select your device to get started.
+      Got your new SIM card? Choose your device to see how to put it in.
     </p>
 
-    <div class="device-grid">
-      <div class="device-card" id="card-mobile" onclick="selectDevice('mobile')">
-        <div class="sel-badge">Selected</div>
-        <div class="card-img-wrap">
-          <img src="assets/img/products/mr1100.png" alt="Portable Hotspot (Nighthawk)" onerror="this.style.opacity='0'">
-        </div>
-        <div class="dc-title">Portable Hotspot</div>
-        <div class="dc-desc">Pocket Wi-Fi On-The-Go</div>
+    <div class="picker" role="group" aria-label="Choose your device">
+      <div class="track" id="track">
+        <button type="button" class="device-card" data-device="mobile" data-name="Nighthawk M1" aria-label="Nighthawk M1">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/mr1100.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">Nighthawk M1</span>
+          <span class="dc-desc">Portable LTE Hotspot</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
+        <button type="button" class="device-card" data-device="m6" data-name="Nighthawk M6" aria-label="Nighthawk M6">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/mr6110.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">Nighthawk M6</span>
+          <span class="dc-desc">Portable 5G Hotspot</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
+        <button type="button" class="device-card" data-device="fixed" data-name="Orbi" aria-label="Orbi">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/LBR20.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">Orbi</span>
+          <span class="dc-desc">Whole-Home Wi-Fi</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
+        <button type="button" class="device-card" data-device="inseego" data-name="FX-3100" aria-label="FX-3100">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/FX3100.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">FX-3100</span>
+          <span class="dc-desc">Whole-Home Wi-Fi</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
+        <button type="button" class="device-card" data-device="fx4200" data-name="FX-4200" aria-label="FX-4200">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/FX4200.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">FX-4200</span>
+          <span class="dc-desc">Whole-Home Wi-Fi</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
+        <button type="button" class="device-card" data-device="own" data-name="My Own Device" aria-label="My Own Device">
+          <span class="card-img-wrap"><svg class="own-sim" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 4h17l9 9v29a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><rect x="17" y="22" width="14" height="14" rx="2"/><path d="M17 29h14M24 22v14"/></svg></span>
+          <span class="dc-title">My Own Device</span>
+          <span class="dc-desc">Bring Your Own Device</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
       </div>
-
-      <div class="device-card" id="card-fixed" onclick="selectDevice('fixed')">
-        <div class="sel-badge">Selected</div>
-        <div class="card-img-wrap">
-          <img src="assets/img/products/LBR20.png" alt="Home-Style Router (Orbi)" onerror="this.style.opacity='0'">
-        </div>
-        <div class="dc-title">Home-Style Router</div>
-        <div class="dc-desc">Whole-Home Wi-Fi</div>
+      <div class="picker-nav">
+        <button type="button" class="arrow" id="prevBtn" aria-label="Previous device"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="10,3 5,8 10,13"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button type="button" class="arrow" id="nextBtn" aria-label="Next device"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></button>
       </div>
+      <button type="button" class="open-btn" id="openBtn">View SIM Guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></button>
     </div>
   </div>
 </section>
@@ -839,288 +970,202 @@
 <!-- ══ GUIDE ═════════════════════════════════════════════════════ -->
 <div class="guide-wrap" id="guideWrap">
 
-  <!-- ── SECTION 1: Power It On ───────────────────────────────── -->
-  <div class="guide-section" id="sec-hardware">
+  <div class="guide-section">
     <div class="guide-inner">
       <div class="eyebrow-row" style="justify-content: flex-end;">
-        <button type="button" class="back-btn" onclick="goBackToDeviceSelect()">
+        <button type="button" class="back-btn" id="backBtn">
           <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="13" y1="8" x2="3" y2="8"/><polyline points="7,4 3,8 7,12"/></svg>
           Change Device
         </button>
       </div>
-      <h2 class="section-title" id="hwTitle">Power It On</h2>
+      <div class="device-name" id="deviceName"></div>
+      <h2 class="section-title">Put in your SIM card</h2>
 
-      <!-- MOBILE STEPS -->
+      <div class="pnp">
+        <div class="pnp-title"><i aria-hidden="true"></i>Takes about 5 minutes</div>
+        <p>Put in your new SIM card, turn the device on, and check one setting. That’s it.</p>
+      </div>
 
-      <div class="step-row mobile-only">
-        <div class="step-body">
-          <div class="step-warning">
+      <div class="step-row">
+        <div class="step-body" style="padding:0">
+          <div class="step-warning" style="margin-top:0">
             <div class="warning-icon">⚠</div>
             <div>
               <div class="warning-title">Important</div>
-              <p class="warning-text">
-                Your Portable Hotspot has been configured specifically for your plan. A factory reset — whether by pinhole or from the settings menu — will erase that configuration and interrupt your service.
-              </p>
+              <p class="warning-text">Turn the device off or unplug it before you touch the SIM card. Never force the SIM in.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="step-row mobile-only" id="m-step-01">
+      <div class="step-row num" data-for="mobile m6">
+        <div class="step-num">1</div>
         <div class="step-body">
-          <div class="step-name">Power On</div>
-          <p class="step-text">
-            Press and hold the power button for about 3 seconds. It can take up to a minute to connect.
-          </p>
+          <div class="step-name">Turn it off</div>
+          <p class="step-text">Press and hold the <strong>power button</strong> until the screen goes dark. Unplug any USB-C cord.</p>
         </div>
       </div>
-
-      <div class="step-row mobile-only">
+      <div class="step-row num" data-for="mobile">
+        <div class="step-num">2</div>
         <div class="step-body">
-          <div class="step-name">The Battery</div>
-          <p class="step-text">
-            It's already installed. To remove it, slide the back cover up and off, then charge fully before first use.
-          </p>
-          <p class="step-text"><strong>Running it plugged in 24/7?</strong> We recommend taking the battery out.</p>
+          <div class="step-name">Open the back and take out the battery</div>
+          <p class="step-text">Slide the back cover <strong>up and off</strong>, then lift the battery out. The SIM slot is <strong>underneath the battery</strong>.</p>
         </div>
       </div>
-
-      <div class="step-row mobile-only">
+      <div class="step-row num" data-for="m6">
+        <div class="step-num">2</div>
         <div class="step-body">
-          <div class="step-name">Find a Good Spot</div>
-          <p class="step-text">
-            Keep it near a window or on a higher floor. Metal cabinets, concrete walls, and large appliances can weaken the signal.
-          </p>
+          <div class="step-name">Open the back and take out the battery</div>
+          <p class="step-text">Take off the <strong>back cover</strong>, then lift the battery out. The SIM slot is <strong>underneath the battery</strong>.</p>
         </div>
       </div>
-
-      <!-- FIXED STEPS -->
-      <div class="step-row fixed-only">
+      <div class="step-row num" data-for="fixed inseego fx4200">
+        <div class="step-num">1</div>
         <div class="step-body">
-          <div class="step-warning">
-            <div class="warning-icon">⚠</div>
-            <div>
-              <div class="warning-title">Important</div>
-              <p class="warning-text">
-                Your Home-Style Router has been configured specifically for your plan. A factory reset — whether from the Home-Style Router itself or from the settings menu — will erase that configuration and interrupt your service.
-              </p>
+          <div class="step-name">Unplug it</div>
+          <p class="step-text">Unplug the <strong>power adapter</strong> from the wall. Always unplug before changing a SIM card.</p>
+        </div>
+      </div>
+      <div class="step-row num" data-for="fixed inseego fx4200">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-name">Find the SIM slot</div>
+          <p class="step-text">It’s on the <strong>back of the device</strong>. If there’s a small cover over it, open it.</p>
+        </div>
+      </div>
+      <div class="step-row num" data-for="own">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-name">Turn it off</div>
+          <p class="step-text">Power your device off completely.</p>
+        </div>
+      </div>
+      <div class="step-row num" data-for="own">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-name">Find the SIM slot</div>
+          <p class="step-text">It’s usually <strong>behind the battery</strong> or on the <strong>back or side</strong> of the device. Not sure? Check your device’s manual.</p>
+        </div>
+      </div>
+      <div class="step-row num">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-name">Put in the SIM card</div>
+          <p class="step-text">Pop the SIM out of its plastic card. Line up the <strong>cut corner</strong> with the slot and slide it in gently. If it doesn’t fit, don’t force it. Flip it over and try again.</p>
+        </div>
+      </div>
+      <div class="step-row num" data-for="mobile m6">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-name">Put it back together and turn it on</div>
+          <p class="step-text">Put the <strong>battery</strong> and <strong>back cover</strong> back on. Press and hold the power button, or plug in a USB-C cord. Then <strong>wait 5 minutes</strong>.</p>
+        </div>
+      </div>
+      <div class="step-row num" data-for="fixed inseego fx4200">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-name">Plug it in</div>
+          <p class="step-text">Plug the power adapter back in. There’s no power switch, so it starts on its own. Then <strong>wait 5 minutes</strong>.</p>
+        </div>
+      </div>
+      <div class="step-row num" data-for="own">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-name">Turn it on</div>
+          <p class="step-text">Put everything back together and turn your device on. Then <strong>wait 5 minutes</strong>.</p>
+        </div>
+      </div>
+      <div class="step-row num" data-for="mobile m6">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-name">Check your APN</div>
+          <p class="step-text">Connect to the device’s Wi-Fi. The <strong>name and password are on its screen</strong>.</p>
+          <p class="step-text">Open a web browser and go to <strong>192.168.1.1</strong>. Sign in, then open the <strong>Mobile Network (APN)</strong> settings and make sure the APN is correct.</p>
+          <div class="app-block">
+            <div class="cred-strip solo">
+              <span class="cred-label">Settings page</span>
+              <div class="cred-pill"><span class="cred-key">Go to</span> <span class="cred-val">192.168.1.1</span> <button type="button" class="copy-btn" onclick="copyText('192.168.1.1', this)" title="Copy" aria-label="Copy go to"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+              <div class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button type="button" class="copy-btn" onclick="copyText('admin', this)" title="Copy" aria-label="Copy username"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+              <div class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">attadmin</span> <button type="button" class="copy-btn" onclick="copyText('attadmin', this)" title="Copy" aria-label="Copy password"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+              
             </div>
           </div>
+<p class="help-line">Not sure what the APN should be? <a href="/contact">Contact us</a> and we’ll tell you.</p>
         </div>
       </div>
-
-      <div class="step-row fixed-only">
+      <div class="step-row num" data-for="fixed">
+        <div class="step-num">5</div>
         <div class="step-body">
-          <div class="step-name">Connect Power</div>
-          <p class="step-text">
-            Plug in the included power adapter and make sure the switch on the back is on. The LED ring lights up as it starts.
-          </p>
+          <div class="step-name">Check your APN</div>
+          <p class="step-text">Connect to your Orbi’s Wi-Fi. The <strong>name and password are on the bottom of the Orbi</strong>.</p>
+          <p class="step-text">Open a web browser and go to <strong>orbilogin.com</strong>. Sign in, then open the <strong>Mobile Network (APN)</strong> settings and make sure the APN is correct.</p>
+          <div class="app-block">
+            <div class="cred-strip solo">
+              <span class="cred-label">Settings page</span>
+              <div class="cred-pill"><span class="cred-key">Go to</span> <span class="cred-val">orbilogin.com</span> <button type="button" class="copy-btn" onclick="copyText('orbilogin.com', this)" title="Copy" aria-label="Copy go to"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+              <div class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button type="button" class="copy-btn" onclick="copyText('admin', this)" title="Copy" aria-label="Copy username"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+              <div class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">more4less</span> <button type="button" class="copy-btn" onclick="copyText('more4less', this)" title="Copy" aria-label="Copy password"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+              <div class="cred-note"><span class="cred-note-text">Depending on your firmware, the password may also be</span> <span class="cred-pill"><span class="cred-val">More4LessPlans</span> <button type="button" class="copy-btn" onclick="copyText('More4LessPlans', this)" title="Copy" aria-label="Copy password"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span></div>
+            </div>
+          </div>
+<p class="help-line">Not sure what the APN should be? <a href="/contact">Contact us</a> and we’ll tell you.</p>
         </div>
       </div>
-
-      <div class="step-row fixed-only">
+      <div class="step-row num" data-for="inseego fx4200">
+        <div class="step-num">5</div>
         <div class="step-body">
-          <div class="step-name">Find a Good Spot</div>
-          <p class="step-text">
-            Keep it near a window or on a higher floor — away from basements, metal enclosures, and large appliances.
-          </p>
+          <div class="step-name">Check your APN</div>
+          <p class="step-text">Connect to your router’s Wi-Fi. The <strong>name and password are on the label on the bottom</strong> of the router.</p>
+          <p class="step-text">Open a web browser and go to <strong>192.168.1.1</strong>. Sign in, then open the <strong>Mobile Network (APN)</strong> settings and make sure the APN is correct.</p>
+          <div class="app-block">
+            <div class="cred-strip solo">
+              <span class="cred-label">Settings page</span>
+              <div class="cred-pill"><span class="cred-key">Go to</span> <span class="cred-val">192.168.1.1</span> <button type="button" class="copy-btn" onclick="copyText('192.168.1.1', this)" title="Copy" aria-label="Copy go to"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+              <div class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button type="button" class="copy-btn" onclick="copyText('admin', this)" title="Copy" aria-label="Copy username"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+              <div class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">More4Less$</span> <button type="button" class="copy-btn" onclick="copyText('More4Less$', this)" title="Copy" aria-label="Copy password"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></div>
+              
+            </div>
+          </div>
+<p class="help-line">Not sure what the APN should be? <a href="/contact">Contact us</a> and we’ll tell you.</p>
         </div>
       </div>
-
-      <div class="step-row fixed-only">
+      <div class="step-row num" data-for="own">
+        <div class="step-num">5</div>
         <div class="step-body">
-          <div class="step-name">Connect Your Devices</div>
-          <p class="step-text">
-            Your Wi-Fi name and password are printed on the bottom of the Orbi. Connect up to 64 devices.
-          </p>
+          <div class="step-name">Check your APN</div>
+          <p class="step-text">Open your device’s <strong>Mobile Network</strong> settings. They may be called <strong>Cellular</strong> or <strong>Access Point Names</strong>. Make sure the APN is correct.</p>
+<p class="help-line">Not sure what the APN should be? <a href="/contact">Contact us</a> and we’ll tell you.</p>
         </div>
       </div>
 
     </div>
   </div>
 
-  <!-- ── SECTION 2: Your App ──────────────────────────────────── -->
-  <div class="guide-section" style="background: var(--bg); border-top: 1px solid var(--border);" id="sec-app">
+  <!-- ── NEED HELP ─────────────────────────────────────────────── -->
+  <div class="guide-section dark">
     <div class="guide-inner">
-      <h2 class="section-title">Your App</h2>
-
-      <!-- MOBILE -->
-      <div class="step-row mobile-only">
-        <div class="step-body">
-          <div class="step-name">Download the Nighthawk App</div>
-          <p class="step-text">
-            Manage everything from your phone — check data usage and signal strength, see what's connected, and update your Wi-Fi name and password.
-          </p>
-
-          <div class="app-block">
-            <div class="app-block-inner">
-              <div class="app-img-wrap">
-                <img src="assets/img/products/mr1100.png" alt="Nighthawk M1">
-              </div>
-              <div class="app-block-content">
-                <div class="app-block-name">NETGEAR Nighthawk App</div>
-                <div class="app-block-desc">Usage, signal, and connected devices — all in one place.</div>
-                <div class="app-dl-row">
-                  <a href="https://itunes.apple.com/us/app/aircard-watcher-for-mobile/id457698895?mt=8" target="_blank" rel="noopener" class="btn-dl">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                    App Store
-                  </a>
-                  <a href="https://play.google.com/store/apps/details?id=com.sierrawireless.mhswatcher" target="_blank" rel="noopener" class="btn-dl" style="background: #1a6b3c;">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6L4.6 21.3c-.66.5-1.6.03-1.6-.8z"/></svg>
-                    Google Play
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="cred-strip">
-              <span class="cred-label">Default Admin Login</span>
-              <div class="cred-pill">
-                <span class="cred-key">Username</span>
-                <span class="cred-val">admin</span>
-                <button class="copy-btn" onclick="copyText('admin', this)" title="Copy">
-                  <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
-                </button>
-              </div>
-              <div class="cred-pill">
-                <span class="cred-key">Password</span>
-                <span class="cred-val">attadmin</span>
-                <button class="copy-btn" onclick="copyText('attadmin', this)" title="Copy">
-                  <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FIXED -->
-      <div class="step-row fixed-only">
-        <div class="step-body">
-          <div class="step-name">Download the Orbi App</div>
-          <p class="step-text">
-            Manage your whole network from your phone — run speed tests, see what's connected, and fine-tune your Wi-Fi.
-          </p>
-
-          <div class="app-block">
-            <div class="app-block-inner">
-              <div class="app-img-wrap">
-                <img src="assets/img/products/LBR20.png" alt="Orbi LBR20">
-              </div>
-              <div class="app-block-content">
-                <div class="app-block-name">NETGEAR Orbi App</div>
-                <div class="app-block-desc">Speed tests, connected devices, and Wi-Fi settings — all in one place.</div>
-                <div class="app-dl-row">
-                  <a href="https://apps.apple.com/ca/app/netgear-orbi/id1182184397" target="_blank" rel="noopener" class="btn-dl">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                    App Store
-                  </a>
-                  <a href="https://play.google.com/store/apps/details?id=com.dragonflow.android.orbi&hl=en_CA" target="_blank" rel="noopener" class="btn-dl" style="background: #1a6b3c;">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6L4.6 21.3c-.66.5-1.6.03-1.6-.8z"/></svg>
-                    Google Play
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="cred-strip">
-              <span class="cred-label">Default Admin Login</span>
-              <div class="cred-pill">
-                <span class="cred-key">Username</span>
-                <span class="cred-val">admin</span>
-                <button class="copy-btn" onclick="copyText('admin', this)" title="Copy">
-                  <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
-                </button>
-              </div>
-              <div class="cred-note">
-                <svg class="cred-note-icon" viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.5"/><line x1="8" y1="7.4" x2="8" y2="11.2"/><line x1="8" y1="4.9" x2="8" y2="5"/></svg>
-                <span class="cred-note-text">Depending on your firmware, the default password is either</span>
-                <span class="cred-pill"><span class="cred-val">more4less</span> <button class="copy-btn" onclick="copyText('more4less', this)" title="Copy" aria-label="Copy password"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
-                <span class="cred-note-text">or</span>
-                <span class="cred-pill"><span class="cred-val">More4LessPlans</span> <button class="copy-btn" onclick="copyText('More4LessPlans', this)" title="Copy" aria-label="Copy password"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="step-row">
-        <div class="step-body">
-          <div class="step-name">Tips &amp; Tricks</div>
-          <p class="step-text">Want even better performance? Our tutorials cover placement, Wi-Fi optimization, and troubleshooting.</p>
-          <a href="/tutorials" class="step-link" id="tutorialsLink">
-            Browse Tutorials
-            <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ── SECTION 3: Your Plan ─────────────────────────────────── -->
-  <div class="guide-section dark" id="sec-portal">
-    <div class="guide-inner">
-      <h2 class="section-title">Your Plan</h2>
-
-      <div class="step-row">
-        <div class="step-body">
-          <div class="step-name">Everything in One Place</div>
-          <p class="step-text">Your dashboard is where you manage your plan, anytime.</p>
-
-          <div class="portal-card" style="background: var(--dark-card); border-color: var(--border-dark); margin-top: 18px;">
-            <div class="portal-card-title" style="color: var(--on-dark);">
-              <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5l2 2"/></svg>
-              From your dashboard, you can:
-            </div>
-            <div class="portal-feature-grid">
-              <div class="portal-feature" style="color: var(--on-dark-2);"><span class="feat-dot"></span> View &amp; download monthly invoices</div>
-              <div class="portal-feature" style="color: var(--on-dark-2);"><span class="feat-dot"></span> Check upcoming payment dates</div>
-              <div class="portal-feature" style="color: var(--on-dark-2);"><span class="feat-dot"></span> Update credit card or payment method</div>
-              <div class="portal-feature" style="color: var(--on-dark-2);"><span class="feat-dot"></span> Cancel or pause your subscription</div>
-              <div class="portal-feature" style="color: var(--on-dark-2);"><span class="feat-dot"></span> Access guides &amp; tech support</div>
-              <div class="portal-feature" style="color: var(--on-dark-2);"><span class="feat-dot"></span> Submit a return or replacement request</div>
-            </div>
-            <a href="/portal" class="step-link" style="margin-top: 0;">
-              Go to My Account
-              <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Final CTA -->
-      <div class="step-final">
+      <div class="step-final" style="margin-top:0">
         <div class="sf-inner">
-          <div class="final-check">
-            <svg viewBox="0 0 16 16"><polyline points="2.5,8.5 6.5,12.5 13.5,3.5"/></svg>
-          </div>
-          <div class="step-name">You're All Set</div>
-          <p class="step-text">Your device is already connected and ready to use. Manage your plan, check billing, or get support anytime from your dashboard.</p>
-          <a href="/portal" class="btn-cta">
-            Go to Dashboard
+          <div class="step-name">Need a hand?</div>
+          <p class="step-text">Not sure what your APN should be, or the internet isn’t working? Reach out and we’ll sort it out with you.</p>
+          <a href="/contact" class="btn-cta">
+            Contact Us
             <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg>
           </a>
         </div>
       </div>
-
     </div>
   </div>
 
 </div><!-- /guide-wrap -->
 
-
-
 <script>
 (function () {
   'use strict';
 
-  /* Year */
-  var y = document.getElementById('year');
-  if (y) y.textContent = new Date().getFullYear();
-
   /* ── Mobile menu ─────────────────────────────────── */
   var trigger = document.getElementById('menuTrigger');
   var overlay = document.getElementById('mobileOverlay');
-
   function toggleMenu() {
     var open = trigger.classList.toggle('menu-active');
     overlay.classList.toggle('active', open);
@@ -1147,79 +1192,112 @@
     });
   };
 
-  /* ── Device selection ────────────────────────────── */
-  window.selectDevice = function (type) {
-    /* Device cards */
-    document.getElementById('card-mobile').className =
-      'device-card' + (type === 'mobile' ? ' selected' : ' unselected');
-    document.getElementById('card-fixed').className =
-      'device-card' + (type === 'fixed' ? ' selected' : ' unselected');
+  /* ── Device selector ─────────────────────────────── */
+  var hero  = document.getElementById('hero');
+  var guide = document.getElementById('guideWrap');
+  var track = document.getElementById('track');
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.device-card'));
+  var keys  = cards.map(function (c) { return c.getAttribute('data-device'); });
+  var prev  = document.getElementById('prevBtn');
+  var next  = document.getElementById('nextBtn');
+  var current = -1, target = null, settle;
 
-    /* Fade hero out */
-    var hero         = document.getElementById('hero');
-    var heroSub      = document.getElementById('heroSub');
-    var heroHeadline = document.getElementById('heroHeadline');
+  var dots = cards.map(function (card, i) {
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'dot';
+    d.setAttribute('aria-label', 'Show ' + card.getAttribute('data-name'));
+    d.addEventListener('click', function () { goTo(i, true); });
+    document.getElementById('dots').appendChild(d);
+    return d;
+  });
+
+  function setActive(i) {
+    current = i;
+    cards.forEach(function (c, n) {
+      c.classList.toggle('active', n === i);
+      if (n === i) dots[n].setAttribute('aria-current', 'true'); else dots[n].removeAttribute('aria-current');
+    });
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+  }
+
+  function goTo(i, smooth) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    var c = cards[i];
+    target = smooth ? i : null;
+    setActive(i);
+    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  }
+
+  function nearest() {
+    var mid = track.scrollLeft + track.clientWidth / 2, best = 0, gap = Infinity;
+    cards.forEach(function (c, i) {
+      var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < gap) { gap = d; best = i; }
+    });
+    return best;
+  }
+
+  track.addEventListener('scroll', function () {
+    clearTimeout(settle);
+    settle = setTimeout(function () { target = null; setActive(nearest()); }, 120);
+    if (target === null) setActive(nearest());
+  }, { passive: true });
+
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function () { if (i === current) open(keys[i]); else goTo(i, true); });
+    c.addEventListener('focus', function () { if (c.matches(':focus-visible')) goTo(i, true); });
+  });
+  track.addEventListener('keydown', function (e) {
+    var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    goTo(current + step, true);
+    cards[current].focus({ preventScroll: true });
+  });
+  prev.addEventListener('click', function () { goTo(current - 1, true); });
+  next.addEventListener('click', function () { goTo(current + 1, true); });
+  document.getElementById('openBtn').addEventListener('click', function () { open(keys[current]); });
+  window.addEventListener('resize', function () { goTo(current, false); });
+
+  /* ── Guide: each device has its own link (#mobile, #m6, #fixed, #inseego, #fx4200, #own) ── */
+  var openedHere = false;
+
+  function render() {
+    var type = location.hash.slice(1);
+    var i = keys.indexOf(type);
+
+    if (i === -1) {
+      guide.classList.remove('animated', 'visible');
+      hero.classList.remove('compact');
+      window.scrollTo(0, 0);
+      return;
+    }
+    goTo(i, false);
+    document.querySelectorAll('[data-for]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-for').split(' ').indexOf(type) === -1;
+    });
+    document.getElementById('deviceName').textContent = cards[i].getAttribute('data-name');
     hero.classList.add('compact');
-    heroSub.classList.add('hidden');
-    heroHeadline.innerHTML = type === 'mobile'
-      ? 'Portable Hotspot <em>Setup</em>'
-      : 'Home-Style Router <em>Setup</em>';
-
-    /* Section title */
-    document.getElementById('hwTitle').textContent = 'Power It On';
-
-    /* Point "Browse Tutorials" at this device's guide (#mobile / #fixed) */
-    document.getElementById('tutorialsLink').setAttribute('href', '/tutorials#' + type);
-
-    /* Show/hide device-specific steps */
-    document.querySelectorAll('.mobile-only, .fixed-only').forEach(function (el) {
-      el.classList.remove('show', 'show-block');
-    });
-    document.querySelectorAll('.' + type + '-only').forEach(function (el) {
-      el.classList.add('show');
-    });
-
-    /* Reveal guide */
-    var guideWrap = document.getElementById('guideWrap');
-    guideWrap.classList.add('visible');
+    guide.classList.add('visible');
+    window.scrollTo(0, 0);
     requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        guideWrap.classList.add('animated');
-      });
+      requestAnimationFrame(function () { guide.classList.add('animated'); });
     });
+  }
 
-    /* Scroll to top of guide after hero fades */
-    setTimeout(function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 300);
-  };
+  function open(type) { openedHere = true; location.hash = type; }
 
-  /* ── Back to device selection ────────────────────── */
-  window.goBackToDeviceSelect = function () {
-    var hero         = document.getElementById('hero');
-    var heroSub      = document.getElementById('heroSub');
-    var heroHeadline = document.getElementById('heroHeadline');
-    var guideWrap    = document.getElementById('guideWrap');
+  document.getElementById('backBtn').addEventListener('click', function () {
+    if (openedHere) { history.back(); return; }
+    history.replaceState(null, '', location.pathname + location.search);
+    render();
+  });
+  window.addEventListener('hashchange', render);
+  window.addEventListener('popstate', render);
 
-    /* Hide guide */
-    guideWrap.classList.remove('animated');
-    guideWrap.classList.remove('visible');
-
-    /* Restore hero */
-    hero.classList.remove('compact');
-    heroSub.classList.remove('hidden');
-    heroHeadline.innerHTML = 'Setup<br><em>Made Simple.</em>';
-
-    /* Clear device selection state */
-    document.getElementById('card-mobile').className = 'device-card';
-    document.getElementById('card-fixed').className = 'device-card';
-
-    /* Reset tutorials link to the generic page */
-    document.getElementById('tutorialsLink').setAttribute('href', '/tutorials');
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+  goTo(0, false);
+  render();
 })();
 </script>
 </body>
