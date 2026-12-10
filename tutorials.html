@@ -10,7 +10,7 @@
 
   <!-- ── PRIMARY META ──────────────────────────────────────────── -->
   <title>Device Support | More4Less Wireless Internet</title>
-  <meta name="description" content="Step-by-step setup and troubleshooting guides for your More4Less device. Find tutorials for your Portable Hotspot (Nighthawk) or Home-Style Router (Orbi).">
+  <meta name="description" content="Step-by-step setup and troubleshooting guides for your More4Less device. Find help for your Nighthawk M1, Nighthawk M6, Orbi, FX-3100 or FX-4200.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="author" content="More4Less Wireless Internet">
   <link rel="canonical" href="https://more4lessplans.ca/tutorial">
@@ -291,82 +291,125 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ── DEVICE CARDS ────────────────────────────────────────────── */
-    .device-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 14px; width: 100%; max-width: 480px;
-      opacity: 0; transform: translateY(14px);
+    /* ── DEVICE SELECTOR ─────────────────────────────────────────── */
+    .setup-hero { overflow-y: auto; overflow-x: hidden; align-items: stretch; }
+    .setup-hero::before, .setup-hero::after { position: fixed; }
+    .hero-inner { margin: auto; padding: calc(var(--nav-h) + 24px) 0 28px; max-width: 980px; }
+    .hero-badge { margin-bottom: 20px; }
+    .hero-sub { margin-bottom: 14px; padding: 0 20px; }
+    .picker {
+      --card: min(270px, 62vw);
+      width: 100%; opacity: 0;
       animation: revealUp 0.75s var(--ease-out) 0.44s forwards;
     }
-
+    .track {
+      display: flex; gap: 16px; overflow-x: auto; position: relative;
+      scroll-snap-type: x mandatory; scrollbar-width: none;
+      padding: 18px calc(50% - var(--card) / 2) 30px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+    .track::-webkit-scrollbar { display: none; }
     .device-card {
-      background: rgba(255,255,255,0.05);
-      border: 1.5px solid rgba(255,255,255,0.11);
-      border-radius: var(--rXL);
-      padding: 32px 20px 26px;
-      cursor: pointer;
-      display: flex; flex-direction: column; align-items: center;
-      text-align: center; position: relative; overflow: hidden;
-      transition:
-        border-color 0.28s ease,
-        background 0.28s ease,
-        box-shadow 0.28s ease,
-        transform 0.32s var(--spring),
-        opacity 0.32s ease;
+      flex: 0 0 var(--card); scroll-snap-align: center; scroll-snap-stop: always;
+      font-family: inherit; color: inherit; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 24px 18px 22px; border-radius: 26px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.025));
+      transform: scale(0.88); opacity: 0.55;
+      transition: transform 0.45s var(--ease-out), opacity 0.45s ease, border-color 0.3s, box-shadow 0.45s;
+      -webkit-tap-highlight-color: transparent;
     }
-    .device-card::after {
-      content: ''; position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px; background: var(--red);
-      border-radius: 0 0 var(--rXL) var(--rXL);
-      transform: scaleX(0);
-      transition: transform 0.32s var(--ease-out);
+    .device-card.active {
+      transform: scale(1); opacity: 1;
+      border-color: rgba(215,60,89,0.55);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 14px 26px rgba(0,0,0,0.30);
     }
-    .device-card:hover {
-      border-color: rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.08);
-      transform: translateY(-3px);
-      box-shadow: 0 18px 48px rgba(0,0,0,0.32);
-    }
-    .device-card:hover::after { transform: scaleX(1); }
-    .device-card.selected {
-      border-color: var(--red);
-      background: rgba(215,60,89,0.08);
-      box-shadow: 0 0 0 4px rgba(215,60,89,0.14), 0 18px 48px rgba(0,0,0,0.32);
-      transform: translateY(-3px);
-    }
-    .device-card.selected::after { transform: scaleX(1); }
-    .device-card.unselected { opacity: 0.28; transform: none; }
-
-    .sel-badge {
-      position: absolute; top: 12px; right: 12px;
-      background: var(--red); color: #fff;
-      font-size: 0.59rem; font-weight: 800;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 3px 9px; border-radius: var(--rFull);
-      opacity: 0; transform: scale(0.75) translateY(-4px);
-      transition: opacity 0.28s ease, transform 0.28s var(--spring);
-    }
-    .device-card.selected .sel-badge { opacity: 1; transform: scale(1) translateY(0); }
-
+    .device-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
     .card-img-wrap {
-      height: 100px; display: flex;
-      align-items: center; justify-content: center;
-      margin-bottom: 16px;
+      width: 100%; height: 150px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 55%, rgba(215,60,89,0.16), transparent 62%);
     }
-    .card-img-wrap img {
-      max-height: 100%; width: auto;
-      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.26));
-      transition: transform 0.38s var(--spring);
+    .card-img-wrap img { max-width: 88%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.35)); }
+    .dc-title { display: block; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.025em; color: var(--on-dark); margin-bottom: 4px; }
+    .dc-desc { display: block; font-size: 0.82rem; color: var(--on-dark-2); line-height: 1.5; }
+    .picker-nav { display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .arrow {
+      width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #fff;
+      display: flex; align-items: center; justify-content: center; transition: background 0.2s, opacity 0.2s;
     }
-    .device-card:hover .card-img-wrap img,
-    .device-card.selected .card-img-wrap img { transform: scale(1.06) translateY(-3px); }
+    .arrow:hover { background: rgba(255,255,255,0.13); }
+    .arrow:disabled { opacity: 0.25; cursor: default; }
+    .arrow svg, .open-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+    .dots { display: flex; gap: 4px; }
+    .dot { width: 18px; height: 24px; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .dot::before { content: ''; width: 7px; height: 7px; border-radius: var(--rFull); background: rgba(255,255,255,0.25); transition: width 0.3s var(--ease-out), background 0.3s; }
+    .dot[aria-current="true"] { width: 30px; }
+    .dot[aria-current="true"]::before { width: 22px; background: var(--red); }
+    .open-btn {
+      margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+      font-family: inherit; font-size: 0.98rem; font-weight: 700; color: #fff;
+      background: var(--red); border: none; border-radius: var(--rFull); padding: 15px 32px;
+      box-shadow: 0 10px 28px rgba(215,60,89,0.35); transition: background 0.2s, transform 0.28s var(--spring);
+    }
+    .open-btn:hover { background: var(--red-deep); transform: translateY(-1px); }
 
-    .dc-title {
-      font-size: 0.95rem; font-weight: 800;
-      letter-spacing: -0.02em; color: var(--on-dark); margin-bottom: 4px;
+    /* ── PREMIUM POLISH ──────────────────────────────────────────── */
+    .setup-hero { background: radial-gradient(ellipse 90% 60% at 50% 0%, #3a3b41 0%, var(--dark) 60%); }
+    .hero-badge { letter-spacing: 0.16em; font-weight: 600; border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); }
+    .hero-headline { font-weight: 800; letter-spacing: -0.045em; line-height: 1.04; padding: 0 20px; }
+    .hero-sub { font-size: 1rem; max-width: 400px; color: var(--on-dark-3); line-height: 1.65; }
+    .track { padding-top: 52px; padding-bottom: 60px; margin: -26px 0 -22px; }
+    .picker-nav { position: relative; z-index: 2; }
+    .device-card {
+      position: relative; overflow: hidden;
+      padding: 26px 20px 22px; border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: linear-gradient(165deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 55%, rgba(255,255,255,0.035) 100%);
+      transform: scale(0.86); opacity: 0.45;
     }
-    .dc-desc { font-size: 0.76rem; color: var(--on-dark-3); line-height: 1.5; }
+    .device-card::before {
+      content: ''; position: absolute; top: 0; left: 14%; right: 14%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.40), transparent);
+    }
+    .device-card.active {
+      border-color: rgba(255,255,255,0.14);
+      box-shadow: 0 0 0 1px rgba(215,60,89,0.40), 0 16px 30px rgba(0,0,0,0.38), 0 0 44px rgba(215,60,89,0.12);
+    }
+    .card-img-wrap { height: 170px; margin-bottom: 18px; background: radial-gradient(ellipse 60% 50% at 50% 58%, rgba(215,60,89,0.20), transparent 70%); }
+    .card-img-wrap img { transition: transform 0.6s var(--ease-out); }
+    .device-card.active .card-img-wrap img { transform: translateY(-4px) scale(1.04); }
+    .dc-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .dc-desc { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-3); }
+    .dc-cta {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 16px;
+      font-size: 0.78rem; font-weight: 700; color: var(--red); letter-spacing: 0.01em;
+      opacity: 0; transform: translateY(4px); transition: opacity 0.4s ease, transform 0.4s var(--ease-out);
+    }
+    .dc-cta svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+    .device-card.active .dc-cta { opacity: 1; transform: none; }
+    .arrow { border-color: rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); }
+    .open-btn {
+      margin-top: 22px; padding: 16px 34px; letter-spacing: 0.01em;
+      background: linear-gradient(180deg, #e0455f 0%, var(--red) 55%, var(--red-deep) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 12px 30px rgba(215,60,89,0.38);
+    }
+    .open-btn:hover { background: linear-gradient(180deg, #e44b65 0%, #cf3652 55%, #a92942 100%); }
+    .open-btn svg { transition: transform 0.28s var(--spring); }
+    .open-btn:hover svg { transform: translateX(3px); }
+    .section-title { letter-spacing: -0.045em; }
+
+    @media (max-height: 740px) {
+      .hero-badge { display: none; }
+      .hero-headline { font-size: 2.3rem; }
+      .card-img-wrap { height: 110px; margin-bottom: 10px; }
+      .dc-cta { margin-top: 10px; }
+      .device-card { padding: 16px 14px; }
+      .open-btn { margin-top: 10px; padding: 13px 28px; }
+    }
 
     /* ── GUIDE ───────────────────────────────────────────────────── */
     .guide-wrap {
@@ -578,6 +621,15 @@
       margin-top: 26px; border: 1px solid var(--border);
       background: var(--dark); display: block;
     }
+
+    /* ── LIGHT GUIDE ─────────────────────────────────────────────── */
+    .led-card { margin-top: 14px; background: var(--dark); border-radius: var(--rXL); padding: 6px 20px; }
+    .led-row { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-dark); font-size: 0.8rem; line-height: 1.5; color: var(--on-dark-2); }
+    .led-row:first-child { border-top: none; }
+    .led-row i { flex-shrink: 0; width: 22px; height: 6px; border-radius: var(--rFull); background: var(--c); box-shadow: 0 0 10px var(--c); }
+    .led-row i.blink { animation: blink 1.4s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0.18; box-shadow: none; } }
+    .led-row b { display: block; font-size: 0.88rem; color: var(--on-dark); }
 
     /* ── CREDENTIALS STRIP ────────────────────────────────────────── */
     .cred-strip {
@@ -832,11 +884,6 @@
     }
 
     @media (max-width: 640px) {
-      .hero-inner  { padding: 56px 20px 60px; }
-      .device-grid { gap: 10px; }
-      .device-card { padding: 24px 14px 18px; border-radius: var(--rLG); }
-      .card-img-wrap { height: 82px; }
-      .dc-desc     { display: none; }
       .guide-inner { padding: 44px 0 56px; }
       .app-block-inner { flex-direction: column; text-align: center; gap: 14px; }
       .app-dl-row { justify-content: center; }
@@ -896,24 +943,45 @@
       Tips and tricks, device guides, and ways to optimize your device — choose yours below to get started.
     </p>
 
-    <div class="device-grid">
-      <div class="device-card" id="card-mobile" onclick="selectDevice('mobile')">
-        <div class="sel-badge">Selected</div>
-        <div class="card-img-wrap">
-          <img src="assets/img/products/mr1100.png" alt="Portable Hotspot (Nighthawk)" onerror="this.style.opacity='0'">
-        </div>
-        <div class="dc-title">Portable Hotspot</div>
-        <div class="dc-desc">On-The-Go Devices</div>
+    <div class="picker" role="group" aria-label="Choose your device">
+      <div class="track" id="track">
+        <button type="button" class="device-card" data-device="mobile" data-name="Nighthawk M1" aria-label="Nighthawk M1">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/mr1100.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">Nighthawk M1</span>
+          <span class="dc-desc">Portable LTE Hotspot</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
+        <button type="button" class="device-card" data-device="m6" data-name="Nighthawk M6" aria-label="Nighthawk M6">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/mr6110.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">Nighthawk M6</span>
+          <span class="dc-desc">Portable 5G Hotspot</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
+        <button type="button" class="device-card" data-device="fixed" data-name="Orbi" aria-label="Orbi">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/LBR20.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">Orbi</span>
+          <span class="dc-desc">Whole-Home Wi-Fi</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
+        <button type="button" class="device-card" data-device="inseego" data-name="FX-3100" aria-label="FX-3100">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/FX3100.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">FX-3100</span>
+          <span class="dc-desc">Whole-Home Wi-Fi</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
+        <button type="button" class="device-card" data-device="fx4200" data-name="FX-4200" aria-label="FX-4200">
+          <span class="card-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/FX4200.png" alt="" onerror="this.style.visibility='hidden'"></span>
+          <span class="dc-title">FX-4200</span>
+          <span class="dc-desc">Whole-Home Wi-Fi</span>
+          <span class="dc-cta">View guide <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></span>
+        </button>
       </div>
-
-      <div class="device-card" id="card-fixed" onclick="selectDevice('fixed')">
-        <div class="sel-badge">Selected</div>
-        <div class="card-img-wrap">
-          <img src="assets/img/products/LBR20.png" alt="Home-Style Router (Orbi)" onerror="this.style.opacity='0'">
-        </div>
-        <div class="dc-title">Home-Style Router</div>
-        <div class="dc-desc">Fixed Home Devices</div>
+      <div class="picker-nav">
+        <button type="button" class="arrow" id="prevBtn" aria-label="Previous device"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="10,3 5,8 10,13"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button type="button" class="arrow" id="nextBtn" aria-label="Next device"><svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,3 11,8 6,13"/></svg></button>
       </div>
+      <button type="button" class="open-btn" id="openBtn">View Device Support <svg viewBox="0 0 16 16" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></button>
     </div>
   </div>
 </section>
@@ -996,15 +1064,9 @@
         </div>
 
         <div class="image-carousel">
-          <div class="device-carousel" id="deviceCarousel-mobile">
-            <img src="assets/img/products/mr1100.png" class="device-img active" alt="Nighthawk M1">
-            <img src="assets/img/products/MR5100.png" class="device-img" alt="Nighthawk M5">
-            <img src="assets/img/products/MR6500.png" class="device-img" alt="Nighthawk M6">
-            <img src="assets/img/products/mr6110.png" class="device-img" alt="Nighthawk M6 Pro">
+          <div class="device-img-wrap">
+            <img src="assets/img/products/mr1100.png" class="device-img" alt="Nighthawk M1">
           </div>
-        </div>
-        <div class="carousel-dots" id="carouselDots-mobile" aria-hidden="true">
-          <span class="active"></span><span></span><span></span><span></span>
         </div>
 
         <div class="nav-pills-custom">
@@ -1124,6 +1186,212 @@
           <div class="app-block-inner">
             <div class="app-img-wrap">
               <img src="assets/img/products/mr1100.png" alt="Nighthawk M1" style="max-height: 100%; width: auto;">
+            </div>
+            <div class="app-block-content">
+              <div class="app-block-name">NETGEAR Nighthawk App</div>
+              <div class="app-block-desc">View data usage, monitor signal strength, see connected devices, and personalize your Wi-Fi name and password — all from your phone.</div>
+              <div class="app-dl-row">
+                <a href="https://itunes.apple.com/us/app/aircard-watcher-for-mobile/id457698895?mt=8" target="_blank" rel="noopener" class="btn-dl">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                  App Store
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.sierrawireless.mhswatcher" target="_blank" rel="noopener" class="btn-dl" style="background: #1a6b3c;">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.36.6 1.24 0 1.6L4.6 21.3c-.66.5-1.6.03-1.6-.8z"/></svg>
+                  Google Play
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ NIGHTHAWK M6 ══════════════════════════════════════════ -->
+      <div class="mobile-only" id="m6-guide">
+
+        <div class="step-warning compact">
+          <div class="warning-icon">⚠</div>
+          <div>
+            <div class="warning-title">Important</div>
+            <p class="warning-text">
+              Please don’t factory reset your Portable Hotspot. It erases the custom network settings your plan relies on and will need to be reprogrammed to restore service.
+            </p>
+          </div>
+        </div>
+
+        <div class="jump-nav">
+          <a href="#tips-m6">Quick Tips</a>
+          <a href="#tabs-m6">Setup Tutorials</a>
+          <a href="#app-m6">Get the App</a>
+          <a href="#dashboard">Manage Your Plan</a>
+        </div>
+
+        <div class="info-note">
+          <div class="info-note-icon"><svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+          <p class="info-note-text"><strong>Manage your Nighthawk your way.</strong> We recommend the NETGEAR Mobile app — <a href="#app-m6">download it below</a>. Prefer not to use an app? Open any web browser and go to <code>192.168.1.1</code>. Just make sure you’re connected to your Nighthawk’s Wi-Fi first — an internet connection isn’t needed.</p>
+        </div>
+
+        <div class="cred-strip" style="margin-top: 0; margin-bottom: 32px;">
+          <span class="cred-label">Hotspot Login</span>
+          <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">attadmin</span> <button class="copy-btn" onclick="copyText('attadmin', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+        </div>
+
+        <div class="subsection-label" id="tips-m6">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 2Z"/></svg>
+          Quick Tips
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div class="tip-title">Best Placement</div>
+            <div class="tip-text">Keep your Portable Hotspot near a window or on an upper floor for the strongest signal. Avoid metal cabinets, thick concrete walls, and large appliances.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 6h4"/></svg></div>
+            <div class="tip-title">Battery &amp; Power</div>
+            <div class="tip-text">The battery ships pre-installed and charged. Running the device plugged in 24/7? Remove the battery for long-term reliability — see the <strong>Battery-Free</strong> tab below.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div class="tip-title">Powering On</div>
+            <div class="tip-text">Hold the power button for about 3 seconds until the display lights up, then allow up to 60 seconds for the modem to connect to the 5G or LTE network.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+            <div class="tip-title">Signal Fluctuating?</div>
+            <div class="tip-text">If speeds seem inconsistent, try the <strong>Manual Network</strong> or <strong>Band Locking</strong> tutorials below to lock onto the strongest local carrier and 5G or LTE band. Band Locking is an advanced setting, so use it with care.</div>
+          </div>
+        </div>
+
+        <div class="subsection-label" id="tabs-m6">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h9"/></svg>
+          Setup Tutorials
+        </div>
+
+        <div class="image-carousel">
+          <div class="device-img-wrap">
+            <img src="assets/img/products/mr6110.png" class="device-img" alt="Nighthawk M6">
+          </div>
+        </div>
+
+        <div class="nav-pills-custom">
+          <div class="tab-indicator"></div>
+          <button class="nav-link-custom active" data-group="m6" data-tab="update-apn">Update APN</button>
+          <button class="nav-link-custom" data-group="m6" data-tab="manual-network">Manual Network</button>
+          <button class="nav-link-custom" data-group="m6" data-tab="band-locking">Band Locking</button>
+          <button class="nav-link-custom" data-group="m6" data-tab="battery-free">Battery-Free</button>
+          <button class="nav-link-custom" data-group="m6" data-tab="wifi-range">Wi-Fi Range</button>
+        </div>
+
+        <div class="tutorial-pane active" id="m6-update-apn" data-group="m6" data-tab="update-apn">
+          <div class="step-warning">
+            <div class="warning-icon">⚠</div>
+            <div>
+              <div class="warning-title">Please Read First</div>
+              <p class="warning-text">
+                Your APN is already set up for your plan, so it should not be adjusted unless our support team instructs you to. Entering the wrong APN can interrupt your service. Not sure whether this applies to you? Just reach out — we’re happy to help.
+              </p>
+            </div>
+          </div>
+          <p class="step-intro">Only follow these steps if our support team has asked you to update your APN. They will provide the exact APN to enter.</p>
+          <p class="access-note">We recommend the NETGEAR Mobile app, but it’s not required. You can also visit <code>192.168.1.1</code> and log in with the credentials below.</p>
+          <ol class="steps-list">
+            <li><strong>Connect to Your Nighthawk’s Wi-Fi:</strong> No internet connection is needed.</li>
+            <li><strong>Log In as Admin:</strong> Use the app or <code>192.168.1.1</code> with the Hotspot Login below.</li>
+            <li><strong>Open the APN Settings:</strong> Go to <strong>Settings</strong> &gt; <strong>Advanced</strong> &gt; <strong>Mobile</strong> &gt; <strong>APN</strong>.</li>
+            <li><strong>Add the New APN:</strong> Tap <strong>Add</strong> to create a new profile, then enter the APN provided by our support team. Leave all other fields blank.</li>
+            <li><strong>Save &amp; Restart:</strong> Tap <strong>Save</strong>, then reboot your Nighthawk. Allow a minute or two for it to reconnect to the network.</li>
+          </ol>
+          <div class="cred-strip">
+            <span class="cred-label">Hotspot Login</span>
+            <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+            <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">attadmin</span> <button class="copy-btn" onclick="copyText('attadmin', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          </div>
+          <video controls><source src="tutorial-videos/APN - MR1100.mp4" type="video/mp4"></video>
+        </div>
+
+        <div class="tutorial-pane" id="m6-manual-network" data-group="m6" data-tab="manual-network">
+          <p class="step-intro">By default, your Portable Hotspot automatically connects to the network it thinks is best. If you would like to override this — for example, if you notice signal fluctuations — you can manually select your preferred network using the steps below.</p>
+          <p class="access-note">We recommend the NETGEAR Mobile app, but it’s not required. You can also visit <code>192.168.1.1</code> and log in with the credentials below.</p>
+          <ol class="steps-list">
+            <li><strong>Connect to Wi-Fi:</strong> Ensure your device is connected to the Nighthawk.</li>
+            <li><strong>Hotspot Admin Login:</strong> Use the app or <code>192.168.1.1</code> with the credentials below.</li>
+            <li><strong>Access Mobile Settings:</strong> Go to <strong>Settings</strong> &gt; <strong>Advanced</strong> &gt; <strong>Mobile</strong>.</li>
+            <li><strong>Network Selection:</strong> Switch from <strong>Auto</strong> (the default) to <strong>Manual</strong>.</li>
+            <li><strong>Choose Your Preferred Network:</strong> Select the network you would like to use from the list.</li>
+            <li><strong>Apply Settings:</strong> Save changes and restart the device.</li>
+          </ol>
+          <div class="cred-strip">
+            <span class="cred-label">Hotspot Login</span>
+            <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+            <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">attadmin</span> <button class="copy-btn" onclick="copyText('attadmin', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          </div>
+          <video controls><source src="tutorial-videos/MNS - MR1100.mp4" type="video/mp4"></video>
+        </div>
+
+        <div class="tutorial-pane" id="m6-band-locking" data-group="m6" data-tab="band-locking">
+          <div class="step-warning">
+            <div class="warning-icon">⚠</div>
+            <div>
+              <div class="warning-title">Use With Caution</div>
+              <p class="warning-text">
+                Band locking is an advanced setting, so please use it with care. If the band you lock to becomes unavailable — for example, due to network maintenance, a change in signal, or moving your device — you may lose your internet connection until the lock is removed. If this happens, return to the band settings and re-select all bands, or contact our support team and we’ll help you get back online.
+              </p>
+            </div>
+          </div>
+          <p class="step-intro">Lock specific 5G or LTE bands to prevent switching and improve stability.</p>
+          <p class="access-note">We recommend the NETGEAR Mobile app, but it’s not required. You can also visit <code>192.168.1.1</code> and log in with the credentials below.</p>
+          <ol class="steps-list">
+            <li><strong>Connect to Hotspot:</strong> Connect to the hotspot's Wi-Fi network.</li>
+            <li><strong>Hotspot Admin Login:</strong> Use the app or <code>192.168.1.1</code> with the credentials below.</li>
+            <li><strong>Access Mobile Settings:</strong> Navigate to <strong>Settings</strong> &gt; <strong>Advanced</strong> &gt; <strong>Mobile</strong>.</li>
+            <li><strong>Select Bands:</strong> Open the 5G / LTE band settings.</li>
+            <li><strong>Choose Preferred Band:</strong> Select the band that provides the best speeds in your area. Not sure which one to choose? Our support team can help.</li>
+            <li><strong>Apply:</strong> Save the settings and reboot.</li>
+          </ol>
+          <div class="cred-strip">
+            <span class="cred-label">Hotspot Login</span>
+            <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+            <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">attadmin</span> <button class="copy-btn" onclick="copyText('attadmin', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          </div>
+          <video controls><source src="tutorial-videos/Band Locking - MR1100.mp4" type="video/mp4"></video>
+        </div>
+
+        <div class="tutorial-pane" id="m6-battery-free" data-group="m6" data-tab="battery-free">
+          <p class="step-intro">Optimize device longevity for home use by removing the battery.</p>
+          <ol class="steps-list">
+            <li><strong>Power Off:</strong> Completely shut down the Nighthawk and unplug the USB cable.</li>
+            <li><strong>Remove Battery:</strong> Remove the back cover and carefully take out the battery.</li>
+            <li><strong>High-Power AC:</strong> Plug the USB cable back in using a high-quality wall adapter (2A minimum).</li>
+            <li><strong>Power On:</strong> Press and hold the power button. The unit will boot without a battery, staying cool and protecting the internal cells from swelling.</li>
+          </ol>
+        </div>
+
+        <div class="tutorial-pane" id="m6-wifi-range" data-group="m6" data-tab="wifi-range">
+          <p class="step-intro">Adjust Wi-Fi transmit power based on your current environment.</p>
+          <p class="access-note">We recommend the NETGEAR Mobile app, but it’s not required. You can also visit <code>192.168.1.1</code> and log in with the credentials below.</p>
+          <ol class="steps-list">
+            <li><strong>Hotspot Admin Login:</strong> Use the app or <code>192.168.1.1</code> with the credentials below.</li>
+            <li><strong>Navigate to Wi-Fi Options:</strong> Go to <strong>Settings</strong> &gt; <strong>Wi-Fi</strong> &gt; <strong>Options</strong>.</li>
+            <li><strong>Wi-Fi Range:</strong> Choose <strong>Short</strong> for maximum battery savings (best for travel) or <strong>Long</strong> for maximum coverage (best for hotel rooms or small cabins).</li>
+            <li><strong>Save:</strong> Apply settings to update your transmit power.</li>
+          </ol>
+          <div class="cred-strip">
+            <span class="cred-label">Hotspot Login</span>
+            <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+            <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">attadmin</span> <button class="copy-btn" onclick="copyText('attadmin', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          </div>
+        </div>
+
+        <div class="subsection-label" id="app-m6">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          Get the App
+        </div>
+        <div class="app-block">
+          <div class="app-block-inner">
+            <div class="app-img-wrap">
+              <img src="assets/img/products/mr6110.png" alt="Nighthawk M6" style="max-height: 100%; width: auto;">
             </div>
             <div class="app-block-content">
               <div class="app-block-name">NETGEAR Nighthawk App</div>
@@ -1366,6 +1634,362 @@
 
       </div>
 
+      <!-- ══ FX-3100 ══ -->
+      <div class="fixed-only" id="inseego-guide">
+
+        <div class="step-warning compact">
+          <div class="warning-icon">⚠</div>
+          <div>
+            <div class="warning-title">Important</div>
+            <p class="warning-text">Please don’t factory reset your FX-3100. It erases the custom network settings your plan relies on.</p>
+          </div>
+        </div>
+
+        <div class="jump-nav">
+          <a href="#tips-inseego">Quick Tips</a>
+          <a href="#tabs-inseego">Setup Tutorials</a>
+          <a href="#app-inseego">Get the App</a>
+          <a href="#dashboard">Manage Your Plan</a>
+        </div>
+
+        <div class="info-note">
+          <div class="info-note-icon"><svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+          <p class="info-note-text"><strong>Manage your router.</strong> Connect to its Wi-Fi, then open a web browser and go to <code>192.168.1.1</code> or <code>inseego.local</code>. You can also use the <a href="#app-inseego">Inseego Mobile app</a>.</p>
+        </div>
+
+        <div class="cred-strip" style="margin-top: 0; margin-bottom: 32px;">
+          <span class="cred-label">Router Login</span>
+          <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">More4Less$</span> <button class="copy-btn" onclick="copyText('More4Less$', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+        </div>
+
+        <div class="subsection-label" id="tips-inseego">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 2Z"/></svg>
+          Quick Tips
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div class="tip-title">Best Placement</div>
+            <div class="tip-text">Place your router near a window or on an upper floor, away from metal, concrete and large appliances.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
+            <div class="tip-title">Power</div>
+            <div class="tip-text">Use only the included power adapter. Another one can damage the router and may void the warranty.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 13h2"/></svg></div>
+            <div class="tip-title">Your Wi-Fi Password</div>
+            <div class="tip-text">Your network name and password are printed on the label on the bottom of the router.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div>
+            <div class="tip-title">Slow or Not Connecting?</div>
+            <div class="tip-text">Unplug the router for 30 seconds, then plug it back in. Still stuck? <a href="https://more4lessplans.ca/support" style="color:var(--red);font-weight:600">Contact support</a>.</div>
+          </div>
+        </div>
+
+        <div class="subsection-label" id="tabs-inseego">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h9"/></svg>
+          Setup Tutorials
+        </div>
+        <div class="image-carousel">
+          <div class="device-img-wrap">
+            <img src="https://more4lessplans.ca/assets/img/products/FX3100.png" class="device-img" alt="FX-3100">
+          </div>
+        </div>
+
+        <div class="nav-pills-custom">
+          <div class="tab-indicator"></div>
+          <button class="nav-link-custom active" data-group="inseego" data-tab="setup">Setup</button>
+          <button class="nav-link-custom" data-group="inseego" data-tab="placement">Placement</button>
+          <button class="nav-link-custom" data-group="inseego" data-tab="connect">Connect Devices</button>
+          <button class="nav-link-custom" data-group="inseego" data-tab="wifi-name">Wi-Fi Name &amp; Password</button>
+          <button class="nav-link-custom" data-group="inseego" data-tab="lights">Lights</button>
+          <button class="nav-link-custom" data-group="inseego" data-tab="antenna">External Antenna</button>
+        </div>
+
+        <div class="tutorial-pane active" id="inseego-setup" data-group="inseego" data-tab="setup">
+          <p class="step-intro">Your router is already set up for your plan.</p>
+          <ol class="steps-list">
+            <li><strong>Connect Power:</strong> Plug the included adapter into the router’s power port, then into a wall outlet.</li>
+            <li><strong>Wait:</strong> Give it about 5 minutes to start up and connect.</li>
+            <li><strong>Check the Light:</strong> Blue or green means you’re connected. See the <strong>Lights</strong> tab for other colours.</li>
+          </ol>
+        </div>
+
+        <div class="tutorial-pane" id="inseego-placement" data-group="inseego" data-tab="placement">
+          <p class="step-intro">Your router gets its internet from nearby cell towers, so where you put it makes a big difference. Start near a window or on an upper floor, then use the app to find the best spot.</p>
+          <ol class="steps-list">
+            <li><strong>Get the App:</strong> Download the <a href="#app-inseego" style="color:var(--red);font-weight:600">Inseego Mobile app</a>.</li>
+            <li><strong>Connect:</strong> Join your router’s Wi-Fi, then connect to the router in the app.</li>
+            <li><strong>Run a Location Survey:</strong> Use the survey in the app to compare spots and pick the best one.</li>
+            <li><strong>Settle In:</strong> Plug the router in at that spot, wait 5 minutes and check that the light is blue or green.</li>
+          </ol>
+        </div>
+
+        <div class="tutorial-pane" id="inseego-connect" data-group="inseego" data-tab="connect">
+          <ol class="steps-list">
+            <li><strong>Check the Light:</strong> Make sure it’s blue or green.</li>
+            <li><strong>Open Wi-Fi Settings:</strong> On your phone, laptop or TV, look for the primary network name printed on the bottom of the router.</li>
+            <li><strong>Select It:</strong> Choose that network and tap <strong>Connect</strong>.</li>
+            <li><strong>Enter the Password:</strong> Type the primary Wi-Fi password from the same label. Capitals matter.</li>
+          </ol>
+        </div>
+
+        <div class="tutorial-pane" id="inseego-wifi-name" data-group="inseego" data-tab="wifi-name">
+          <ol class="steps-list">
+            <li><strong>Connect:</strong> Join your router’s Wi-Fi.</li>
+            <li><strong>Sign In:</strong> In a web browser, go to <code>192.168.1.1</code> and use the Router Login below.</li>
+            <li><strong>Open Wi-Fi:</strong> Select <strong>Network</strong>, then the <strong>Wi-Fi</strong> tab.</li>
+            <li><strong>Edit and Save:</strong> Change the primary network name and password, then select <strong>Save</strong>.</li>
+            <li><strong>Reconnect:</strong> Rejoin your devices using the new name and password.</li>
+          </ol>
+        <div class="cred-strip">
+          <span class="cred-label">Router Login</span>
+          <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">More4Less$</span> <button class="copy-btn" onclick="copyText('More4Less$', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+        </div>
+        </div>
+
+        <div class="tutorial-pane" id="inseego-lights" data-group="inseego" data-tab="lights">
+          <p class="step-intro">Check the light on the front of your router.</p>
+          <div class="led-card">
+            <div class="led-row"><i class="" style="--c:#3b9dff" aria-hidden="true"></i><span><b>Solid Blue</b>Strong 5G signal (3–5 bars).</span></div>
+            <div class="led-row"><i class="blink" style="--c:#3b9dff" aria-hidden="true"></i><span><b>Blinking Blue</b>Weak 5G signal (1–2 bars). Try another spot.</span></div>
+            <div class="led-row"><i class="" style="--c:#22b866" aria-hidden="true"></i><span><b>Solid Green</b>Strong 4G signal (3–5 bars).</span></div>
+            <div class="led-row"><i class="blink" style="--c:#22b866" aria-hidden="true"></i><span><b>Blinking Green</b>Weak 4G signal (1–2 bars). Try another spot.</span></div>
+            <div class="led-row"><i class="" style="--c:#f5c518" aria-hidden="true"></i><span><b>Solid Yellow</b>Software update in progress. Leave it plugged in.</span></div>
+            <div class="led-row"><i class="" style="--c:#e5404f" aria-hidden="true"></i><span><b>Solid Red</b>Starting up. Give it 5 minutes.</span></div>
+            <div class="led-row"><i class="blink" style="--c:#e5404f" aria-hidden="true"></i><span><b>Blinking Red</b>No service, SIM error or locked SIM. Contact support.</span></div>
+            <div class="led-row"><i class="" style="--c:#ffffff" aria-hidden="true"></i><span><b>White</b>Using a wired (Ethernet) internet connection, or a factory reset. Contact support if you didn’t expect this.</span></div>
+          </div>
+        </div>
+
+        <div class="tutorial-pane" id="inseego-antenna" data-group="inseego" data-tab="antenna">
+          <p class="step-intro">Optional. The port on the back of the router accepts an external antenna that covers 1700–2700 MHz or 3300–4200 MHz.</p>
+          <ol class="steps-list">
+            <li><strong>Attach the Antenna:</strong> Connect it to the antenna port on the back.</li>
+            <li><strong>Sign In:</strong> Go to <code>192.168.1.1</code> and use the Router Login below.</li>
+            <li><strong>Turn It On:</strong> Go to <strong>Settings</strong> &gt; <strong>Preferences</strong> and enable the external antenna.</li>
+          </ol>
+        <div class="cred-strip">
+          <span class="cred-label">Router Login</span>
+          <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">More4Less$</span> <button class="copy-btn" onclick="copyText('More4Less$', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+        </div>
+        </div>
+
+        <div class="subsection-label" id="app-inseego">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          Get the App
+        </div>
+        <div class="app-block" style="margin-top: 0;">
+          <div class="app-block-inner">
+            <div class="app-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/FX3100.png" alt="FX-3100" style="max-height: 100%; width: auto;"></div>
+            <div class="app-block-content">
+              <div class="app-block-name">Inseego Mobile App</div>
+              <div class="app-block-desc">Find the best spot and manage your router from your phone. Needs iOS 13 or later, or Android 9.0 or later.</div>
+              <div class="app-dl-row"><a href="https://go.inseego.com/mobile-app" target="_blank" rel="noopener" class="btn-dl">Download the App</a></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ FX-4200 ══ -->
+      <div class="fixed-only" id="fx4200-guide">
+
+        <div class="step-warning compact">
+          <div class="warning-icon">⚠</div>
+          <div>
+            <div class="warning-title">Important</div>
+            <p class="warning-text">Please don’t factory reset your FX-4200. It erases the custom network settings your plan relies on.</p>
+          </div>
+        </div>
+
+        <div class="jump-nav">
+          <a href="#tips-fx4200">Quick Tips</a>
+          <a href="#tabs-fx4200">Setup Tutorials</a>
+          <a href="#app-fx4200">Get the App</a>
+          <a href="#dashboard">Manage Your Plan</a>
+        </div>
+
+        <div class="info-note">
+          <div class="info-note-icon"><svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg></div>
+          <p class="info-note-text"><strong>Manage your router.</strong> Connect to its Wi-Fi, then open a web browser and go to <code>192.168.1.1</code> or <code>inseego.local</code>. You can also use the <a href="#app-fx4200">Inseego Mobile app</a>.</p>
+        </div>
+
+        <div class="cred-strip" style="margin-top: 0; margin-bottom: 32px;">
+          <span class="cred-label">Router Login</span>
+          <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">More4Less$</span> <button class="copy-btn" onclick="copyText('More4Less$', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+        </div>
+
+        <div class="subsection-label" id="tips-fx4200">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 2a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 2Z"/></svg>
+          Quick Tips
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div class="tip-title">Best Placement</div>
+            <div class="tip-text">Place it on the ground floor or higher, near a window and out of direct sunlight. Avoid basements, cabinets and hot spots.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
+            <div class="tip-title">Power</div>
+            <div class="tip-text">Press the on/off button or connect USB-C power. It can take up to 3 minutes to start.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 13h2"/></svg></div>
+            <div class="tip-title">Your Wi-Fi Password</div>
+            <div class="tip-text">Your network name and password are printed on the label on the bottom of the router.</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div>
+            <div class="tip-title">Slow or Not Connecting?</div>
+            <div class="tip-text">Unplug the router for 30 seconds, then plug it back in. Still stuck? <a href="https://more4lessplans.ca/support" style="color:var(--red);font-weight:600">Contact support</a>.</div>
+          </div>
+        </div>
+
+        <div class="subsection-label" id="tabs-fx4200">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h9"/></svg>
+          Setup Tutorials
+        </div>
+        <div class="image-carousel">
+          <div class="device-img-wrap">
+            <img src="https://more4lessplans.ca/assets/img/products/FX4200.png" class="device-img" alt="FX-4200">
+          </div>
+        </div>
+
+        <div class="nav-pills-custom">
+          <div class="tab-indicator"></div>
+          <button class="nav-link-custom active" data-group="fx4200" data-tab="setup">Setup</button>
+          <button class="nav-link-custom" data-group="fx4200" data-tab="placement">Placement</button>
+          <button class="nav-link-custom" data-group="fx4200" data-tab="connect">Connect Devices</button>
+          <button class="nav-link-custom" data-group="fx4200" data-tab="wifi-name">Wi-Fi Name &amp; Password</button>
+          <button class="nav-link-custom" data-group="fx4200" data-tab="display">Screen</button>
+          <button class="nav-link-custom" data-group="fx4200" data-tab="lights">Lights</button>
+          <button class="nav-link-custom" data-group="fx4200" data-tab="antenna">External Antennas</button>
+        </div>
+
+        <div class="tutorial-pane active" id="fx4200-setup" data-group="fx4200" data-tab="setup">
+          <p class="step-intro">Your router is already set up for your plan. It has a built-in backup battery.</p>
+          <ol class="steps-list">
+            <li><strong>Remove the Battery Tab:</strong> If there’s a protective tab on the bottom, pull it out. If it’s stuck, open the battery cover, take out the battery, remove the tab, then put the battery back with the gold contacts lined up and close the cover.</li>
+            <li><strong>Power On:</strong> Press the on/off button, or connect the USB-C cable to the router and a power adapter.</li>
+            <li><strong>Wait:</strong> Allow up to 3 minutes. It’s ready when the screen shows your cellular network and traffic arrows. If the screen is dark, press the display button.</li>
+            <li><strong>Check the Signal:</strong> Aim for 4 or 5 bars.</li>
+          </ol>
+          <p class="access-note">On battery power, Ethernet ports 3 and 4 turn off when the charge drops below 40%.</p>
+        </div>
+
+        <div class="tutorial-pane" id="fx4200-placement" data-group="fx4200" data-tab="placement">
+          <p class="step-intro">Your router gets its internet from nearby cell towers, so where you put it makes a big difference.</p>
+          <ol class="steps-list">
+            <li><strong>Go Higher:</strong> Ground floor or above, not the basement.</li>
+            <li><strong>Pick the Right Wall:</strong> Use an exterior wall facing the closest cell tower if you can, near a window and out of direct sunlight.</li>
+            <li><strong>Give It Space:</strong> Keep it at least 2 inches from metal and other electronics. Avoid cabinets and very hot spots.</li>
+            <li><strong>Check the Bars:</strong> Move it until you see 4 or 5 bars. The cellular light is blue at 5 bars and cyan at 4.</li>
+          </ol>
+        </div>
+
+        <div class="tutorial-pane" id="fx4200-connect" data-group="fx4200" data-tab="connect">
+          <ol class="steps-list">
+            <li><strong>Check the Wi-Fi Light:</strong> It should be green, or blue if mesh is on.</li>
+            <li><strong>Open Wi-Fi Settings:</strong> On your phone, laptop or TV, find the <strong>Primary Wi-Fi</strong> name printed on the bottom of the router.</li>
+            <li><strong>Select It:</strong> Choose that network and tap <strong>Connect</strong>.</li>
+            <li><strong>Enter the Password:</strong> Type the Primary Wi-Fi password from the same label. Capitals matter.</li>
+          </ol>
+        </div>
+
+        <div class="tutorial-pane" id="fx4200-wifi-name" data-group="fx4200" data-tab="wifi-name">
+          <ol class="steps-list">
+            <li><strong>Connect:</strong> Join your router’s Wi-Fi.</li>
+            <li><strong>Sign In:</strong> In a web browser, go to <code>192.168.1.1</code> and use the Router Login below.</li>
+            <li><strong>Open Wi-Fi:</strong> Select <strong>Network</strong>, then the <strong>Wi-Fi</strong> tab.</li>
+            <li><strong>Edit and Save:</strong> Change the primary network name and password, then select <strong>Save</strong>.</li>
+            <li><strong>Reconnect:</strong> Rejoin your devices using the new name and password.</li>
+          </ol>
+        <div class="cred-strip">
+          <span class="cred-label">Router Login</span>
+          <span class="cred-pill"><span class="cred-key">Username</span> <span class="cred-val">admin</span> <button class="copy-btn" onclick="copyText('admin', this)" aria-label="Copy username"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+          <span class="cred-pill"><span class="cred-key">Password</span> <span class="cred-val">More4Less$</span> <button class="copy-btn" onclick="copyText('More4Less$', this)" aria-label="Copy password"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button></span>
+        </div>
+        </div>
+
+        <div class="tutorial-pane" id="fx4200-display" data-group="fx4200" data-tab="display">
+          <p class="step-intro">The screen shows device information and alerts. It turns off after 60 seconds.</p>
+          <ol class="steps-list">
+            <li><strong>Short Press:</strong> Press the display button briefly (under 1 second) to move through the screens.</li>
+            <li><strong>Long Press:</strong> Hold for more than 3 seconds to start an action, or to open or leave a submenu.</li>
+            <li><strong>X on the Signal Icon:</strong> No network found.</li>
+            <li><strong>X on the Data Arrows:</strong> No data traffic.</li>
+            <li><strong>Antenna Icon:</strong> The external antenna switch is on.</li>
+          </ol>
+        </div>
+
+        <div class="tutorial-pane" id="fx4200-lights" data-group="fx4200" data-tab="lights">
+          <p class="step-intro">Your router has three lights: Device, Wi-Fi and Cellular.</p>
+          <p class="access-note"><strong>Device light</strong></p>
+          <div class="led-card">
+            <div class="led-row"><i class="" style="--c:#3b9dff" aria-hidden="true"></i><span><b>Solid Blue</b>Connected on 5G.</span></div>
+            <div class="led-row"><i class="" style="--c:#22b866" aria-hidden="true"></i><span><b>Solid Green</b>Connected on LTE.</span></div>
+            <div class="led-row"><i class="" style="--c:#f5c518" aria-hidden="true"></i><span><b>Solid Yellow</b>Software update available.</span></div>
+            <div class="led-row"><i class="blink" style="--c:#f5c518" aria-hidden="true"></i><span><b>Blinking Yellow</b>Update installing. Leave it powered.</span></div>
+            <div class="led-row"><i class="" style="--c:#ffffff" aria-hidden="true"></i><span><b>Solid White</b>On, using a wired (Ethernet) internet connection.</span></div>
+            <div class="led-row"><i class="blink" style="--c:#ffffff" aria-hidden="true"></i><span><b>Blinking White</b>Starting up.</span></div>
+            <div class="led-row"><i class="" style="--c:#e5404f" aria-hidden="true"></i><span><b>Solid Red</b>Device error. Contact support.</span></div>
+            <div class="led-row"><i class="blink" style="--c:#e5404f" aria-hidden="true"></i><span><b>Blinking Red</b>Device error or failed update. Contact support.</span></div>
+          </div>
+          <p class="access-note"><strong>Wi-Fi light (off means Wi-Fi is off)</strong></p>
+          <div class="led-card">
+            <div class="led-row"><i class="" style="--c:#22b866" aria-hidden="true"></i><span><b>Solid Green</b>Wi-Fi on.</span></div>
+            <div class="led-row"><i class="" style="--c:#3b9dff" aria-hidden="true"></i><span><b>Solid Blue</b>Wi-Fi on with mesh.</span></div>
+            <div class="led-row"><i class="blink" style="--c:#3b9dff" aria-hidden="true"></i><span><b>Blinking Blue</b>Mesh pairing.</span></div>
+            <div class="led-row"><i class="blink" style="--c:#ffffff" aria-hidden="true"></i><span><b>Blinking White</b>Wi-Fi starting up.</span></div>
+            <div class="led-row"><i class="" style="--c:#e5404f" aria-hidden="true"></i><span><b>Solid Red</b>Wi-Fi error.</span></div>
+          </div>
+          <p class="access-note"><strong>Cellular light</strong></p>
+          <div class="led-card">
+            <div class="led-row"><i class="" style="--c:#3b9dff" aria-hidden="true"></i><span><b>Solid Blue</b>5 bars, great.</span></div>
+            <div class="led-row"><i class="" style="--c:#2fd6e0" aria-hidden="true"></i><span><b>Solid Cyan</b>4 bars, good.</span></div>
+            <div class="led-row"><i class="" style="--c:#22b866" aria-hidden="true"></i><span><b>Solid Green</b>3 bars, fair.</span></div>
+            <div class="led-row"><i class="" style="--c:#f5c518" aria-hidden="true"></i><span><b>Solid Yellow</b>2 bars, poor. Try another spot.</span></div>
+            <div class="led-row"><i class="" style="--c:#e5404f" aria-hidden="true"></i><span><b>Solid Red</b>1 bar, very poor. Try another spot.</span></div>
+            <div class="led-row"><i class="blink" style="--c:#e5404f" aria-hidden="true"></i><span><b>Blinking Red</b>No signal or network.</span></div>
+            <div class="led-row"><i class="blink" style="--c:#ffffff" aria-hidden="true"></i><span><b>Blinking White</b>Searching for signal.</span></div>
+          </div>
+        </div>
+
+        <div class="tutorial-pane" id="fx4200-antenna" data-group="fx4200" data-tab="antenna">
+          <p class="step-intro">Optional. Each external antenna port on the back covers 0.6–6 GHz.</p>
+          <ol class="steps-list">
+            <li><strong>Attach the Antennas:</strong> Connect them to the external antenna ports.</li>
+            <li><strong>Flip the Switch:</strong> Set it to <strong>EXTERNAL ANTENNAS ON</strong>.</li>
+            <li><strong>Confirm:</strong> An antenna icon appears on the screen.</li>
+          </ol>
+        </div>
+
+        <div class="subsection-label" id="app-fx4200">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          Get the App
+        </div>
+        <div class="app-block" style="margin-top: 0;">
+          <div class="app-block-inner">
+            <div class="app-img-wrap"><img src="https://more4lessplans.ca/assets/img/products/FX4200.png" alt="FX-4200" style="max-height: 100%; width: auto;"></div>
+            <div class="app-block-content">
+              <div class="app-block-name">Inseego Mobile App</div>
+              <div class="app-block-desc">Check on and manage your router from your phone.</div>
+              <div class="app-dl-row"><a href="https://go.inseego.com/mobile-app" target="_blank" rel="noopener" class="btn-dl">Download the App</a></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
     </div>
   </div>
 
@@ -1463,116 +2087,114 @@
     });
   };
 
+  /* ── Device selector ─────────────────────────────── */
+  var hero  = document.getElementById('hero');
+  var guide = document.getElementById('guideWrap');
+  var track = document.getElementById('track');
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.device-card'));
+  var keys  = cards.map(function (c) { return c.getAttribute('data-device'); });
+  var prev  = document.getElementById('prevBtn');
+  var next  = document.getElementById('nextBtn');
+  var current = -1, target = null, settle;
+
+  var dots = cards.map(function (card, i) {
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'dot';
+    d.setAttribute('aria-label', 'Show ' + card.getAttribute('data-name'));
+    d.addEventListener('click', function () { goTo(i, true); });
+    document.getElementById('dots').appendChild(d);
+    return d;
+  });
+
+  function setActive(i) {
+    current = i;
+    cards.forEach(function (c, n) {
+      c.classList.toggle('active', n === i);
+      if (n === i) dots[n].setAttribute('aria-current', 'true'); else dots[n].removeAttribute('aria-current');
+    });
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+  }
+
+  function goTo(i, smooth) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    var c = cards[i];
+    target = smooth ? i : null;
+    setActive(i);
+    track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  }
+
+  function nearest() {
+    var mid = track.scrollLeft + track.clientWidth / 2, best = 0, gap = Infinity;
+    cards.forEach(function (c, i) {
+      var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < gap) { gap = d; best = i; }
+    });
+    return best;
+  }
+
+  track.addEventListener('scroll', function () {
+    clearTimeout(settle);
+    settle = setTimeout(function () { target = null; setActive(nearest()); }, 120);
+    if (target === null) setActive(nearest());
+  }, { passive: true });
+
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function () { if (i === current) selectDevice(keys[i]); else goTo(i, true); });
+    c.addEventListener('focus', function () { if (c.matches(':focus-visible')) goTo(i, true); });
+  });
+  track.addEventListener('keydown', function (e) {
+    var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    goTo(current + step, true);
+    cards[current].focus({ preventScroll: true });
+  });
+  prev.addEventListener('click', function () { goTo(current - 1, true); });
+  next.addEventListener('click', function () { goTo(current + 1, true); });
+  document.getElementById('openBtn').addEventListener('click', function () { selectDevice(keys[current]); });
+  window.addEventListener('resize', function () { goTo(current, false); });
+
   /* ── Device selection ────────────────────────────── */
-  var guideTitles = { mobile: 'Portable Hotspot Tutorials', fixed: 'Home-Style Router Tutorials' };
-  var heroTitles  = {
-    mobile: 'Portable Hotspot<br><em>Support.</em>',
-    fixed:  'Home-Style Router<br><em>Support.</em>'
+  var devices = {
+    mobile:  { name: 'Nighthawk M1', guide: 'nighthawk-guide' },
+    m6:      { name: 'Nighthawk M6', guide: 'm6-guide' },
+    fixed:   { name: 'Orbi',         guide: 'orbi-guide' },
+    inseego: { name: 'FX-3100',      guide: 'inseego-guide' },
+    fx4200:  { name: 'FX-4200',      guide: 'fx4200-guide' }
   };
 
   window.selectDevice = function (type, opts) {
     opts = opts || {};
-    document.getElementById('card-mobile').className =
-      'device-card' + (type === 'mobile' ? ' selected' : ' unselected');
-    document.getElementById('card-fixed').className =
-      'device-card' + (type === 'fixed' ? ' selected' : ' unselected');
-
-    var hero         = document.getElementById('hero');
-    var heroSub      = document.getElementById('heroSub');
-    var heroHeadline = document.getElementById('heroHeadline');
+    goTo(keys.indexOf(type), false);
     hero.classList.add('compact');
-    heroSub.classList.add('hidden');
-    heroHeadline.innerHTML = heroTitles[type];
-
-    document.getElementById('guideTitle').textContent = guideTitles[type];
+    document.getElementById('guideTitle').textContent = devices[type].name + ' Support';
 
     document.querySelectorAll('.mobile-only, .fixed-only').forEach(function (el) {
-      el.classList.remove('show-block');
+      el.classList.toggle('show-block', el.id === devices[type].guide);
     });
-    document.getElementById(type === 'mobile' ? 'nighthawk-guide' : 'orbi-guide').classList.add('show-block');
-
-    document.querySelectorAll('#' + (type === 'mobile' ? 'nighthawk-guide' : 'orbi-guide') + ' .nav-pills-custom').forEach(updateIndicator);
 
     var guideWrap = document.getElementById('guideWrap');
     guideWrap.classList.add('visible');
+    document.querySelectorAll('#' + devices[type].guide + ' .nav-pills-custom').forEach(updateIndicator);
     requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        guideWrap.classList.add('animated');
-      });
+      requestAnimationFrame(function () { guideWrap.classList.add('animated'); });
     });
 
-    // Only snap to the top when someone actively picks a device card from
-    // the hero screen. Deep links (routeToHash) manage their own scroll
-    // position, so they pass { scrollToTop: false } to avoid the two
-    // fighting each other.
-    if (opts.scrollToTop !== false) {
-      setTimeout(function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 300);
-    }
-
-    // Give each device its own shareable URL (#mobile / #fixed).
-    // Tab deep links (e.g. #fixed-update-apn) pass { updateHash: false }
-    // so their more specific hash isn't overwritten.
-    if (opts.updateHash !== false) {
-      history.replaceState(null, '', '#' + type);
-    }
+    // Deep links manage their own scroll position and hash.
+    if (opts.scrollToTop !== false) window.scrollTo(0, 0);
+    if (opts.updateHash !== false) history.replaceState(null, '', '#' + type);
   };
 
   window.goBackToDeviceSelect = function () {
-    var hero         = document.getElementById('hero');
-    var heroSub      = document.getElementById('heroSub');
-    var heroHeadline = document.getElementById('heroHeadline');
-    var guideWrap    = document.getElementById('guideWrap');
-
-    guideWrap.classList.remove('animated');
-    guideWrap.classList.remove('visible');
-
+    document.getElementById('guideWrap').classList.remove('animated', 'visible');
     hero.classList.remove('compact');
-    heroSub.classList.remove('hidden');
-    heroHeadline.innerHTML = 'Device<br><em>Support.</em>';
-
-    document.getElementById('card-mobile').className = 'device-card';
-    document.getElementById('card-fixed').className = 'device-card';
-
-    // Clear the device hash so the URL matches the selection screen again
     history.replaceState(null, '', window.location.pathname + window.location.search);
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
+    goTo(current, false);
   };
 
-  /* ── Auto-rotating device carousel ────────────────── */
-  function initDeviceCarousel(wrapId, dotsId, delay) {
-    var wrap = document.getElementById(wrapId);
-    if (!wrap) return;
-    var imgs = wrap.querySelectorAll('.device-img');
-    if (imgs.length < 2) return;
-
-    var dotsWrap = document.getElementById(dotsId);
-    var dots = dotsWrap ? dotsWrap.querySelectorAll('span') : [];
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var i = 0, timer;
-
-    function show(next) {
-      imgs[i].classList.remove('active');
-      if (dots[i]) dots[i].classList.remove('active');
-      i = next;
-      imgs[i].classList.add('active');
-      if (dots[i]) dots[i].classList.add('active');
-    }
-    function tick() { show((i + 1) % imgs.length); }
-    function start() { if (!reduceMotion) timer = setInterval(tick, delay); }
-    function stop() { clearInterval(timer); }
-
-    start();
-    wrap.addEventListener('mouseenter', stop);
-    wrap.addEventListener('mouseleave', start);
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) stop(); else start();
-    });
-  }
-
-  initDeviceCarousel('deviceCarousel-mobile', 'carouselDots-mobile', 3200);
+  goTo(0, false);
 
   /* ── Pill tab logic (scoped by data-group) ────────── */
   function updateIndicator(container) {
@@ -1636,8 +2258,8 @@
     var id = (typeof hash === 'string' ? hash : window.location.hash).replace('#', '');
     if (!id) return;
 
-    // Device-level links: #mobile (Portable Hotspot) and #fixed (Home-Style Router)
-    if (id === 'mobile' || id === 'fixed') {
+    // Device-level links: #mobile, #m6, #fixed, #inseego, #fx4200
+    if (devices[id]) {
       selectDevice(id, { scrollToTop: false, updateHash: false });
       window.scrollTo({ top: 0, behavior: 'auto' });
       isFirstRoute = false;
@@ -1653,9 +2275,7 @@
 
     var group = pane.getAttribute('data-group');
     var tab = pane.getAttribute('data-tab');
-    var deviceType = group === 'fixed' ? 'fixed' : 'mobile';
-
-    selectDevice(deviceType, { scrollToTop: false, updateHash: false });
+    selectDevice(group, { scrollToTop: false, updateHash: false });
     switchTab(group, tab);
 
     // Land on the "Setup Tutorials" heading rather than the tutorial pane
