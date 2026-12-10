@@ -7,7 +7,11 @@
     <meta name="description" content="Get help with your More4Less internet, router and account — guided, step-by-step troubleshooting.">
     <meta name="theme-color" content="#2E2F33">
     <meta name="color-scheme" content="light">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232E2F33'/%3E%3Ccircle cx='22.5' cy='9.5' r='3' fill='%23D73C59'/%3E%3Cpath d='M8 22V10h2.6l4.4 6.4L19.4 10H22v12h-2.8v-7.7l-4.2 6.1h-.1l-4.1-6.1V22H8z' fill='%23fff'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="assets/img/favicons/site.webmanifest">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -577,74 +581,113 @@
         .device-chip:focus-visible { outline-offset: 2px; }
 
         /* ─── Global device switcher — persists across every screen ───
-           Styled as the ticket page's "Before you submit" recap card:
-           light grey surface, 1.15rem/800 heading, 0.9rem lede. */
+           Deliberately quiet: a small label above one horizontally
+           scrolling row of device cards. The selected card takes a
+           graphite edge and a small check — that's the only emphasis. */
         .device-bar {
-            background: var(--tint);
-            border: 1px solid var(--tint-border);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-card);
-            padding: 26px 28px;
-            margin-bottom: 24px;
+            margin-bottom: 40px;
             transition: box-shadow 0.3s ease;
         }
-        .device-bar.pulse-attn { animation: deviceBarPulse 1.1s var(--ease-out); }
+        .device-bar.pulse-attn { animation: deviceBarPulse 1.1s var(--ease-out); border-radius: var(--radius-lg); }
         @keyframes deviceBarPulse {
-            0%, 100% { box-shadow: var(--shadow-card); }
-            30%      { box-shadow: 0 0 0 4px var(--ink-glow), var(--shadow-card); }
+            0%, 100% { box-shadow: 0 0 0 0 transparent; }
+            30%      { box-shadow: 0 0 0 6px var(--ink-glow); }
         }
         .device-bar-title {
-            display: block; font-size: 1.15rem; font-weight: 800;
-            letter-spacing: -0.03em; color: var(--ink); margin-bottom: 6px;
+            display: block; font-size: 0.7rem; font-weight: 700;
+            letter-spacing: 0.09em; text-transform: uppercase;
+            color: var(--ink-3); margin-bottom: 4px;
         }
-        .device-bar-sub { display: block; font-size: 0.9rem; color: var(--ink-2); line-height: 1.65; margin-bottom: 16px; }
+        .device-bar-sub { display: block; font-size: 0.84rem; color: var(--ink-3); line-height: 1.55; margin-bottom: 14px; }
 
-        .device-chip-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        /* Horizontal scroll selector */
+        .device-picker { position: relative; --fade-l: 0px; --fade-r: 0px; }
+        .device-picker.has-left  { --fade-l: 36px; }
+        .device-picker.has-right { --fade-r: 36px; }
+        .device-track {
+            position: relative;
+            display: flex; gap: 10px;
+            overflow-x: auto; overflow-y: hidden;
+            scroll-snap-type: x proximity;
+            scroll-padding-inline: 6px;
+            padding: 6px 6px 16px; margin: -6px -6px -16px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+                    mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+        }
+        .device-track::-webkit-scrollbar { display: none; }
+
         .device-chip {
-            position: relative; overflow: hidden;
-            display: flex; align-items: center; justify-content: center;
-            padding: 30px 16px 26px;
+            position: relative;
+            flex: 0 0 auto; width: 150px;
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+            padding: 16px 12px 15px;
             border: 1.5px solid var(--border);
             border-radius: var(--radius-lg);
             background: var(--bg-card);
             box-shadow: var(--shadow-xs);
+            font-family: 'Figtree', sans-serif;
+            text-align: center;
             cursor: pointer;
-            transition: border-color 0.28s var(--ease-out), background 0.28s var(--ease-out),
-                        box-shadow 0.28s var(--ease-out), transform 0.32s var(--spring-soft), opacity 0.32s ease;
+            scroll-snap-align: center;
+            transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out),
+                        box-shadow 0.25s var(--ease-out), transform 0.3s var(--spring-soft), opacity 0.3s ease;
         }
-        /* Quiet accent line along the bottom edge, as on the tutorials selector */
-        .device-chip::after {
-            content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-            background: var(--ink);
-            transform: scaleX(0); transition: transform 0.32s var(--ease-out);
-        }
-        .device-chip:hover { border-color: var(--ink-4); transform: translateY(-3px); box-shadow: var(--shadow-card); }
-        .device-chip:hover::after { transform: scaleX(1); }
-        .device-chip:active { transform: scale(0.98); }
+        .device-chip:hover { border-color: var(--ink-4); transform: translateY(-1px); box-shadow: var(--shadow-float); }
+        .device-chip:active { transform: scale(0.985); transition-duration: 0.08s; }
 
-        .device-chip-media { display: flex; align-items: center; justify-content: center; height: 104px; }
+        /* Product image sits directly on the card; the vector icon only shows if the photo fails to load */
+        .device-chip-thumb {
+            width: 100%; height: 64px;
+            display: flex; align-items: center; justify-content: center;
+        }
         .device-chip-img {
-            max-height: 100%; width: auto; max-width: 100%; object-fit: contain;
-            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.14));
-            transition: transform 0.38s var(--spring-soft);
+            max-width: 100%; max-height: 64px; width: auto; height: auto; object-fit: contain;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.14));
+            transition: transform 0.3s var(--spring-soft);
         }
-        .device-chip:hover .device-chip-img,
-        .device-chip.selected .device-chip-img { transform: scale(1.06) translateY(-3px); }
+        .device-chip:hover .device-chip-img { transform: scale(1.07); }
+        .device-chip-icon { display: none; align-items: center; justify-content: center; color: var(--ink-3); }
+        .device-chip-icon svg { width: 34px; height: 34px; stroke: currentColor; stroke-width: 1.5; fill: none; overflow: visible; stroke-linecap: round; stroke-linejoin: round; }
 
-        /* Icon only appears if the product photo fails to load */
-        .device-chip-icon {
-            display: none; width: 56px; height: 56px; border-radius: 50%;
-            align-items: center; justify-content: center;
-            border: 1.5px solid var(--border); background: var(--bg); color: var(--ink-3);
+        .device-chip-text { display: flex; flex-direction: column; gap: 2px; }
+        .device-chip-label {
+            font-size: 0.88rem; font-weight: 700; letter-spacing: -0.01em;
+            line-height: 1.3; color: var(--ink);
         }
-        .device-chip-icon svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 1.75; fill: none; overflow: visible; stroke-linecap: round; stroke-linejoin: round; }
+        .device-chip-sub { font-size: 0.76rem; font-weight: 500; line-height: 1.35; color: var(--ink-3); }
 
-        /* Selected: a crisp graphite edge, nothing more */
+        /* Selected: a crisp graphite edge and a small check */
         .device-chip.selected { border-color: var(--ink); box-shadow: var(--shadow-card); }
-        .device-chip.selected::after { transform: scaleX(0); }
-        /* Once a device is chosen, the other one steps back */
-        .device-chip-group:has(.device-chip.selected) .device-chip:not(.selected) { opacity: 0.5; }
-        .device-chip-group:has(.device-chip.selected) .device-chip:not(.selected):hover { opacity: 1; }
+        .device-chip.selected::after {
+            content: ''; position: absolute; top: 9px; right: 9px;
+            width: 18px; height: 18px; border-radius: var(--radius-full);
+            background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.3l2.1 2.1L9 4' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+        }
+        /* Once a device is chosen, the others step back */
+        .device-track:has(.device-chip.selected) .device-chip:not(.selected) { opacity: 0.6; }
+        .device-track:has(.device-chip.selected) .device-chip:not(.selected):hover { opacity: 1; }
+
+        /* Edge arrows — only where a mouse is the likely input and there's more to scroll to */
+        .device-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+            width: 32px; height: 32px; border-radius: var(--radius-full);
+            border: 1.5px solid var(--border); background: var(--bg-card); color: var(--ink);
+            box-shadow: var(--shadow-float);
+            display: none; align-items: center; justify-content: center; cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+        }
+        .device-arrow:hover { border-color: var(--ink-4); }
+        .device-arrow:active { transform: translateY(-50%) scale(0.94); }
+        .device-arrow svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .device-arrow-prev { left: -12px; }
+        .device-arrow-next { right: -12px; }
+        @media (hover: hover) and (pointer: fine) {
+            .device-picker.has-left  .device-arrow-prev,
+            .device-picker.has-right .device-arrow-next { display: flex; }
+        }
 
         /* ─── Device prompt (modal) ──────────────────────────────── */
         .device-modal {
@@ -669,7 +712,10 @@
         }
         .device-modal.active .device-modal-card { transform: none; }
         .device-modal .device-bar-sub { margin-bottom: 20px; padding-right: 24px; }
-        .device-modal .device-chip { background: var(--bg); }
+        .device-modal .device-chip { background: var(--bg); width: 140px; }
+        .device-modal .device-picker { margin-bottom: 2px; }
+        .device-modal .device-bar-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.03em; text-transform: none; color: var(--ink); margin-bottom: 6px; }
+        .device-modal .device-bar-sub { font-size: 0.9rem; color: var(--ink-2); }
         .device-modal-close {
             position: absolute; top: 14px; right: 14px;
             width: 32px; height: 32px; border-radius: var(--radius-full);
@@ -683,8 +729,9 @@
         /* ─── Per-device content filtering ───────────────────────── */
         /* Default (no device chosen yet): every [data-device-only] block
            shows, so nothing regresses before a person picks a device. */
-        [data-device-filter="nighthawk"] [data-device-only="orbi"] { display: none !important; }
-        [data-device-filter="orbi"] [data-device-only="nighthawk"] { display: none !important; }
+        /* JS adds .dev-off to every [data-device-only] block that doesn't list
+           the chosen device (the attribute holds one or more device keys). */
+        [data-device-only].dev-off { display: none !important; }
 
         /* Inline badge at the top of any catered guide, telling you which
            device's steps you're looking at (and letting you change it
@@ -704,8 +751,7 @@
             flex-shrink: 0;
         }
         .device-context-switch:hover { text-decoration-color: var(--ink); }
-        [data-device-filter="nighthawk"] .device-context-badge[data-badge-device="nighthawk"] { display: flex; }
-        [data-device-filter="orbi"] .device-context-badge[data-badge-device="orbi"] { display: flex; }
+        [data-device-filter] .device-context-badge[data-badge-device="selected"] { display: flex; }
         .device-context-badge[data-badge-device="none"] { display: flex; }
         [data-device-filter] .device-context-badge[data-badge-device="none"] { display: none; }
 
@@ -738,10 +784,9 @@
 
             .still-need-help { flex-direction: column; align-items: stretch; text-align: center; }
 
-            .device-bar { padding: 22px 20px; }
             .device-modal-card { padding: 26px 20px 22px; }
-            .device-chip { padding: 26px 12px 22px; }
-            .device-chip-media { height: 88px; }
+            .device-chip { width: 136px; }
+            .device-modal .device-chip { width: 132px; }
             .device-context-badge { flex-wrap: wrap; }
             .device-context-switch { margin-left: 0; }
 
@@ -791,21 +836,8 @@
             <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 2l8 8M10 2l-8 8"/></svg>
         </button>
         <h2 class="device-bar-title" id="deviceModalTitle">Choose your device</h2>
-        <span class="device-bar-sub">Every guide is tailored to it — pick yours to continue.</span>
-        <div class="device-chip-group" role="radiogroup" aria-label="Select your device type">
-            <button type="button" class="device-chip" data-device-choice="nighthawk" onclick="chooseDeviceFromModal('nighthawk')" role="radio" aria-checked="false" aria-label="On the Go — Nighthawk M1 portable hotspot">
-                <span class="device-chip-media">
-                    <img src="assets/img/products/mr1100.png" alt="" class="device-chip-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <span class="device-chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2.3"/><path d="M11 17.3h2"/></svg></span>
-                </span>
-            </button>
-            <button type="button" class="device-chip" data-device-choice="orbi" onclick="chooseDeviceFromModal('orbi')" role="radio" aria-checked="false" aria-label="At Home — Orbi LBR20 home-style router">
-                <span class="device-chip-media">
-                    <img src="assets/img/products/LBR20.png" alt="" class="device-chip-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <span class="device-chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5L12 4.7l8 6.8"/><path d="M6.4 10v9.3h11.2V10"/></svg></span>
-                </span>
-            </button>
-        </div>
+        <span class="device-bar-sub">Pick yours and we'll show only the steps that apply.</span>
+        <div data-device-picker="modal"></div>
     </div>
 </div>
 
@@ -831,21 +863,8 @@
              and every catered guide reads from this single choice. -->
         <div class="device-bar" id="deviceBar">
             <h2 class="device-bar-title">Your device</h2>
-            <span class="device-bar-sub" id="deviceBarSub">Select yours to continue — every guide below is tailored to it.</span>
-            <div class="device-chip-group" role="radiogroup" aria-label="Select your device type">
-                <button type="button" class="device-chip" id="deviceChipNighthawk" data-device-choice="nighthawk" onclick="setGlobalDevice('nighthawk')" role="radio" aria-checked="false" aria-label="On the Go — Nighthawk M1 portable hotspot">
-                    <span class="device-chip-media">
-                        <img src="assets/img/products/mr1100.png" alt="" class="device-chip-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <span class="device-chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2.3"/><path d="M11 17.3h2"/></svg></span>
-                    </span>
-                </button>
-                <button type="button" class="device-chip" id="deviceChipOrbi" data-device-choice="orbi" onclick="setGlobalDevice('orbi')" role="radio" aria-checked="false" aria-label="At Home — Orbi LBR20 home-style router">
-                    <span class="device-chip-media">
-                        <img src="assets/img/products/LBR20.png" alt="" class="device-chip-img" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                        <span class="device-chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5L12 4.7l8 6.8"/><path d="M6.4 10v9.3h11.2V10"/></svg></span>
-                    </span>
-                </button>
-            </div>
+            <span class="device-bar-sub" id="deviceBarSub">Pick yours and the guides will only show what applies.</span>
+            <div data-device-picker="bar"></div>
         </div>
 
         <!-- Topic picker -->
@@ -1107,15 +1126,11 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
             <h4>Quick Settings Checklist</h4>
@@ -1126,13 +1141,15 @@
             </ul>
             <div class="note-inline">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                <span data-device-only="nighthawk">Not sure where to find these settings? Follow the guide for your Nighthawk —
+                <span data-device-only="mobile m6">Not sure where to find these settings? Follow the guide for your Nighthawk —
                 <a href="tutorials#mobile-update-apn" target="_blank" rel="nofollow">APN</a>,
                 <a href="tutorials#mobile-band-locking" target="_blank" rel="nofollow">Band Locking</a>, and
                 <a href="tutorials#mobile-manual-network" target="_blank" rel="nofollow">Manual Network</a> guides.</span>
-                <span data-device-only="orbi">Not sure where to find these settings? Follow the guide for your Orbi —
+                <span data-device-only="fixed">Not sure where to find these settings? Follow the guide for your Orbi —
                 <a href="tutorials#fixed-update-apn" target="_blank" rel="nofollow">APN</a> and
                 <a href="tutorials#fixed-manual-network" target="_blank" rel="nofollow">Manual Network</a> guides.</span>
+                <span data-device-only="inseego">Not sure where to find these settings? Browse the <a href="tutorials#inseego" target="_blank" rel="nofollow">FX-3100 tutorials</a> for step-by-step help.</span>
+                <span data-device-only="fx4200">Not sure where to find these settings? Browse the <a href="tutorials#fx4200" target="_blank" rel="nofollow">FX-4200 tutorials</a> for step-by-step help.</span>
             </div>
 
             <h4>Check Your Cell Signal First</h4>
@@ -1195,15 +1212,11 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
             <ol>
@@ -1214,8 +1227,10 @@
                         <li>Choose the network or band with the best speeds in your area, or leave it on "Auto." Use band locking with care — if a locked band becomes unavailable, you may lose your connection.</li>
                     </ul>
                     <div class="button-group" style="margin-top: 12px;">
-                        <a href="tutorials#mobile-band-locking" class="btn-secondary" target="_blank" rel="nofollow" data-device-only="nighthawk">Nighthawk: Band Locking Guide</a>
-                        <a href="tutorials#fixed-manual-network" class="btn-secondary" target="_blank" rel="nofollow" data-device-only="orbi">Orbi: Manual Network Guide</a>
+                        <a href="tutorials#mobile-band-locking" class="btn-secondary" target="_blank" rel="nofollow" data-device-only="mobile m6">Nighthawk: Band Locking Guide</a>
+                        <a href="tutorials#fixed-manual-network" class="btn-secondary" target="_blank" rel="nofollow" data-device-only="fixed">Orbi: Manual Network Guide</a>
+                        <a href="tutorials#inseego" class="btn-secondary" target="_blank" rel="nofollow" data-device-only="inseego">FX-3100: Tutorials</a>
+                        <a href="tutorials#fx4200" class="btn-secondary" target="_blank" rel="nofollow" data-device-only="fx4200">FX-4200: Tutorials</a>
                     </div>
                 </li>
                 <li><strong>Optimize Device Placement</strong>
@@ -1224,8 +1239,8 @@
                         <li>Avoid thick walls, metal objects, or appliances.</li>
                         <li>Elevate your device (e.g., on a shelf) away from other electronics.</li>
                         <li>Test different locations with a speed test tool.</li>
-                        <li data-device-only="nighthawk">Since the Nighthawk is portable, try a few different central spots in the home rather than leaving it wherever it first landed.</li>
-                        <li data-device-only="orbi">Still slow in one specific room? That's usually a coverage gap rather than a speed issue — see <a href="javascript:void(0)" onclick="goToView('weak-signal-rooms','forward')">Weak signal in certain rooms</a>.</li>
+                        <li data-device-only="mobile m6">Since the Nighthawk is portable, try a few different central spots in the home rather than leaving it wherever it first landed.</li>
+                        <li data-device-only="fixed inseego fx4200">Still slow in one specific room? That's usually a coverage gap rather than a speed issue — see <a href="javascript:void(0)" onclick="goToView('weak-signal-rooms','forward')">Weak signal in certain rooms</a>.</li>
                     </ul>
                     <a href="https://speedtest.net" class="btn-secondary" target="_blank" rel="nofollow">Run Speed Test</a>
                 </li>
@@ -1258,18 +1273,14 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
-            <div data-device-only="nighthawk">
+            <div data-device-only="mobile m6">
                 <h4>Nighthawk: Work With a Single Portable Device</h4>
                 <p>The Nighthawk is a single, portable unit, so the fix is usually about where it sits — or how you extend its signal — rather than the hardware itself.</p>
                 <ul>
@@ -1282,7 +1293,7 @@
                 </ul>
             </div>
 
-            <div data-device-only="orbi">
+            <div data-device-only="fixed">
                 <h4>Orbi: Extend Coverage With a Satellite or Third-Party Access Point</h4>
                 <p>Orbi's mesh system is built to add coverage room by room, which makes it the better option for larger homes or multiple floors. A third-party extender or access point works too, if you'd rather go that route.</p>
                 <ul>
@@ -1293,6 +1304,15 @@
                     <li>A third-party Wi-Fi extender or access point connected to the Orbi works just as well if you'd prefer not to add a satellite.</li>
                 </ul>
                 <a href="app-download" class="btn-secondary" target="_blank" rel="nofollow">Download the Orbi App</a>
+            </div>
+            <div data-device-only="inseego fx4200">
+                <h4>FX Router: Placement First, Then Extend</h4>
+                <p>Your FX router is a single unit that gets its internet wirelessly from nearby cell towers, so the fix usually starts with where it sits — and, if one room is still out of reach, extending its Wi-Fi from there.</p>
+                <ul>
+                    <li>Move it to a central spot, up off the floor and near a window, ideally facing the closest cell tower. Avoid basements, metal, concrete walls, and large appliances.</li>
+                    <li>Use your phone as a signal finder: with Wi-Fi off, walk around and see where you get the most bars, then start there. After each move, plug the router back in and give it a few minutes before judging the spot.</li>
+                    <li>Still weak in a back bedroom or basement? A third-party Wi-Fi extender or access point can rebroadcast the router's signal into that room — place it roughly halfway between the router and the weak spot, not inside it.</li>
+                </ul>
             </div>
 
             <div class="note-inline">
@@ -1313,19 +1333,15 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
             <ol>
-                <li data-device-only="nighthawk"><strong>Nighthawk (Battery-Powered)</strong>
+                <li data-device-only="mobile m6"><strong>Nighthawk (Battery-Powered)</strong>
                     <ul>
                         <li>Remove the battery from the device.</li>
                         <li>Connect it to a power source using a USB-C cable and 3.0A power adapter (without the battery).</li>
@@ -1333,20 +1349,32 @@
                     </ul>
                     <a href="tutorials#mobile-battery-free" class="btn-secondary" target="_blank" rel="nofollow">Nighthawk Battery-Free Guide</a>
                 </li>
-                <li data-device-only="orbi"><strong>Orbi (Power Adapter)</strong>
+                <li data-device-only="fixed"><strong>Orbi (Power Adapter)</strong>
                     <ul>
                         <li>Ensure the power adapter is securely connected to the router and a working outlet.</li>
+                        <li>Make sure the switch on the back is on — the LED ring lights up as it starts.</li>
                         <li>Try a different outlet to rule out power issues.</li>
                         <li>Use a compatible adapter with the same voltage if available.</li>
                         <li>Check for any indicator lights on the device.</li>
                     </ul>
                 </li>
+                <li data-device-only="inseego fx4200"><strong>FX Router (Power Adapter)</strong>
+                    <ul>
+                        <li>Make sure the included power adapter is firmly connected to the router and plugged into a working wall outlet.</li>
+                        <li>If your router has a power switch or button, check that it's turned on.</li>
+                        <li>Give it a few minutes to start up — a solid red light on the front means it's still starting.</li>
+                        <li>Try a different outlet to rule out power issues.</li>
+                    </ul>
+                </li>
                 <li><strong>Factory Reset (Please Read First)</strong>
                     <ul>
-                        <li>Please don't factory reset your Nighthawk or Orbi unless our support team asks you to. It erases the custom network settings your plan relies on and will need to be reprogrammed to restore service.</li>
-                        <li>If our support team has asked you to reset your Orbi, use the recessed reset button on the back of the router and follow the guide below.</li>
+                        <li>Please don't factory reset your device unless our support team asks you to. It erases the custom network settings your plan relies on and will need to be reprogrammed to restore service.</li>
+                        <li data-device-only="fixed">If our support team has asked you to reset your Orbi, use the recessed reset button on the back of the router and follow the guide below.</li>
+                        <li data-device-only="mobile">That includes a pinhole reset on the M1 as well as resetting from the settings menu.</li>
+                        <li data-device-only="m6">That includes the reset button on the M6 as well as resetting from the settings menu.</li>
+                        <li data-device-only="inseego fx4200">A blinking white light on the front means a factory reset is in progress — if you see it and didn't start it, contact support.</li>
                     </ul>
-                    <a href="tutorials#fixed-factory-reset" class="btn-secondary" target="_blank" rel="nofollow">Orbi Factory Reset Guide</a>
+                    <a href="tutorials#fixed-factory-reset" class="btn-secondary" target="_blank" rel="nofollow" data-device-only="fixed">Orbi Factory Reset Guide</a>
                 </li>
                 <li><strong>Check for Other Issues</strong>
                     <ul>
@@ -1370,21 +1398,18 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
-            <h4>Option 1: Use the NETGEAR App (Recommended)</h4>
+            <h4>Option 1: Use the App (Recommended)</h4>
             <ul>
-                <li data-device-only="nighthawk">For Nighthawk M1/M6, use the NETGEAR Mobile app.</li>
-                <li data-device-only="orbi">For Orbi, use the NETGEAR Orbi app.</li>
+                <li data-device-only="mobile m6">For Nighthawk M1/M6, use the NETGEAR Mobile app.</li>
+                <li data-device-only="fixed">For Orbi, use the NETGEAR Orbi app.</li>
+                <li data-device-only="inseego fx4200">For your FX router, use the Inseego Mobile app — connect to the router's Wi-Fi first.</li>
                 <li>Download the app from the App Store or Google Play.</li>
                 <li>Open the app, connect to your device, and go to Wi-Fi Settings to update the name (SSID) or password.</li>
                 <li>Save changes, which apply immediately.</li>
@@ -1404,8 +1429,9 @@
                 </li>
                 <li><strong>Log In</strong>
                     <ul>
-                        <li data-device-only="nighthawk">Nighthawk: Username <em>admin</em>, Password <em>attadmin</em></li>
-                        <li data-device-only="orbi">Orbi: Username <em>admin</em>, Password <em>more4less</em></li>
+                        <li data-device-only="mobile m6">Nighthawk: Username <em>admin</em>, Password <em>attadmin</em></li>
+                        <li data-device-only="fixed">Orbi: Username <em>admin</em>, Password <em>more4less</em> or <em>More4LessPlans</em> (depending on your firmware)</li>
+                        <li data-device-only="inseego fx4200">FX router: Username <em>admin</em>, Password <em>More4Less$</em> — case-sensitive, including the $. This replaces the admin password printed on the router's label.</li>
                     </ul>
                 </li>
                 <li><strong>Update Settings</strong>
@@ -1416,7 +1442,7 @@
                     </ul>
                 </li>
             </ol>
-            <div class="note-inline">
+            <div class="note-inline" data-device-only="fixed">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
                 <span>Prefer a full walkthrough with screenshots? See the <a href="tutorials#fixed-wifi-name" target="_blank" rel="nofollow">Orbi Wi-Fi Name & Password guide</a>.</span>
             </div>
@@ -1434,22 +1460,19 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
             <h4>Router Login</h4>
             <ul>
                 <li>Address: <em>192.168.1.1</em>, entered directly in a browser's address bar (not a search box).</li>
-                <li data-device-only="nighthawk">Nighthawk: Username <em>admin</em>, Password <em>attadmin</em></li>
-                <li data-device-only="orbi">Orbi: Username <em>admin</em>, Password <em>more4less</em></li>
+                <li data-device-only="mobile m6">Nighthawk: Username <em>admin</em>, Password <em>attadmin</em></li>
+                <li data-device-only="fixed">Orbi: Username <em>admin</em>, Password <em>more4less</em> or <em>More4LessPlans</em> (depending on your firmware)</li>
+                <li data-device-only="inseego fx4200">FX router: Username <em>admin</em>, Password <em>More4Less$</em> — case-sensitive, including the $. This replaces the admin password printed on the router's label.</li>
             </ul>
 
             <h4>If the Page Won't Load</h4>
@@ -1478,8 +1501,9 @@
 
             <h4>If You Changed the Password and Forgot It</h4>
             <ul>
-                <li data-device-only="nighthawk">Use the NETGEAR Mobile app's "Forgot Password" option if you're still logged in on a paired phone — it can reset admin access without a full factory reset.</li>
-                <li data-device-only="orbi">A factory reset restores the default login above, but it also erases your custom network settings — including your APN, Wi-Fi name, and password. Please only try this if our support team asks you to, and follow the <a href="tutorials#fixed-factory-reset" target="_blank" rel="nofollow">Orbi Factory Reset Guide</a> closely.</li>
+                <li data-device-only="mobile m6">Use the NETGEAR Mobile app's "Forgot Password" option if you're still logged in on a paired phone — it can reset admin access without a full factory reset.</li>
+                <li data-device-only="fixed">A factory reset restores the default login above, but it also erases your custom network settings — including your APN, Wi-Fi name, and password. Please only try this if our support team asks you to, and follow the <a href="tutorials#fixed-factory-reset" target="_blank" rel="nofollow">Orbi Factory Reset Guide</a> closely.</li>
+                <li data-device-only="inseego fx4200">Your router's admin password has been set to <em>More4Less$</em> rather than the one printed on its label. If you've changed it since and can't recall it, open a ticket below and we can help verify your account and get you back in. Please don't factory reset the router unless our support team asks you to — it erases the custom settings your plan relies on.</li>
                 <li>If neither option works, open a ticket below and we can help verify your account and get you back in.</li>
             </ul>
 
@@ -1531,22 +1555,18 @@
         <div class="view hidden troubleshooting-card" id="device-specific-issues">
             <button type="button" class="back-link" onclick="goToView('topicListView','back')"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M7.5 2.5L3.5 6l4 3.5"/></svg>All topics</button>
             <h3>Device Won't Stay Connected (Hardware)</h3>
-            <p>Hardware troubleshooting looks a little different between our two device types.</p>
+            <p>Hardware troubleshooting looks a little different from one device to the next.</p>
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
                 You haven't picked a device yet — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select it above</button> to see only the steps that apply to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
-            <div data-device-only="nighthawk">
+            <div data-device-only="mobile m6">
                 <h4>Nighthawk Battery & Power Issues</h4>
                 <ol>
                     <li><strong>Bypass the Battery</strong>
@@ -1570,10 +1590,20 @@
                 <a href="tutorials#mobile-battery-free" class="btn-secondary" target="_blank" rel="nofollow">View Battery-Free Setup Guide</a>
             </div>
 
-            <div data-device-only="orbi">
+            <div data-device-only="fixed">
                 <h4>Orbi Connectivity Issues</h4>
                 <p>Most Orbi connection drops come down to network selection rather than a hardware fault. By default, your Orbi automatically connects to the network it thinks is best. If you're losing connection or seeing a weak signal, you can override this by switching from Auto to Manual and selecting your preferred network.</p>
                 <a href="tutorials#fixed-manual-network" class="btn-secondary" target="_blank" rel="nofollow">View Manual Network Guide</a>
+            </div>
+            <div data-device-only="inseego fx4200">
+                <h4>FX Router Connectivity Issues</h4>
+                <p>Most FX connection drops come down to signal or placement rather than a hardware fault. Start with the light on the front of the router:</p>
+                <ul>
+                    <li><strong>Blinking blue or blinking green</strong> means a weak 5G or 4G signal (1–2 bars). Try another spot — near a window, higher up, and away from metal and concrete.</li>
+                    <li><strong>Solid red</strong> means the router is still starting up. Give it a few minutes.</li>
+                    <li><strong>Blinking red</strong> means no service or a SIM problem. Please contact support.</li>
+                </ul>
+                <p>Slow or not connecting? Unplug the router for 30 seconds and plug it back in. If that doesn't do it, open a ticket below and we'll take it from there.</p>
             </div>
 
             <div class="still-need-help">
@@ -1591,37 +1621,39 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
             <ol>
                 <li><strong>Only If You're Reactivating With a New SIM</strong>
                     <ul>
                         <li>If your device already has an active SIM installed, skip to the next step.</li>
-                        <li data-device-only="nighthawk">Open the battery compartment on the back, slide the SIM tray, and seat the new card with the gold contacts facing down before closing it back up.</li>
-                        <li data-device-only="orbi">Open the SIM cover on the underside of the unit and insert the new card until it clicks into place.</li>
+                        <li data-device-only="mobile m6">Open the battery compartment on the back, slide the SIM tray, and seat the new card with the gold contacts facing down before closing it back up.</li>
+                        <li data-device-only="fixed">Open the SIM cover on the underside of the unit and insert the new card until it clicks into place.</li>
+                        <li data-device-only="inseego fx4200">Unplug the router first, then seat the new card firmly in its SIM slot before powering it back on.</li>
                         <li>Handle the SIM by its edges only — smudges or scratches on the contacts are a common cause of "no SIM detected" errors.</li>
                     </ul>
                 </li>
                 <li><strong>Power On and Wait</strong>
                     <ul>
-                        <li>Give the device a full minute or two to find a network on first boot — this is normal and only happens once.</li>
-                        <li>Look for a solid (not blinking) signal light before moving on.</li>
+                        <li data-device-only="mobile m6">Press and hold the power button for about 3 seconds. It can take up to a minute to connect.</li>
+                        <li data-device-only="fixed">Plug in the included power adapter and make sure the switch on the back is on. The LED ring lights up as it starts.</li>
+                        <li data-device-only="inseego fx4200">Plug in the included power adapter, and turn on the power switch or button if your router has one. Give it a few minutes — the front light is solid red while it starts up.</li>
+                        <li data-device-only="mobile m6 fixed">Give the device a full minute or two to find a network on first boot — this is normal and only happens once.</li>
+                        <li data-device-only="mobile m6 fixed">Look for a solid (not blinking) signal light before moving on.</li>
+                        <li data-device-only="inseego fx4200">A solid blue (5G) or solid green (4G) light means a strong signal — you're good to move on. A blinking light means a weak one, so try another spot.</li>
                     </ul>
                 </li>
                 <li><strong>Download the App and Connect</strong>
                     <ul>
-                        <li data-device-only="nighthawk">Get the NETGEAR Mobile app, then connect to the Nighthawk's Wi-Fi network shown on its screen or label.</li>
-                        <li data-device-only="orbi">Get the NETGEAR Orbi app, then connect to the network name (SSID) printed on the bottom of the router.</li>
-                        <li>Follow the app's setup wizard — it confirms your SIM is active and pulls the latest firmware automatically.</li>
+                        <li data-device-only="mobile m6">Get the NETGEAR Mobile app, then connect to the Nighthawk's Wi-Fi network shown on its screen or label.</li>
+                        <li data-device-only="fixed">Get the NETGEAR Orbi app, then connect to the network name (SSID) printed on the bottom of the router.</li>
+                        <li data-device-only="inseego fx4200">Connect to the Wi-Fi network name printed on the label on the bottom of the router and enter the password exactly as printed — capitals matter. The Inseego Mobile app is optional: you don't need it to get online.</li>
+                        <li data-device-only="mobile m6 fixed">Follow the app's setup wizard — it confirms your SIM is active and pulls the latest firmware automatically.</li>
                     </ul>
                     <a href="app-download" class="btn-secondary" target="_blank" rel="nofollow">Download App</a>
                 </li>
@@ -1629,8 +1661,9 @@
                     <ul>
                         <li>Place the device near a window, ideally on a higher floor and toward the nearest cell tower.</li>
                         <li>Avoid basements, cabinets, and metal objects that block signal.</li>
-                        <li data-device-only="nighthawk">Since it's portable, it's worth testing a couple of different rooms before settling on one.</li>
-                        <li data-device-only="orbi">If your home is larger or has multiple floors, see <a href="javascript:void(0)" onclick="goToView('weak-signal-rooms','forward')">Weak signal in certain rooms</a> for adding a satellite.</li>
+                        <li data-device-only="mobile m6">Since it's portable, it's worth testing a couple of different rooms before settling on one.</li>
+                        <li data-device-only="fixed">If your home is larger or has multiple floors, see <a href="javascript:void(0)" onclick="goToView('weak-signal-rooms','forward')">Weak signal in certain rooms</a> for adding a satellite.</li>
+                        <li data-device-only="inseego fx4200">After each move, plug the router back in, wait a few minutes, and see which spot works best — your phone (with Wi-Fi off) makes a handy signal finder. If your home is larger or has multiple floors, see <a href="javascript:void(0)" onclick="goToView('weak-signal-rooms','forward')">Weak signal in certain rooms</a> for ways to extend coverage.</li>
                     </ul>
                 </li>
                 <li><strong>Run a Speed Test</strong>
@@ -1655,22 +1688,19 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
             <h4>On Your Device</h4>
             <ul>
-                <li data-device-only="nighthawk">Tap the home icon on the touchscreen, then <em>Data Usage</em>, to see totals for the current cycle. You can also set a data alert and a hard cutoff limit under Settings — the device stops sharing Wi-Fi once the limit is hit, which is worth turning on if you want a hard guardrail.</li>
-                <li data-device-only="orbi">Open the Orbi app, or go to <em>Advanced &gt; Administration &gt; Traffic Meter</em> in the web interface at <em>192.168.1.1</em>, to see usage broken down by day, week, or month.</li>
-                <li>Either way, the NETGEAR app shows the same numbers on your phone and can send a push notification as you approach a limit you've set.</li>
+                <li data-device-only="mobile m6">Tap the home icon on the touchscreen, then <em>Data Usage</em>, to see totals for the current cycle. You can also set a data alert and a hard cutoff limit under Settings — the device stops sharing Wi-Fi once the limit is hit, which is worth turning on if you want a hard guardrail.</li>
+                <li data-device-only="fixed">Open the Orbi app, or go to <em>Advanced &gt; Administration &gt; Traffic Meter</em> in the web interface at <em>192.168.1.1</em>, to see usage broken down by day, week, or month.</li>
+                <li data-device-only="inseego fx4200">Open the Inseego Mobile app, or the router's web admin at <em>192.168.1.1</em>, and look for its usage or statistics section.</li>
+                <li data-device-only="mobile m6 fixed">Either way, the NETGEAR app shows the same numbers on your phone and can send a push notification as you approach a limit you've set.</li>
             </ul>
 
             <h4>Why the Numbers Might Not Match What You Expect</h4>
@@ -1686,22 +1716,18 @@
         <div class="view hidden troubleshooting-card" id="led-icons">
             <button type="button" class="back-link" onclick="goToView('topicListView','back')"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M7.5 2.5L3.5 6l4 3.5"/></svg>All topics</button>
             <h3>What Do the Lights (or Icons) on My Device Mean?</h3>
-            <p>Nighthawk hotspots communicate status through an on-screen display rather than blinking lights, while the Orbi LBR20 uses a Power LED and a ring LED. Here's how to read each.</p>
+            <p>Nighthawk hotspots communicate status through an on-screen display rather than blinking lights, the Orbi LBR20 uses a Power LED and a ring LED, and the FX-3100 and FX-4200 use a single colour-coded light on the front. Here's how to read yours.</p>
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
-            <div data-device-only="nighthawk">
+            <div data-device-only="mobile m6">
                 <h4>Nighthawk: Reading the Touchscreen</h4>
                 <ul>
                     <li><strong>Signal bars</strong> at the top of the screen show cellular strength, the same idea as the bars on a phone. Fewer than 2 bars usually points to a placement issue rather than a fault — see <a href="javascript:void(0)" onclick="goToView('internet-not-working','forward')">Internet isn't working</a>.</li>
@@ -1711,7 +1737,7 @@
                 </ul>
             </div>
 
-            <div data-device-only="orbi">
+            <div data-device-only="fixed">
                 <h4>Orbi LBR20: Power LED & Ring LED</h4>
                 <ul>
                     <li><strong>Power LED</strong> (on the back, above the power button): on means the router has power. If it's off, check the outlet and adapter as covered in <a href="javascript:void(0)" onclick="goToView('router-not-turning-on','forward')">Router won't turn on</a>.</li>
@@ -1723,6 +1749,20 @@
                     <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
                     <span>For the full color-by-color reference, see the <a href="tutorials#fixed-led-guide" target="_blank" rel="nofollow">Orbi LBR20 LED guide</a>.</span>
                 </div>
+            </div>
+            <div data-device-only="inseego fx4200">
+                <h4>FX Router: The Front Light</h4>
+                <p>Check the light on the front of your router — its colour and whether it blinks tell you what it's doing.</p>
+                <ul>
+                    <li><strong>Solid blue:</strong> strong 5G signal (3–5 bars).</li>
+                    <li><strong>Blinking blue:</strong> weak 5G signal (1–2 bars). Try another spot — see <a href="javascript:void(0)" onclick="goToView('internet-not-working','forward')">Internet isn't working</a> for placement tips.</li>
+                    <li><strong>Solid green:</strong> strong 4G signal (3–5 bars).</li>
+                    <li><strong>Blinking green:</strong> weak 4G signal (1–2 bars). Try another spot.</li>
+                    <li><strong>Solid red:</strong> starting up. Give it a few minutes.</li>
+                    <li><strong>Blinking red:</strong> no service or a SIM problem. Contact support.</li>
+                    <li><strong>Solid yellow:</strong> updating. Leave it plugged in.</li>
+                    <li><strong>Blinking white:</strong> factory reset in progress. Contact support.</li>
+                </ul>
             </div>
 
             <div class="still-need-help">
@@ -1739,18 +1779,14 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
-            <div data-device-only="nighthawk">
+            <div data-device-only="mobile m6">
                 <h4>Nighthawk</h4>
                 <ul>
                     <li>The device checks for updates on its own when powered, connected, and has signal — you don't need to do anything.</li>
@@ -1759,12 +1795,19 @@
                 </ul>
             </div>
 
-            <div data-device-only="orbi">
+            <div data-device-only="fixed">
                 <h4>Orbi LBR20</h4>
                 <ul>
                     <li>The router checks for updates on its own — you don't need to do anything.</li>
                     <li>If you do have a reason to check manually, it's under the Orbi app or the web admin at <em>192.168.1.1</em>, in <em>Advanced &gt; Administration &gt; Firmware Update</em>.</li>
                     <li>If you go ahead with an update, don't unplug the router mid-update — a pulsing ring LED usually means one is in progress. It can take several minutes and will reboot on its own when finished.</li>
+                </ul>
+            </div>
+            <div data-device-only="inseego fx4200">
+                <h4>FX Router</h4>
+                <ul>
+                    <li>A solid yellow light on the front of the router means it's updating. Leave it plugged in, and don't power it off partway through.</li>
+                    <li>If you have a specific reason to check for or apply an update yourself, open a ticket first so we can confirm it won't affect your setup.</li>
                 </ul>
             </div>
 
@@ -1783,25 +1826,23 @@
         <div class="view hidden troubleshooting-card" id="device-limit">
             <button type="button" class="back-link" onclick="goToView('topicListView','back')"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M7.5 2.5L3.5 6l4 3.5"/></svg>All topics</button>
             <h3>Too Many Devices, or One Won't Connect</h3>
-            <p>Both device types support a generous number of connections, but a few common issues can make a "connected" device behave like it isn't.</p>
+            <p>Every device we offer supports a generous number of connections, but a few common issues can make a "connected" device behave like it isn't.</p>
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
             <h4>Check Your Device Limit</h4>
             <ul>
-                <li data-device-only="nighthawk">Nighthawk M6 models support up to 32 devices connected at once. Near that limit, some devices may fail to join or drop intermittently.</li>
-                <li data-device-only="orbi">The Orbi LBR20 supports dozens of simultaneous connections — coverage, not device count, is the more common cause of a device failing to connect.</li>
+                <li data-device-only="mobile">The Nighthawk M1 supports up to 20 devices connected at once. Near that limit, some devices may fail to join or drop intermittently.</li>
+                <li data-device-only="m6">The Nighthawk M6 supports up to 32 devices connected at once. Near that limit, some devices may fail to join or drop intermittently.</li>
+                <li data-device-only="fixed">The Orbi supports up to 64 connected devices — coverage, not device count, is the more common cause of a device failing to connect.</li>
+                <li data-device-only="inseego fx4200">Your FX router handles a generous number of simultaneous connections — coverage, not device count, is the more common cause of a device failing to connect.</li>
                 <li>If you're nowhere near the limit, the usual culprits are a mistyped password, a device stuck trying the wrong band, or a client with an outdated Wi-Fi driver.</li>
             </ul>
 
@@ -1811,15 +1852,15 @@
                     <ul><li>Type it fresh rather than relying on a saved copy, especially if you changed it recently.</li></ul>
                 </li>
                 <li><strong>Rule Out Signal</strong>
-                    <ul><li>Move the struggling device closer to your Nighthawk or Orbi temporarily to see if that's the issue.</li></ul>
+                    <ul><li>Move the struggling device closer to your router or hotspot temporarily to see if that's the issue.</li></ul>
                 </li>
                 <li><strong>Restart the Client's Wi-Fi</strong>
-                    <ul><li>Toggle Wi-Fi off and on on the device that's having trouble, not just on your Nighthawk or Orbi.</li></ul>
+                    <ul><li>Toggle Wi-Fi off and on on the device that's having trouble, not just on your router or hotspot.</li></ul>
                 </li>
-                <li><strong>Check the Band</strong>
+                <li data-device-only="mobile m6 fixed"><strong>Check the Band</strong>
                     <ul>
-                        <li data-device-only="nighthawk">By default, the Nighthawk only broadcasts 5GHz. Older or simpler smart-home devices often need 2.4GHz — turn it on in WiFi Settings if a device won't connect at all.</li>
-                        <li data-device-only="orbi">The Orbi LBR20 broadcasts a combined 2.4/5GHz network and steers devices automatically, but you can split the bands in Advanced settings if a specific device insists on the wrong one.</li>
+                        <li data-device-only="mobile m6">By default, the Nighthawk only broadcasts 5GHz. Older or simpler smart-home devices often need 2.4GHz — turn it on in WiFi Settings if a device won't connect at all.</li>
+                        <li data-device-only="fixed">The Orbi LBR20 broadcasts a combined 2.4/5GHz network and steers devices automatically, but you can split the bands in Advanced settings if a specific device insists on the wrong one.</li>
                     </ul>
                 </li>
                 <li><strong>Forget & Reconnect</strong>
@@ -1837,36 +1878,39 @@
         <div class="view hidden troubleshooting-card" id="external-antenna">
             <button type="button" class="back-link" onclick="goToView('topicListView','back')"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M7.5 2.5L3.5 6l4 3.5"/></svg>All topics</button>
             <h3>Using an External Antenna for a Stronger Signal</h3>
-            <p>Both device families have physical ports for an external antenna — useful in rural areas, basements, or metal-frame buildings where the internal antenna alone isn't quite enough.</p>
+            <p>Our hotspots and routers can use an external antenna — useful in rural areas, basements, or metal-frame buildings where the internal antenna alone isn't quite enough.</p>
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
-            <div data-device-only="nighthawk">
+            <div data-device-only="mobile m6">
                 <h4>Nighthawk: TS-9 Antenna Ports</h4>
                 <ul>
-                    <li>M6 and M6 Pro models have two TS-9 connectors, usually under a small cover, for a 2x2 MIMO external antenna (sold separately).</li>
+                    <li>The M1, M6, and M6 Pro have two TS-9 connectors, usually under a small cover, for a 2x2 MIMO external antenna (sold separately).</li>
                     <li>Match the antenna to your carrier's bands where possible — a mismatched antenna won't help, and can occasionally make reception slightly worse.</li>
                     <li>If you know the direction of the nearest cell tower, aim the antenna toward it; the touchscreen's signal bars help you fine-tune the angle.</li>
                 </ul>
             </div>
 
-            <div data-device-only="orbi">
+            <div data-device-only="fixed">
                 <h4>Orbi LBR20: External LTE Antenna Ports</h4>
                 <ul>
                     <li>The LBR20 has two external antenna connectors on the back, in addition to its built-in high-gain internal antennas.</li>
                     <li>Most worth using if you're consistently below 3 bars in the Orbi app after trying the placement tips in <a href="javascript:void(0)" onclick="goToView('internet-not-working','forward')">Internet isn't working</a>.</li>
                     <li>Once connected, external antennas are used automatically — there's no setting to toggle on or off.</li>
+                </ul>
+            </div>
+            <div data-device-only="inseego fx4200">
+                <h4>FX Router: External Antennas</h4>
+                <ul>
+                    <li>An external antenna is most worth considering once placement alone can't get you to a solid blue or solid green light — see <a href="javascript:void(0)" onclick="goToView('internet-not-working','forward')">Internet isn't working</a> for placement tips first.</li>
+                    <li>Antenna connectors and compatibility differ by model, so open a ticket before buying one — we'll confirm what works with your FX-3100 or FX-4200.</li>
                 </ul>
             </div>
 
@@ -1889,18 +1933,14 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
-            <div data-device-only="orbi">
+            <div data-device-only="fixed">
                 <h4>Orbi LBR20</h4>
                 <ul>
                     <li>Port forwarding lives in the web admin at <em>192.168.1.1</em>, under <em>Advanced &gt; Setup &gt; Port Forwarding / Port Triggering</em>.</li>
@@ -1908,17 +1948,25 @@
                     <li>Whether an inbound forward actually works over the cellular connection depends on your carrier. Some carriers assign the router a private, carrier-side address (CGNAT), which blocks inbound connections no matter how the router itself is configured — this isn't something adjustable on our end, and it's the most common reason forwarding "doesn't work" despite correct setup.</li>
                 </ul>
             </div>
+            <div data-device-only="inseego fx4200">
+                <h4>FX Router</h4>
+                <ul>
+                    <li>Port forwarding is managed in the router's web admin or the Inseego Mobile app (login: <em>admin</em> / <em>More4Less$</em>). Menu names vary by firmware, so if you can't find it, open a ticket and we'll point you to the right place.</li>
+                    <li>Set a reserved local IP for the target device first so the forwarding rule doesn't break the next time the device reconnects.</li>
+                    <li>Whether an inbound forward actually works over the cellular connection depends on your carrier. Some carriers assign the router a private, carrier-side address (CGNAT), which blocks inbound connections no matter how the router itself is configured — this isn't something adjustable on our end, and it's the most common reason forwarding "doesn't work" despite correct setup.</li>
+                </ul>
+            </div>
 
-            <div data-device-only="nighthawk">
+            <div data-device-only="mobile m6">
                 <h4>Nighthawk</h4>
                 <p>Mobile hotspots are almost always behind carrier-side CGNAT, so inbound port forwarding generally isn't possible on the Nighthawk regardless of its settings. If you need reliable inbound access, a VPN provider with a hosted/relay option, or a static-IP plan through us, are the usual workarounds — open a ticket and we can walk through what fits your use case.</p>
             </div>
 
             <h4>Using a Dedicated Router</h4>
-            <p>If you need fuller control over your network — beyond what port forwarding, VPN, or parental controls offer on the device itself — an external dedicated router paired in bridge mode is a solid option. Bridge mode has the Orbi or Nighthawk pass the cellular connection straight through, while your own router handles all the networking, routing, and advanced features.</p>
+            <p>If you need fuller control over your network — beyond what port forwarding, VPN, or parental controls offer on the device itself — an external dedicated router paired in bridge mode is a solid option. Bridge mode has your device pass the cellular connection straight through, while your own router handles all the networking, routing, and advanced features.</p>
 
             <h4>Using a VPN</h4>
-            <p>We generally recommend running a VPN at the device level — installed directly on each device that needs it — or through a dedicated router with its own VPN capabilities, rather than relying on the Orbi or Nighthawk for this. VPN support on both is limited, since their main focus is cellular connectivity rather than advanced networking. The Orbi LBR20 does include a basic router-level VPN client under <em>Advanced &gt; VPN Service</em>, but for anything beyond occasional use, a device-level VPN app or a dedicated VPN-capable router will serve you better.</p>
+            <p>We generally recommend running a VPN at the device level — installed directly on each device that needs it — or through a dedicated router with its own VPN capabilities, rather than relying on your hotspot or router for this. VPN support is limited on all of our devices, since their main focus is cellular connectivity rather than advanced networking. <span data-device-only="fixed">The Orbi LBR20 does include a basic router-level VPN client under <em>Advanced &gt; VPN Service</em>, but for anything beyond occasional use, </span><span data-device-only="mobile m6 inseego fx4200">For anything beyond occasional use, </span>a device-level VPN app or a dedicated VPN-capable router will serve you better.</p>
 
             <div class="still-need-help">
                 <p>Still stuck after trying these steps? Open a ticket and we'll carry over what you've already tried, so you won't have to repeat yourself.</p>
@@ -1934,27 +1982,25 @@
 
             <div class="device-context-badge" data-badge-device="none">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Steps below cover both devices — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
+                Steps below cover every device — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select yours</button> to see only what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
             <h4>Guest Wi-Fi</h4>
             <ul>
-                <li data-device-only="nighthawk">Open the NETGEAR Mobile app or the touchscreen's WiFi Settings and turn on Guest WiFi — it creates a separate network with its own name and password, isolated from your main devices.</li>
-                <li data-device-only="orbi">In the Orbi app or web admin, go to <em>Wi-Fi Settings &gt; Guest Network</em> to turn it on and set a name and password. Guest devices can reach the internet but not other devices on your main network.</li>
+                <li data-device-only="mobile m6">Open the NETGEAR Mobile app or the touchscreen's WiFi Settings and turn on Guest WiFi — it creates a separate network with its own name and password, isolated from your main devices.</li>
+                <li data-device-only="fixed">In the Orbi app or web admin, go to <em>Wi-Fi Settings &gt; Guest Network</em> to turn it on and set a name and password. Guest devices can reach the internet but not other devices on your main network.</li>
+                <li data-device-only="inseego fx4200">Open the Inseego Mobile app or the router's web admin and look in the Wi-Fi settings for a guest network option. Menu names vary by firmware — if you can't find it, open a ticket and we'll point you to the right place.</li>
             </ul>
 
             <h4>Parental Controls & Access Schedules</h4>
             <ul>
-                <li data-device-only="orbi">Under <em>Advanced &gt; Security &gt; Access Control</em>, you can block specific devices outright, and depending on your firmware version, set time-based schedules per device or profile.</li>
-                <li data-device-only="nighthawk">The Nighthawk's touchscreen and app don't include full parental-control profiles, but <em>Advanced &gt; Security &gt; Access Control</em> in the web admin lets you block a specific device's MAC address entirely.</li>
+                <li data-device-only="fixed">Under <em>Advanced &gt; Security &gt; Access Control</em>, you can block specific devices outright, and depending on your firmware version, set time-based schedules per device or profile.</li>
+                <li data-device-only="mobile m6">The Nighthawk's touchscreen and app don't include full parental-control profiles, but <em>Advanced &gt; Security &gt; Access Control</em> in the web admin lets you block a specific device's MAC address entirely.</li>
+                <li data-device-only="inseego fx4200">Access controls vary by model and firmware. Check the Inseego Mobile app or the router's web admin for options to block specific devices, or open a ticket and we'll help you work out what's available on your router.</li>
             </ul>
 
             <div class="note-inline">
@@ -1978,16 +2024,12 @@
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
                 You haven't picked a device yet — <button type="button" class="device-context-switch" onclick="goToDeviceBar()">select it above</button> to see what applies to you.
             </div>
-            <div class="device-context-badge" data-badge-device="nighthawk">
+            <div class="device-context-badge" data-badge-device="selected">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Nighthawk</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
-            </div>
-            <div class="device-context-badge" data-badge-device="orbi">
-                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                Showing steps for your <strong>Orbi</strong>. <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
+                <span>Showing steps for your <strong data-device-name></strong>.</span> <button type="button" class="device-context-switch" onclick="goToDeviceBar()">Switch device</button>
             </div>
 
-            <div data-device-only="nighthawk">
+            <div data-device-only="mobile m6">
                 <h4>Taking Your Nighthawk With You</h4>
                 <ul>
                     <li>Fully charge before you leave — battery life runs up to roughly 9 hours of continuous use, less with heavy data use or weak signal (the device works harder to hold a connection).</li>
@@ -1997,10 +2039,14 @@
                 </ul>
             </div>
 
-            <div data-device-only="orbi">
+            <div data-device-only="fixed">
                 <h4>The Orbi LBR20 Is a Home Router</h4>
                 <p>The Orbi is fully allowed to travel with you — it isn't locked to your home. It just needs a power outlet and cell coverage to work, since it doesn't run on battery. We call it a "fixed" device mainly because most customers set it up once and leave it in place, not because of any technical restriction.</p>
                 <p>If you're planning to use it somewhere other than your registered address on a regular basis, open a ticket first — we can confirm coverage at the new location and flag anything else worth knowing before you go.</p>
+            </div>
+            <div data-device-only="inseego fx4200">
+                <h4>Your FX Router Is a Home Router</h4>
+                <p>It needs a power outlet and cell coverage to work, since it doesn't run on battery. If you're planning to use it somewhere other than your registered address, open a ticket first — we can confirm coverage at the new location and flag anything else worth knowing before you go.</p>
             </div>
 
             <div class="still-need-help">
@@ -2015,7 +2061,7 @@
             <h3>Battery Care & Charging Tips</h3>
             <div class="note-inline">
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.8v.1"/></svg>
-                <span>This guide applies to Nighthawk hotspots, which use a removable battery. The Orbi LBR20 runs on wall power only and has no internal battery — a third-party backup battery (a small UPS) is a great option if you want internet to stay up through a power outage.</span>
+                <span>This guide applies to Nighthawk hotspots, which use a removable battery. The Orbi and FX routers run on wall power only and have no internal battery — a third-party backup battery (a small UPS) is a great option if you want internet to stay up through a power outage.</span>
             </div>
 
             <h4>Getting the Most from Your Battery</h4>
@@ -2124,6 +2170,30 @@
     // Each entry below maps a support topic to the ticket info it should
     // hand off. `subject` / `details` can be a plain string or a function
     // of the selected device (used only by device-specific-issues).
+    // ── Devices — keys match the quick start guide ──
+    var DEVICES = [
+        { key: 'mobile',  name: 'Nighthawk M1', desc: 'Portable LTE hotspot', img: 'assets/img/products/mr1100.png',  icon: 'hotspot' },
+        { key: 'm6',      name: 'Nighthawk M6', desc: 'Portable 5G hotspot',  img: 'assets/img/products/mr6110.png',  icon: 'hotspot' },
+        { key: 'fixed',   name: 'Orbi',         desc: 'Whole-home Wi-Fi',     img: 'assets/img/products/LBR20.png',   icon: 'router' },
+        { key: 'inseego', name: 'FX-3100',      desc: 'Whole-home Wi-Fi',     img: 'assets/img/products/FX3100.png',  icon: 'fx' },
+        { key: 'fx4200',  name: 'FX-4200',      desc: 'Whole-home Wi-Fi',     img: 'assets/img/products/FX4200.png',  icon: 'fx' }
+    ];
+    var DEVICE_ICONS = {
+        hotspot: '<rect x="3.2" y="3.4" width="17.2" height="17.2" rx="4.4"/><rect x="6.3" y="6.5" width="11" height="8.2" rx="1.5"/><path d="M10.4 17.6h2.8" opacity="0.55"/><path d="M21.5 9.2v3"/>',
+        router:  '<rect x="4.6" y="3" width="14.8" height="17" rx="3.6"/><path d="M8.4 7.4a4.4 1.5 0 0 1 7.2 0"/><path d="M8.2 20v1.6M15.8 20v1.6"/>',
+        fx:      '<rect x="3.5" y="12" width="17" height="7.5" rx="2.4"/><path d="M7.6 12V5.8M16.4 12V5.8"/><path d="M7.6 15.7h.01M10.8 15.7h5.6" opacity="0.6"/>'
+    };
+    function deviceByKey(key) {
+        for (var i = 0; i < DEVICES.length; i++) if (DEVICES[i].key === key) return DEVICES[i];
+        return null;
+    }
+    function deviceName(key) {
+        var d = deviceByKey(key);
+        return d ? d.name : 'device';
+    }
+    // Topics whose ticket pre-fill depends on which device is selected
+    var DEVICE_TOPICS = { 'device-specific-issues': true, 'change-wifi-name': true, 'data-usage': true };
+
     var TICKET_TOPICS = {
         'internet-not-working': {
             category: 'Internet Down',
@@ -2143,7 +2213,11 @@
         'change-wifi-name': {
             category: 'Account / Network Settings',
             subject: 'Need help changing Wi-Fi name or password',
-            details: 'Attempted to update the Wi-Fi name/password via the NETGEAR app and the 192.168.1.1 web admin page.'
+            details: function (device) {
+                return (device === 'inseego' || device === 'fx4200')
+                    ? 'Attempted to update the Wi-Fi name/password via the Inseego app and the router web admin page.'
+                    : 'Attempted to update the Wi-Fi name/password via the NETGEAR app and the 192.168.1.1 web admin page.';
+            }
         },
         'streaming-services': {
             category: 'Streaming / Website Access',
@@ -2158,12 +2232,12 @@
         'device-specific-issues': {
             category: 'Hardware Issue',
             subject: function (device) {
-                return (device === 'orbi' ? 'Orbi' : 'Nighthawk') + " won't stay connected";
+                return deviceName(device) + " won't stay connected";
             },
             details: function (device) {
-                return device === 'orbi'
-                    ? 'Already tried switching from Auto to Manual network selection.'
-                    : 'Already tried bypassing the battery, charging while powered off, and reinserting the battery while plugged in.';
+                if (device === 'fixed') return 'Already tried switching from Auto to Manual network selection.';
+                if (device === 'inseego' || device === 'fx4200') return 'Already tried unplugging the router for 30 seconds, checked the front light, and tried a different spot.';
+                return 'Already tried bypassing the battery, charging while powered off, and reinserting the battery while plugged in.';
             }
         },
         'weak-signal-rooms': {
@@ -2184,7 +2258,11 @@
         'data-usage': {
             category: 'Account / Billing',
             subject: 'Question about data usage',
-            details: 'Checked usage on-device and in the NETGEAR app; numbers may not match the portal.'
+            details: function (device) {
+                return (device === 'inseego' || device === 'fx4200')
+                    ? 'Checked usage in the Inseego app / router web admin; numbers may not match the portal.'
+                    : 'Checked usage on-device and in the NETGEAR app; numbers may not match the portal.';
+            }
         },
         'led-icons': {
             category: 'Hardware Issue',
@@ -2234,14 +2312,14 @@
     };
 
     function getActiveDevice() {
-        return getGlobalDevice() || 'nighthawk';
+        return getGlobalDevice() || 'mobile';
     }
 
     function buildTicketUrl(topicId) {
         var topic = TICKET_TOPICS[topicId];
         if (!topic) return '/ticket.html';
 
-        var device = topicId === 'device-specific-issues' ? getActiveDevice() : null;
+        var device = DEVICE_TOPICS[topicId] ? getActiveDevice() : null;
         var subject = typeof topic.subject === 'function' ? topic.subject(device) : topic.subject;
         var details = typeof topic.details === 'function' ? topic.details(device) : topic.details;
 
@@ -2250,7 +2328,10 @@
         if (topic.category) params.set('category', topic.category);
         if (subject) params.set('subject', subject);
         if (details) params.set('details', details);
-        if (device) params.set('device', device);
+        if (device) {
+            params.set('device', device);
+            params.set('model', deviceName(device));
+        }
 
         return '/ticket.html?' + params.toString();
     }
@@ -2278,6 +2359,24 @@
     announcer.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;';
     document.body.appendChild(announcer);
 
+    var SCROLL_OFFSET = 76; // 60px nav + progress bar + a small breathing gap
+
+    // Document-relative top of an element, ignoring any in-flight transforms
+    function docTop(el) {
+        var y = 0;
+        while (el) { y += el.offsetTop; el = el.offsetParent; }
+        return y;
+    }
+
+    // Instant scroll, regardless of the page-level smooth-scroll setting
+    function jumpTo(top) {
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, Math.max(0, top));
+        root.style.scrollBehavior = prev;
+    }
+
     window.goToView = function (targetId, direction) {
         if (isTransitioning) return; // ignore rapid double-taps mid-transition
         var current = document.querySelector('#supportContent .view:not(.hidden)');
@@ -2303,9 +2402,14 @@
                 ? 'none'
                 : (direction === 'back' ? 'viewInBack' : 'viewInForward') + ' 0.4s var(--ease-out) forwards';
 
-            if (supportContent) {
-                window.scrollTo({ top: supportContent.offsetTop - 84, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-            }
+            // Land every screen in the same place: the card's top edge just
+            // below the nav + progress bar (so "All topics" sits at the top and
+            // the device selector is out of view). The jump is instant and
+            // happens while the old screen is already gone, so the new one
+            // always fades in from the same, final position — a smooth scroll
+            // here would fight the layout change and look different each time.
+            var anchor = targetId === 'topicListView' ? supportContent : target;
+            if (anchor) jumpTo(docTop(anchor) - SCROLL_OFFSET);
 
             if (history.replaceState) {
                 history.replaceState(null, '', targetId === 'topicListView' ? location.pathname : '#' + targetId);
@@ -2361,6 +2465,95 @@
         return currentDevice;
     }
 
+    // ── Horizontal scroll picker — built once per [data-device-picker] host
+    // (the page-level bar and the first-open prompt share one component). ──
+    var pickers = [];
+
+    function buildPicker(host, onPick) {
+        var wrap = document.createElement('div');
+        wrap.className = 'device-picker';
+
+        var track = document.createElement('div');
+        track.className = 'device-track';
+        track.setAttribute('role', 'radiogroup');
+        track.setAttribute('aria-label', 'Select your device');
+
+        DEVICES.forEach(function (d) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'device-chip';
+            b.setAttribute('data-device-choice', d.key);
+            b.setAttribute('role', 'radio');
+            b.setAttribute('aria-checked', 'false');
+            b.setAttribute('aria-label', d.name + ' — ' + d.desc);
+            b.innerHTML =
+                '<span class="device-chip-thumb"><img src="' + d.img + '" alt="" class="device-chip-img" loading="lazy">' +
+                '<span class="device-chip-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + DEVICE_ICONS[d.icon] + '</svg></span></span>' +
+                '<span class="device-chip-text"><span class="device-chip-label">' + d.name + '</span>' +
+                '<span class="device-chip-sub">' + d.desc + '</span></span>';
+            var img = b.querySelector('img');
+            img.addEventListener('error', function () {
+                img.style.display = 'none';
+                img.nextElementSibling.style.display = 'flex';
+            });
+            b.addEventListener('click', function () { onPick(d.key); });
+            track.appendChild(b);
+        });
+
+        function arrow(dir) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'device-arrow device-arrow-' + dir;
+            btn.tabIndex = -1;
+            btn.setAttribute('aria-hidden', 'true');
+            btn.innerHTML = '<svg viewBox="0 0 12 12" focusable="false"><path d="' + (dir === 'prev' ? 'M7.5 2.5L3.5 6l4 3.5' : 'M4.5 2.5l4 3.5-4 3.5') + '"/></svg>';
+            btn.addEventListener('click', function () {
+                track.scrollBy({ left: (dir === 'prev' ? -1 : 1) * track.clientWidth * 0.8, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            });
+            return btn;
+        }
+
+        function syncEdges() {
+            var max = track.scrollWidth - track.clientWidth;
+            wrap.classList.toggle('has-left', track.scrollLeft > 2);
+            wrap.classList.toggle('has-right', track.scrollLeft < max - 2);
+        }
+        track.addEventListener('scroll', syncEdges, { passive: true });
+        window.addEventListener('resize', syncEdges);
+
+        // Arrow keys / Home / End move between cards
+        track.addEventListener('keydown', function (e) {
+            var chips = Array.prototype.slice.call(track.querySelectorAll('.device-chip'));
+            var i = chips.indexOf(document.activeElement);
+            if (i < 0) return;
+            var n = null;
+            if (e.key === 'ArrowRight') n = Math.min(chips.length - 1, i + 1);
+            else if (e.key === 'ArrowLeft') n = Math.max(0, i - 1);
+            else if (e.key === 'Home') n = 0;
+            else if (e.key === 'End') n = chips.length - 1;
+            if (n === null) return;
+            e.preventDefault();
+            chips[n].focus({ preventScroll: true });
+            centerChip(track, chips[n], true);
+        });
+
+        wrap.appendChild(arrow('prev'));
+        wrap.appendChild(track);
+        wrap.appendChild(arrow('next'));
+        host.appendChild(wrap);
+
+        var p = { wrap: wrap, track: track, sync: syncEdges };
+        pickers.push(p);
+        setTimeout(syncEdges, 0);
+        return p;
+    }
+
+    // Scroll a card to the middle of its row without moving the page
+    function centerChip(track, chip, smooth) {
+        var left = chip.offsetLeft - (track.clientWidth - chip.offsetWidth) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: (smooth && !prefersReducedMotion) ? 'smooth' : 'auto' });
+    }
+
     function applyGlobalDevice(device) {
         if (supportContent) {
             if (device) supportContent.setAttribute('data-device-filter', device);
@@ -2369,17 +2562,32 @@
 
         updateProgress();
 
+        // Show only the [data-device-only] blocks that list this device
+        document.querySelectorAll('[data-device-only]').forEach(function (el) {
+            var keys = el.getAttribute('data-device-only').split(/\s+/);
+            el.classList.toggle('dev-off', !!device && keys.indexOf(device) === -1);
+        });
+
+        var name = device ? deviceName(device) : '';
+        document.querySelectorAll('[data-device-name]').forEach(function (el) { el.textContent = name; });
+
         document.querySelectorAll('.device-chip').forEach(function (chip) {
             var match = chip.getAttribute('data-device-choice') === device;
             chip.classList.toggle('selected', match);
             chip.setAttribute('aria-checked', match ? 'true' : 'false');
         });
+        if (device) {
+            pickers.forEach(function (p) {
+                var sel = p.track.querySelector('.device-chip.selected');
+                if (sel) centerChip(p.track, sel, true);
+            });
+        }
 
         var sub = document.getElementById('deviceBarSub');
         if (sub) {
             sub.textContent = device
-                ? "Every guide below is tailored to your " + (device === 'orbi' ? 'Orbi' : 'Nighthawk') + " — tap the other option any time to switch."
-                : 'Select yours to continue — every guide below is tailored to it.';
+                ? "Guides are showing steps for your " + name + ". Tap another device any time to switch."
+                : 'Pick yours and the guides will only show what applies.';
         }
     }
 
@@ -2401,6 +2609,7 @@
         modalReturnFocus = document.activeElement;
         deviceModal.classList.add('active');
         deviceModal.setAttribute('aria-hidden', 'false');
+        pickers.forEach(function (p) { p.sync(); });
         document.body.style.overflow = 'hidden';
         var first = deviceModal.querySelector('.device-chip');
         if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 60);
@@ -2428,6 +2637,12 @@
             if (next) window.goToView(next.id, next.dir);
         }, 260);
     };
+
+    // Build the pickers (page bar + first-open prompt)
+    var barHost = document.querySelector('[data-device-picker="bar"]');
+    var modalHost = document.querySelector('[data-device-picker="modal"]');
+    if (barHost) buildPicker(barHost, function (key) { window.setGlobalDevice(key); });
+    if (modalHost) buildPicker(modalHost, function (key) { window.chooseDeviceFromModal(key); });
 
     if (deviceModal) {
         deviceModal.addEventListener('click', function (e) {
