@@ -261,21 +261,32 @@
     .hero-waves .hw-ring   { stroke: #fff; stroke-opacity: 0.11; stroke-width: 1; }
     .hero-waves .hw-dash   { stroke: #fff; stroke-opacity: 0.20; stroke-width: 1; stroke-dasharray: 1 7; stroke-linecap: round; }
     .hero-waves .hw-accent { stroke: var(--red); stroke-opacity: 0.32; stroke-width: 1.25; stroke-dasharray: 64 18 4 18; }
-    .hero-waves .hw-pulse {
-      stroke: #fff; stroke-width: 1.5;
-      transform-box: view-box;
-      transform-origin: 720px -72px;
+    /* Broadcast pulses — plain HTML rings animated with transform + opacity only,
+       so they run on the GPU compositor instead of re-painting a masked SVG every frame.
+       The ring sits on the signal source (50% / --hw-src-y) and scales out from its centre. */
+    .hw-pulse {
+      --pd: max(2000px, 150vw);
+      position: absolute; z-index: 4;
+      width: var(--pd); height: var(--pd);
+      left: calc(50% - var(--pd) / 2);
+      top: calc(var(--hw-src-y) - var(--pd) / 2);
+      border-radius: 50%;
+      border: 2px solid #fff;
+      pointer-events: none;
       transform: scale(0.08);
       opacity: 0;
       animation: hwPulse 7.5s cubic-bezier(0.25, 0.6, 0.3, 1) infinite;
     }
-    .hero-waves .hw-pulse:nth-of-type(2) { animation-delay: 2.5s; stroke: var(--red); }
-    .hero-waves .hw-pulse:nth-of-type(3) { animation-delay: 5s; }
+    .hw-pulse:nth-of-type(2) { animation-delay: 2.5s; border-color: var(--red); }
+    .hw-pulse:nth-of-type(3) { animation-delay: 5s; }
+    /* the old SVG mask faded pulses with distance; that fade is now baked into the opacity curve */
     @keyframes hwPulse {
       0%   { transform: scale(0.08); opacity: 0; }
-      8%   { opacity: 0.55; }
+      8%   { transform: scale(0.15); opacity: 0.5; }
+      55%  { opacity: 0.2; }
       100% { transform: scale(1);    opacity: 0; }
     }
+    .hero-bg.is-paused .hw-pulse { animation-play-state: paused; }
 
     .hero-bg::after {
       content: ''; position: absolute; inset: 0; z-index: 3;
@@ -296,7 +307,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-bg::before { animation: none; transform: none; }
-      .hero-waves .hw-pulse { animation: none; display: none; }
+      .hw-pulse { animation: none; display: none; }
     }
 
     .hero-inner { max-width:780px; margin:0 auto; padding:0 20px; position:relative; z-index:1; }
@@ -1086,6 +1097,30 @@
         28% { opacity:0.7; transform:translateX(-2px); }
       }
     }
+
+    /* ═══════════════════════════════════════════════════════════
+       MOBILE PERFORMANCE — keep the radio animation, drop the
+       effects that force a full re-blend/re-blur every frame
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 960px), (pointer: coarse) {
+      /* Blend modes make the GPU re-mix the whole hero on every animation frame */
+      .hero-waves { mix-blend-mode: normal; }
+      .hero-bg::after { mix-blend-mode: normal; opacity: 0.14; }
+
+      /* backdrop-filter re-blurs whatever moves behind it (the pulses). Swap for a denser tint. */
+      .hero-badge, .price-badge, .coverage-module, .nav.is-scrolled {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .hero-badge, .price-badge { background: rgba(14,14,18,0.55); }
+      .coverage-module          { background: rgba(22,22,26,0.74); }
+      .nav.is-scrolled          { background: rgba(46,47,51,0.96); }
+    }
+    @media (max-width: 640px) {
+      /* two pulses are plenty on a narrow screen, spaced evenly */
+      .hw-pulse:nth-of-type(3) { display: none; }
+      .hw-pulse:nth-of-type(2) { animation-delay: 3.75s; }
+    }
   </style>
 </head>
 <body>
@@ -1145,12 +1180,11 @@
         <circle class="hw-dash" cx="720" cy="-72" r="870"/>
         <circle class="hw-ring" cx="720" cy="-72" r="950"/>
       </g>
-      <g fill="none" mask="url(#hwMask)">
-        <circle class="hw-pulse" cx="720" cy="-72" r="1000" vector-effect="non-scaling-stroke"/>
-        <circle class="hw-pulse" cx="720" cy="-72" r="1000" vector-effect="non-scaling-stroke"/>
-        <circle class="hw-pulse" cx="720" cy="-72" r="1000" vector-effect="non-scaling-stroke"/>
-      </g>
     </svg>
+    <!-- Broadcast pulses (animated rings, GPU-composited) -->
+    <span class="hw-pulse"></span>
+    <span class="hw-pulse"></span>
+    <span class="hw-pulse"></span>
   </div>
   <div class="hero-inner">
 
@@ -2023,6 +2057,16 @@
   }
 
   update();
+})();
+</script>
+<script>
+/* Pause the hero pulses while the hero is off-screen (saves battery + frame budget while scrolling) */
+(function () {
+  var bg = document.querySelector('.hero-bg');
+  if (!bg || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    bg.classList.toggle('is-paused', !entries[0].isIntersecting);
+  }, { threshold: 0 }).observe(bg);
 })();
 </script>
 </body>
