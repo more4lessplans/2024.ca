@@ -2477,6 +2477,8 @@
     // everywhere, rather than a separate picker per topic. ──
     // Held in memory only, so every visit starts with nothing selected.
     var currentDevice = null;
+    // Start-empty on every load also means no stale device carried to the ticket form
+    try { sessionStorage.removeItem('m4l_device'); } catch (err) {}
 
     function getGlobalDevice() {
         return currentDevice;
@@ -2610,6 +2612,11 @@
 
     window.setGlobalDevice = function (device) {
         currentDevice = device;
+        // Hand the choice to /ticket.html too (fallback if the query string is lost)
+        try {
+            if (device) sessionStorage.setItem('m4l_device', device);
+            else sessionStorage.removeItem('m4l_device');
+        } catch (err) { /* storage unavailable — the ?device= param still works */ }
         applyGlobalDevice(device);
         if (window.refreshTicketLinks) window.refreshTicketLinks();
     };

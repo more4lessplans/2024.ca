@@ -925,8 +925,17 @@
     var deviceSelect = document.getElementById('deviceType');
     // Keys on the left are the ones /support.html sends in ?device=
     var DEVICE_VALUES = { mobile: 'nighthawk-m1', m6: 'nighthawk-m6', fixed: 'orbi', inseego: 'fx-3100', fx4200: 'fx-4200' };
-    if (DEVICE_VALUES.hasOwnProperty(deviceParam)) {
-        deviceSelect.value = DEVICE_VALUES[deviceParam];
+
+    // Prefer the URL param; if it's missing (e.g. a host redirect such as
+    // /ticket.html -> /ticket dropped the query string), fall back to the
+    // device /support.html stashed in sessionStorage for this tab.
+    var deviceKey = deviceParam;
+    if (!DEVICE_VALUES.hasOwnProperty(deviceKey)) {
+        try { deviceKey = sessionStorage.getItem('m4l_device') || ''; } catch (err) { deviceKey = ''; }
+    }
+    if (DEVICE_VALUES.hasOwnProperty(deviceKey)) {
+        deviceSelect.value = DEVICE_VALUES[deviceKey];
+        deviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
     // "Last time service worked" defaults to now, and can't be set in the future
