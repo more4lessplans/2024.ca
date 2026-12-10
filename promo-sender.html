@@ -45,6 +45,14 @@
     .log .meta{color:var(--ink-4);white-space:nowrap}
     .log .empty{color:var(--ink-4);justify-content:center}
     .clear{background:none;border:none;color:var(--ink-4);font-family:inherit;font-size:.78rem;cursor:pointer;margin-top:10px}
+    /* ── duplicate-block popup ── */
+    .modal{position:fixed;inset:0;background:rgba(22,22,24,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+    .modal.open{display:flex}
+    .modal-card{width:100%;max-width:380px;background:#fff;border-radius:24px;padding:28px 24px 24px;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.25)}
+    .modal-icon{width:48px;height:48px;border-radius:50%;background:rgba(215,60,89,.10);color:var(--red);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.4rem;font-weight:800}
+    .modal-card h2{font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+    .modal-card p{color:var(--ink-3);font-size:.92rem;margin-bottom:20px;word-break:break-word}
+    .modal-card strong{color:var(--ink)}
     /* ── password gate ── */
     body.locked main, body.locked .nav .tag{visibility:hidden}
     .gate{position:fixed;inset:60px 0 0 0;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
@@ -90,9 +98,17 @@
     <section class="log">
       <h2>Sent from this browser</h2>
       <ul id="logList"></ul>
-      <button type="button" class="clear" id="clearLog">Clear list</button>
     </section>
   </main>
+
+  <div class="modal" id="dupModal" role="alertdialog" aria-modal="true" aria-labelledby="dupTitle">
+    <div class="modal-card">
+      <div class="modal-icon">!</div>
+      <h2 id="dupTitle">Already Sent</h2>
+      <p>A promo email was already sent to <strong id="dupEmail"></strong> from this browser. To prevent duplicates, it was not sent again.</p>
+      <button type="button" class="send" id="dupClose">OK</button>
+    </div>
+  </div>
 
   <script>
   // ── Password gate (client-side; keeps bots and casual visitors out) ──
@@ -138,17 +154,28 @@
 
     // ── Log (this browser only) ──
     function getLog(){ try{ return JSON.parse(localStorage.getItem(LOG_KEY)||'[]'); }catch(e){ return []; } }
-    function saveLog(a){ try{ localStorage.setItem(LOG_KEY, JSON.stringify(a.slice(0,25))); }catch(e){} }
+    function saveLog(a){ try{ localStorage.setItem(LOG_KEY, JSON.stringify(a.slice(0,5000))); }catch(e){} }
     function esc(s){ return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); }
     function renderLog(){
       var a = getLog();
       if(!a.length){ listEl.innerHTML = '<li class="empty">Nothing sent yet</li>'; return; }
-      listEl.innerHTML = a.map(function(x){
+      listEl.innerHTML = a.slice(0,25).map(function(x){
         return '<li><span class="who">'+esc(x.email)+'</span><span class="meta">'+esc(x.when)+'</span></li>';
       }).join('');
     }
-    document.getElementById('clearLog').addEventListener('click', function(){ saveLog([]); renderLog(); });
     renderLog();
+
+    // ── Duplicate popup ──
+    var dupModal = document.getElementById('dupModal'), dupClose = document.getElementById('dupClose');
+    function showDupe(email){
+      document.getElementById('dupEmail').textContent = email;
+      setStatus('');
+      dupModal.classList.add('open'); dupClose.focus();
+    }
+    function hideDupe(){ dupModal.classList.remove('open'); emailEl.focus(); emailEl.select(); }
+    dupClose.addEventListener('click', hideDupe);
+    dupModal.addEventListener('click', function(e){ if(e.target === dupModal) hideDupe(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && dupModal.classList.contains('open')) hideDupe(); });
 
     // ── Submit → Make.com webhook ──
     form.addEventListener('submit', function(e){
@@ -157,7 +184,7 @@
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setStatus('Enter a valid email address.', 'err'); emailEl.focus(); return; }
 
       var dupe = getLog().some(function(x){ return x.email.toLowerCase() === email.toLowerCase(); });
-      if(dupe && !confirm('You already sent a promo to ' + email + ' from this browser. Send again?')) return;
+      if(dupe){ showDupe(email); return; }
 
       btn.disabled = true; setStatus('Sending…');
       var body = new URLSearchParams({
