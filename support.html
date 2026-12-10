@@ -2319,18 +2319,26 @@
         var topic = TICKET_TOPICS[topicId];
         if (!topic) return '/ticket.html';
 
-        var device = DEVICE_TOPICS[topicId] ? getActiveDevice() : null;
-        var subject = typeof topic.subject === 'function' ? topic.subject(device) : topic.subject;
-        var details = typeof topic.details === 'function' ? topic.details(device) : topic.details;
+        // The device the customer actually picked (null if none yet).
+        var selected = getGlobalDevice();
+        // Wording for device-dependent subject/details falls back to the
+        // default device, but we only hand off a device they really chose.
+        var textDevice = selected || getActiveDevice();
+        var subject = typeof topic.subject === 'function' ? topic.subject(textDevice) : topic.subject;
+        var details = typeof topic.details === 'function' ? topic.details(textDevice) : topic.details;
 
         var params = new URLSearchParams();
         params.set('topic', topicId);
         if (topic.category) params.set('category', topic.category);
         if (subject) params.set('subject', subject);
         if (details) params.set('details', details);
-        if (device) {
-            params.set('device', device);
-            params.set('model', deviceName(device));
+
+        // Device info goes with EVERY ticket, not just device-specific topics
+        if (selected) {
+            var dev = deviceByKey(selected);
+            params.set('device', selected);               // key, e.g. "m6"
+            params.set('model', deviceName(selected));    // e.g. "Nighthawk M6"
+            if (dev && dev.desc) params.set('deviceType', dev.desc); // e.g. "Portable 5G hotspot"
         }
 
         return '/ticket.html?' + params.toString();
@@ -2346,6 +2354,15 @@
     };
 
     refreshTicketLinks();
+
+    // Safety net: rebuild the href right as it's used (click, middle-click,
+    // keyboard focus, touch) so it always reflects the current device.
+    ['click', 'auxclick', 'focusin', 'touchstart', 'contextmenu'].forEach(function (evt) {
+        document.addEventListener(evt, function (e) {
+            var link = e.target.closest && e.target.closest('[data-ticket-cta]');
+            if (link) link.href = buildTicketUrl(link.getAttribute('data-ticket-cta'));
+        }, true);
+    });
 
     // ── View navigation (single orchestrated screen transition) ──
     var supportContent = document.getElementById('supportContent');
