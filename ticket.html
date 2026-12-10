@@ -22,7 +22,11 @@
     <meta name="twitter:description" content="Get help with your More4Less LTE or 5G wireless internet. Submit a support ticket and our team will follow up.">
     <meta name="twitter:image" content="https://more4lessplans.ca/assets/img/og-main.webp">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232E2F33'/%3E%3Ccircle cx='22.5' cy='9.5' r='3' fill='%23D73C59'/%3E%3Cpath d='M8 22V10h2.6l4.4 6.4L19.4 10H22v12h-2.8v-7.7l-4.2 6.1h-.1l-4.1-6.1V22H8z' fill='%23fff'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="assets/img/favicons/site.webmanifest">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -720,8 +724,12 @@
                     <div class="field">
                         <label for="deviceType">Device type</label>
                         <select id="deviceType" name="deviceType" required>
-                            <option value="nighthawk">Nighthawk (mobile 5G/LTE hub)</option>
-                            <option value="orbi">Orbi (home fixed wireless)</option>
+                            <option value="" disabled selected>Select one</option>
+                            <option value="nighthawk-m1">Nighthawk M1 (portable LTE hotspot)</option>
+                            <option value="nighthawk-m6">Nighthawk M6 (portable 5G hotspot)</option>
+                            <option value="orbi">Orbi (whole-home Wi-Fi)</option>
+                            <option value="fx-3100">FX-3100 (whole-home Wi-Fi)</option>
+                            <option value="fx-4200">FX-4200 (whole-home Wi-Fi)</option>
                             <option value="not-sure">Not sure</option>
                         </select>
                     </div>
@@ -915,8 +923,10 @@
     if (subjectParam) subjectInput.value = subjectParam;
 
     var deviceSelect = document.getElementById('deviceType');
-    if (deviceParam === 'nighthawk' || deviceParam === 'orbi') {
-        deviceSelect.value = deviceParam;
+    // Keys on the left are the ones /support.html sends in ?device=
+    var DEVICE_VALUES = { mobile: 'nighthawk-m1', m6: 'nighthawk-m6', fixed: 'orbi', inseego: 'fx-3100', fx4200: 'fx-4200' };
+    if (DEVICE_VALUES.hasOwnProperty(deviceParam)) {
+        deviceSelect.value = DEVICE_VALUES[deviceParam];
     }
 
     // "Last time service worked" defaults to now, and can't be set in the future
