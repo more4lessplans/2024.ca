@@ -2560,7 +2560,7 @@
   var CB_PLAN_ID      = 'gta-lease';
   var DEVICE_ADDON_ID = 'nighthawk-m1';
   var WORKER_URL      = '/api/google-ad-checkout';
-  var ABANDON_URL     = 'https://hook.us1.make.com/st37nwubgtocmbnocuwby6eic6s8bdf0'; // Make.com "Custom Webhook" URL
+  var ABANDON_URL     = 'https://hook.us2.make.com/e2lhvyo9rdprsygiss7guhcaat1f9q41'; // Make.com "Custom Webhook" URL
   var CONFIRM         = '/lease-confirmed';
   var BASE_PRICE      = 80;
   var RENEWAL_PRICE   = 80;
@@ -3203,7 +3203,7 @@
   };
 
   /* ── ABANDONED CART TRACKING ──────────────────────────────────────
-     Sends ONE beacon per session, only when the visitor leaves the
+     Sends a beacon (again only if details changed) when the visitor leaves the
      page (tab close, back button, app switch, refresh) WITHOUT
      having completed payment — and only if they'd entered enough to
      be worth a follow-up (a valid email or phone). This intentionally
@@ -3215,7 +3215,7 @@
      then add an Email module after it (send to yourself) using the
      fields from the JSON body: first_name, last_name, email, phone,
      step, billing_city, billing_province, url, ts. */
-  var abandonSent = false;
+  var lastAbandonSig = ''; // skips identical repeats
   var checkoutCompleted = false;
 
   function collectAbandonSnapshot() {
@@ -3263,17 +3263,18 @@
   }
 
   function sendAbandonSnapshot() {
-    if (abandonSent || checkoutCompleted) return;
+    if (checkoutCompleted || paymentInFlight) return;
     var snapshot = collectAbandonSnapshot();
     if (!snapshot) return;
-    abandonSent = true; // one email per session, even if hide fires more than once
+    var sig = JSON.stringify(Object.assign({}, snapshot, { ts: '' }));
+    if (sig === lastAbandonSig) return; // hide + pagehide both fire on exit
+    lastAbandonSig = sig;
     var body = JSON.stringify(snapshot);
     try {
-      if (navigator.sendBeacon) {
-        // text/plain avoids a CORS preflight; Make.com's webhook parses
-        // the body as JSON regardless of the declared content type.
-        navigator.sendBeacon(ABANDON_URL, new Blob([body], { type: 'text/plain' }));
-      } else {
+      // text/plain avoids a CORS preflight; the Make.com scenario parses
+      // the JSON. If the beacon can't be queued, fall back to fetch.
+      if (!(navigator.sendBeacon &&
+            navigator.sendBeacon(ABANDON_URL, new Blob([body], { type: 'text/plain' })))) {
         fetch(ABANDON_URL, { method: 'POST', mode: 'no-cors', body: body, keepalive: true })
           .catch(function () { /* best-effort — never surface this to the customer */ });
       }
