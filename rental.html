@@ -1888,6 +1888,8 @@
     addressInput.addEventListener('input', function (e) {
       addressSelected = false;
       hasStreetNumber = false;
+      emailModule.style.display = 'none';
+      ['jf_street', 'jf_city', 'jf_state', 'jf_postal'].forEach(function (id) { document.getElementById(id).value = ''; });
       var t = e && e.inputType;
       var bulk = !t || t === 'insertReplacementText' || t === 'insertFromPaste' || t === 'insertFromDrop';
       if (bulk && addressInput.value.trim().length > 6) {
@@ -2005,6 +2007,12 @@
 
   /* Submit button — validate email then submit */
   submitBtn.addEventListener('click', function () {
+    if (!addressSelected || !hasStreetNumber || !document.getElementById('jf_street').value.trim()) {
+      emailModule.style.display = 'none';
+      showStatus('Please enter your full street address (with house number) and pick it from the list.', 'status-warning');
+      addressInput.focus();
+      return;
+    }
     var extraOpen = cfExtra.classList.contains('open');
     var contact = parseContact(emailInput.value, extraOpen ? phoneInput.value : '');
     var email = contact.email, phone = contact.phone;
