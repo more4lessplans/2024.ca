@@ -758,9 +758,13 @@
     .menu-trigger { margin-left:8px; }
     @media (min-width:960px) { .nav-links { margin-right:12px; margin-left:auto; } .nav-order { margin-left:0; } }
     .contact-fields { flex:1; min-width:0; display:flex; flex-direction:column; }
-    .contact-fields input { width:100%; padding:11px 16px; }
-    .contact-fields input + input { border-top:1px solid rgba(255,255,255,0.14); border-radius:0; }
-    #email-module .coverage-note { color:rgba(255,255,255,0.7); text-align:center; text-shadow:0 1px 10px rgba(0,0,0,0.5); }
+    .contact-fields input { width:100%; }
+    .cf-extra { display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s var(--ease-out); }
+    .cf-extra > div { overflow:hidden; min-height:0; }
+    .cf-extra.open { grid-template-rows:1fr; }
+    .cf-extra input { border-top:1px solid rgba(255,255,255,0.14); border-radius:0; }
+    @keyframes m4lAf { from { opacity:1; } to { opacity:1; } }
+    #emailInput:-webkit-autofill { animation:m4lAf 1ms; }
     .coverage-nudge { text-align:center; margin-top:24px; font-size:0.9rem; color:var(--ink-3); }
     .coverage-nudge a, .accordion-body a { color:var(--ink); font-weight:600; }
     .device .feature-item:last-child { border-bottom:none; }
@@ -1221,12 +1225,13 @@
         <div id="email-module">
           <div class="coverage-module">
             <div class="contact-fields">
-              <input type="email" id="emailInput" name="q4_email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-label="Email" placeholder="Email">
-              <input type="tel" id="phoneInput" name="phone" autocomplete="tel" inputmode="tel" aria-label="Phone number" placeholder="Phone number">
+              <input type="text" id="phoneInput" name="phone" autocomplete="tel" autocapitalize="off" spellcheck="false" aria-label="Phone number or email" placeholder="Phone number or email to see results…">
+              <div class="cf-extra" id="cfExtra" aria-hidden="true"><div>
+                <input type="email" id="emailInput" name="q4_email" autocomplete="email" autocapitalize="off" spellcheck="false" tabindex="-1" aria-label="Email" placeholder="Email">
+              </div></div>
             </div>
             <button type="button" class="btn-coverage" id="submitBtn">See Results</button>
           </div>
-          <div class="coverage-note">Only one is required. Autofill can fill both.</div>
         </div>
 
         <!-- Hidden JotForm fields -->
@@ -1701,6 +1706,20 @@
   var addressInput  = document.getElementById('addressInput');
   var emailInput    = document.getElementById('emailInput');
   var phoneInput    = document.getElementById('phoneInput');
+  var cfExtra       = document.getElementById('cfExtra');
+
+  /* The email row stays collapsed until a browser autofill fills it. It then opens right away,
+     so the person sees both values before pressing anything. Only a visible row is ever sent. */
+  function revealExtra() {
+    if (cfExtra.classList.contains('open')) return;
+    cfExtra.classList.add('open');
+    cfExtra.removeAttribute('aria-hidden');
+    emailInput.tabIndex = 0;
+  }
+  function checkAutofill() { if (emailInput.value) revealExtra(); }
+  ['input', 'change', 'animationstart'].forEach(function (ev) { emailInput.addEventListener(ev, checkAutofill); });
+  ['input', 'change', 'blur'].forEach(function (ev) { phoneInput.addEventListener(ev, function () { setTimeout(checkAutofill, 60); }); });
+  setInterval(checkAutofill, 400);
   var emailModule   = document.getElementById('email-module');
   var searchBtn     = document.getElementById('searchBtn');
   var submitBtn     = document.getElementById('submitBtn');
@@ -1888,7 +1907,8 @@
 
   /* Submit button — validate email then submit */
   submitBtn.addEventListener('click', function () {
-    var contact = parseContact(emailInput.value + ' ' + phoneInput.value);
+    var extraOpen = cfExtra.classList.contains('open');
+    var contact = parseContact(phoneInput.value + ' ' + (extraOpen ? emailInput.value : ''));
     var email = contact.email, phone = contact.phone;
     if (!email && !phone) {
       showStatus('Please enter a valid email or a 10-digit phone number.', 'status-warning');
