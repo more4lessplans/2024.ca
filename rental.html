@@ -757,6 +757,45 @@
     .nav-order:hover { background:var(--red-deep); }
     .menu-trigger { margin-left:8px; }
     @media (min-width:960px) { .nav-links { margin-right:12px; margin-left:auto; } .nav-order { margin-left:0; } }
+    .contact-fields { flex:1; min-width:0; display:flex; flex-direction:column; }
+    .contact-fields input { width:100%; }
+    .cf-extra { display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s var(--ease-out); }
+    .cf-extra > div { overflow:hidden; min-height:0; }
+    .cf-extra.open { grid-template-rows:1fr; }
+    .cf-extra input { border-top:1px solid rgba(255,255,255,0.14); border-radius:0; }
+    /* Desktop: email | phone sit side by side inside the pill, button stays one tidy pill on the right */
+    @media (min-width:641px) {
+      #email-module .coverage-module { padding:6px 6px 6px 6px; }
+      .contact-fields { flex-direction:row; align-items:center; }
+      .contact-fields > input { flex:1 1 0; min-width:0; }
+      .cf-extra { grid-template-rows:none; grid-template-columns:0fr; flex:0 0 auto; min-width:0; transition:grid-template-columns .4s var(--ease-out), flex-grow .4s var(--ease-out); }
+      .cf-extra > div { min-width:0; }
+      .cf-extra.open { grid-template-columns:1fr; flex:1 1 0; }
+      .cf-extra input { border-top:none; border-left:1px solid rgba(255,255,255,0.18); border-radius:0; padding-top:10px; padding-bottom:10px; min-width:0; }
+      #email-module .btn-coverage { margin-left:6px; min-width:140px; }
+    }
+    /* Phone field stays "present" but invisible until an autofill actually fills it (iOS/Chrome skip display:none or 0-size fields) */
+    .contact-fields { position:relative; }
+    .cf-extra:not(.open) { display:block; position:absolute; left:0; top:0; width:100%; height:100%; opacity:0; pointer-events:none; overflow:hidden; }
+    .cf-extra:not(.open) > div { overflow:hidden; min-height:0; height:100%; }
+    .cf-extra:not(.open) input { height:100%; border:none; }
+    .cf-extra.open { animation:cfIn .4s var(--ease-out); }
+    @keyframes cfIn { from { opacity:0; } to { opacity:1; } }
+    /* Autofill: kill Chrome/Safari's pale-blue block so filled fields keep the dark glass look.
+       The long transition delay holds the original (transparent) background; the text colour is forced light. */
+    .coverage-module input:-webkit-autofill,
+    .coverage-module input:-webkit-autofill:hover,
+    .coverage-module input:-webkit-autofill:focus,
+    .coverage-module input:-webkit-autofill:active {
+      -webkit-text-fill-color:#f0f0f4 !important;
+      caret-color:#f0f0f4;
+      transition:background-color 600000s 0s, color 600000s 0s !important;
+      background-clip:text;
+      border-radius:0;
+    }
+    .coverage-module input:autofill { -webkit-text-fill-color:#f0f0f4 !important; transition:background-color 600000s 0s !important; }
+    @keyframes m4lAf { from { opacity:1; } to { opacity:1; } }
+    #phoneInput:-webkit-autofill { animation:m4lAf 1ms; }
     .coverage-nudge { text-align:center; margin-top:24px; font-size:0.9rem; color:var(--ink-3); }
     .coverage-nudge a, .accordion-body a { color:var(--ink); font-weight:600; }
     .device .feature-item:last-child { border-bottom:none; }
@@ -1210,13 +1249,18 @@
         <input type="hidden" name="formID" value="223076752019051">
 
         <div class="coverage-module" id="addressModule">
-          <input type="text" id="addressInput" placeholder="Enter your full street address…" autocomplete="off">
+          <input type="text" id="addressInput" name="svc_lookup_q" placeholder="Start typing your street address…" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" aria-label="Service address" aria-autocomplete="list" data-lpignore="true" data-1p-ignore="true" data-form-type="other">
           <button type="button" class="btn-coverage" id="searchBtn">Check Coverage</button>
         </div>
 
         <div id="email-module">
           <div class="coverage-module">
-            <input type="email" id="emailInput" name="q4_email" placeholder="Enter your email to see results…">
+            <div class="contact-fields">
+              <input type="email" id="emailInput" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-required="true" aria-label="Email address" placeholder="Email address to see results…">
+              <div class="cf-extra" id="cfExtra" aria-hidden="true"><div>
+                <input type="tel" id="phoneInput" name="phone" autocomplete="tel" inputmode="tel" autocapitalize="off" spellcheck="false" tabindex="-1" aria-label="Phone number (optional)" placeholder="Phone number (optional)">
+              </div></div>
+            </div>
             <button type="button" class="btn-coverage" id="submitBtn">See Results</button>
           </div>
         </div>
@@ -1494,6 +1538,125 @@
 </footer>
 
 <script>
+/* ── Lead context collector: attribution, device, IP/geo, behaviour. Merged into every Make.com payload via window.m4lWith(). ── */
+(function () {
+  'use strict';
+  var t0 = Date.now(), S = {};
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; }
+
+  /* Visitor + session IDs (lets you join repeat visits in Make) */
+  var vid = ls('m4l_vid'); if (!vid) { vid = 'v_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); ls('m4l_vid', vid); }
+  var visits = parseInt(ls('m4l_visits') || '0', 10);
+  if (!ss('m4l_sid')) { ss('m4l_sid', 's_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)); visits++; ls('m4l_visits', String(visits)); if (!ls('m4l_first_seen')) ls('m4l_first_seen', new Date().toISOString()); }
+
+  /* Ad attribution: first touch (kept) and last touch (this visit) */
+  var q = new URLSearchParams(location.search), keys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','gbraid','wbraid','fbclid','msclkid','ttclid','keyword','matchtype','device','campaignid','adgroupid'];
+  var cur = {}, has = false;
+  keys.forEach(function (k) { if (q.get(k)) { cur[k] = q.get(k); has = true; } });
+  if (has) { ls('m4l_last_touch', JSON.stringify(cur)); if (!ls('m4l_first_touch')) ls('m4l_first_touch', JSON.stringify(cur)); }
+  if (!ls('m4l_first_ref')) ls('m4l_first_ref', document.referrer || 'direct');
+  if (!ls('m4l_landing')) ls('m4l_landing', location.href);
+  function parse(k) { try { return JSON.parse(ls(k) || '{}'); } catch (e) { return {}; } }
+
+  /* Browser / OS / device */
+  var ua = navigator.userAgent, uad = navigator.userAgentData;
+  function browser() {
+    var m;
+    if ((m = ua.match(/(Edg|OPR|SamsungBrowser|Firefox|FxiOS|CriOS)\/([\d.]+)/))) return { Edg:'Edge', OPR:'Opera', SamsungBrowser:'Samsung Internet', Firefox:'Firefox', FxiOS:'Firefox', CriOS:'Chrome' }[m[1]] + ' ' + m[2];
+    if ((m = ua.match(/Chrome\/([\d.]+)/))) return 'Chrome ' + m[1];
+    if ((m = ua.match(/Version\/([\d.]+).*Safari/))) return 'Safari ' + m[1];
+    return 'Other';
+  }
+  function os() {
+    if (/Windows/.test(ua)) return 'Windows'; if (/iPhone|iPad|iPod/.test(ua)) return 'iOS';
+    if (/Android/.test(ua)) return 'Android'; if (/Mac OS X/.test(ua)) return 'macOS';
+    if (/CrOS/.test(ua)) return 'ChromeOS'; if (/Linux/.test(ua)) return 'Linux'; return 'Other';
+  }
+  var conn = navigator.connection || {};
+  var device = {
+    user_agent: ua, browser: browser(), os: os(),
+    device_type: /Mobi|iPhone|Android.*Mobile/.test(ua) ? 'mobile' : (/iPad|Tablet|Android/.test(ua) ? 'tablet' : 'desktop'),
+    device_model: uad && uad.mobile !== undefined ? (uad.platform || '') : '',
+    screen: screen.width + 'x' + screen.height, viewport: innerWidth + 'x' + innerHeight,
+    pixel_ratio: window.devicePixelRatio || 1, touch: navigator.maxTouchPoints > 0,
+    language: navigator.language, languages: (navigator.languages || []).join(','),
+    timezone: (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '',
+    connection_type: conn.effectiveType || '', downlink_mbps: conn.downlink || '', rtt_ms: conn.rtt || '', data_saver: !!conn.saveData,
+    cookies_enabled: navigator.cookieEnabled, dnt: navigator.doNotTrack || ''
+  };
+  if (uad && uad.getHighEntropyValues) {
+    uad.getHighEntropyValues(['model', 'platformVersion']).then(function (h) {
+      device.device_model = h.model || device.device_model; device.os_version = h.platformVersion || '';
+    }).catch(function () {});
+  }
+
+  /* IP + approximate geo/ISP (the webhook is called from the browser, so Make can't see the visitor IP itself) */
+  var ip = {};
+  function getIP() {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    if (ctl) setTimeout(function () { ctl.abort(); }, 4000);
+    fetch('https://ipapi.co/json/', ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ip) ip = { ip: d.ip, ip_city: d.city, ip_region: d.region, ip_postal: d.postal, ip_country: d.country_code, ip_lat: d.latitude, ip_lng: d.longitude, ip_isp: d.org, ip_asn: d.asn };
+      else throw 0;
+    }).catch(function () {
+      fetch('https://api.ipify.org?format=json').then(function (r) { return r.json(); }).then(function (d) { ip = { ip: d.ip }; }).catch(function () {});
+    });
+  }
+  getIP();
+
+  /* Google Ads / GA identifiers (for offline conversion import in Make) */
+  var ga = {};
+  (document.cookie.match(/(?:^|; )_ga=GA\d\.\d\.(\d+\.\d+)/) || []).forEach(function (m, i) { if (i === 1) ga.ga_client_id = m; });
+  try { if (typeof gtag === 'function') gtag('get', 'AW-10988139493', 'client_id', function (v) { if (v) ga.gtag_client_id = v; }); } catch (e) {}
+  (document.cookie.match(/(?:^|; )_gcl_aw=GCL\.\d+\.([^;]+)/) || []).forEach(function (m, i) { if (i === 1) ga.gcl_aw_cookie_gclid = m; });
+  (document.cookie.match(/(?:^|; )_fbp=([^;]+)/) || []).forEach(function (m, i) { if (i === 1) ga.fbp = m; });
+
+  /* Behaviour: scroll depth, device card viewed, order clicks, address interactions */
+  var B = { max_scroll_pct: 0, device_viewed: 'router', order_clicks: [], faq_opened: [], address_edits: 0 };
+  function sc() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h > 0) B.max_scroll_pct = Math.max(B.max_scroll_pct, Math.round(scrollY / h * 100));
+  }
+  addEventListener('scroll', sc, { passive: true });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="/checkout/"]');
+    if (a) B.order_clicks.push(a.getAttribute('href'));
+    var h = e.target.closest && e.target.closest('.accordion-header');
+    if (h) B.faq_opened.push(h.textContent.trim().slice(0, 60));
+    var sb = e.target.closest && e.target.closest('.seg-btn');
+    if (sb) B.device_viewed = sb.getAttribute('data-g') === '1' ? 'hotspot' : 'router';
+  });
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'addressInput') B.address_edits++; });
+  document.addEventListener('DOMContentLoaded', function () {
+    var tr = document.getElementById('deviceTrack');
+    if (tr) tr.addEventListener('scroll', function () { B.device_viewed = tr.scrollLeft > (tr.scrollWidth - tr.clientWidth) / 2 ? 'hotspot' : 'router'; }, { passive: true });
+  });
+
+  /* Pull from the address Google Places already resolved (province code, lat/lng) */
+  window.m4lWith = function (payload) {
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    var ctx = {
+      submitted_at: new Date().toISOString(), local_time: new Date().toString(),
+      page_url: location.href, page_path: location.pathname, page_title: document.title,
+      referrer: document.referrer || 'direct',
+      first_referrer: ls('m4l_first_ref'), landing_page: ls('m4l_landing'),
+      visitor_id: vid, session_id: ss('m4l_sid'), visit_count: visits, first_seen: ls('m4l_first_seen'),
+      seconds_on_page: Math.round((Date.now() - t0) / 1000),
+      page_load_ms: nav.loadEventEnd ? Math.round(nav.loadEventEnd) : '',
+      last_touch: parse('m4l_last_touch'), first_touch: parse('m4l_first_touch'),
+      device: device, ip: ip, tracking_ids: ga, behaviour: (sc(), B),
+      checked_address: parse('m4l_checked_address')
+    };
+    var out = {}, k;
+    for (k in ctx) out[k] = ctx[k];
+    for (k in payload) out[k] = payload[k];
+    return out;
+  };
+})();
+</script>
+
+<script>
 (function () {
   'use strict';
 
@@ -1573,6 +1736,22 @@
   /* ── Coverage Checker / Lead Capture ── */
   var addressInput  = document.getElementById('addressInput');
   var emailInput    = document.getElementById('emailInput');
+  var phoneInput    = document.getElementById('phoneInput');
+  var cfExtra       = document.getElementById('cfExtra');
+
+  /* The phone row stays collapsed until a browser autofill fills it. It then opens right away,
+     so the person sees both values before pressing anything. Only a visible row is ever sent. */
+  function revealExtra() {
+    if (cfExtra.classList.contains('open')) return;
+    cfExtra.classList.add('open');
+    cfExtra.removeAttribute('aria-hidden');
+    phoneInput.tabIndex = 0;
+  }
+  function checkAutofill() { if (phoneInput.value) revealExtra(); }
+  var isTouchLayout = false; /* one contact field (email) by default; the phone field only appears if autofill fills it */
+  ['input', 'change', 'animationstart'].forEach(function (ev) { phoneInput.addEventListener(ev, checkAutofill); });
+  ['input', 'change', 'blur'].forEach(function (ev) { emailInput.addEventListener(ev, function () { setTimeout(checkAutofill, 60); }); });
+  setInterval(checkAutofill, 400);
   var emailModule   = document.getElementById('email-module');
   var searchBtn     = document.getElementById('searchBtn');
   var submitBtn     = document.getElementById('submitBtn');
@@ -1606,6 +1785,17 @@
       if (pac) applySize(pac);
     });
   })();
+  /* Email is required. Phone is optional and only captured when the browser autofill fills it. */
+  function parseContact(emailRaw, phoneRaw) {
+    emailRaw = (emailRaw || '').trim();
+    phoneRaw = (phoneRaw || '').trim();
+    var m = emailRaw.match(/^[^\s,;<>@]+@[^\s,;<>@]+\.[^\s,;<>@]{2,}$/);
+    var email = m ? m[0] : '';
+    var digits = phoneRaw.replace(/\D/g, '');
+    if (digits.length === 11 && digits.charAt(0) === '1') digits = digits.slice(1);
+    var phone = digits.length === 10 ? digits.slice(0,3) + '-' + digits.slice(3,6) + '-' + digits.slice(6) : '';
+    return { email: email, phone: phone, raw: (emailRaw + ' ' + phoneRaw).trim() };
+  }
   var resultPanel   = document.getElementById('coverage-result-panel');
   var crpClose      = document.getElementById('crpClose');
   var crpAddress    = document.getElementById('crpAddressDisplay');
@@ -1685,46 +1875,96 @@
 
     autocomplete.addListener('place_changed', function () {
       var place = autocomplete.getPlace();
-      if (!place || !place.geometry) return;
-
-      var street = '', city = '', prov = '', post = '', provCode = '';
-      hasStreetNumber = false;
-      (place.address_components || []).forEach(function (c) {
-        var t = c.types;
-        if (t.includes('street_number')) { street = c.long_name + ' '; hasStreetNumber = true; }
-        if (t.includes('route'))         street += c.long_name;
-        if (t.includes('locality'))      city = c.long_name;
-        if (t.includes('administrative_area_level_1')) { prov = c.long_name; provCode = c.short_name; }
-        if (t.includes('postal_code'))   post = c.long_name;
-      });
-
-      /* Pass-through: remember the last picked address for checkout, even without a house number
-         or if the email is never submitted */
-      saveCheckedAddress(street, city, provCode, post, addressInput.value);
-
-      if (!hasStreetNumber) {
-        addressSelected = false;
-        showStatus('Please enter a full street address including a house or unit number.', 'status-warning');
-        addressInput.focus();
+      if (!place || !place.geometry) {
+        /* Enter pressed / nothing picked: try to resolve whatever is typed */
+        if (addressInput.value.trim().length > 4) resolveTypedAddress();
         return;
       }
-
-      addressSelected = true;
-      document.getElementById('jf_street').value = street;
-      document.getElementById('jf_city').value   = city;
-      document.getElementById('jf_state').value  = prov;
-      document.getElementById('jf_postal').value = post;
-
-      emailModule.style.display = 'block';
-      showStatus('Address found — enter your email to confirm coverage.', 'status-warning');
-      emailInput.focus();
+      applyAddressComponents(place.address_components, addressInput.value);
     });
 
-    /* Reset flags if user manually edits the address field */
-    addressInput.addEventListener('input', function () {
+    /* Manual edits reset the selection. A bulk fill (browser/iOS autofill, paste) never opens Google's
+       dropdown, so we resolve it ourselves via the Geocoder and prompt the person to confirm. */
+    addressInput.addEventListener('input', function (e) {
       addressSelected = false;
       hasStreetNumber = false;
+      var t = e && e.inputType;
+      var bulk = !t || t === 'insertReplacementText' || t === 'insertFromPaste' || t === 'insertFromDrop';
+      if (bulk && addressInput.value.trim().length > 6) {
+        clearTimeout(bulkTimer);
+        bulkTimer = setTimeout(resolveTypedAddress, 250);
+      }
     });
+    addressInput.addEventListener('change', function () {
+      if (!addressSelected && addressInput.value.trim().length > 6) {
+        clearTimeout(bulkTimer);
+        bulkTimer = setTimeout(resolveTypedAddress, 250);
+      }
+    });
+    /* Gentle prompt when the field is focused and empty */
+    addressInput.addEventListener('focus', function () {
+      if (!addressInput.value.trim() && !addressSelected) {
+        showStatus('Type your street address, then pick it from the list.', 'status-warning');
+      }
+    });
+  }
+
+  var bulkTimer = null;
+
+  /* Take Google address components, fill hidden lead fields, reveal contact row */
+  function applyAddressComponents(components, fullText) {
+    var street = '', city = '', prov = '', post = '', provCode = '';
+    hasStreetNumber = false;
+    (components || []).forEach(function (c) {
+      var t = c.types;
+      if (t.includes('street_number')) { street = c.long_name + ' ' + street; hasStreetNumber = true; }
+      if (t.includes('route'))         street += c.long_name;
+      if (t.includes('locality'))      city = c.long_name;
+      if (!city && t.includes('postal_town')) city = c.long_name;
+      if (t.includes('administrative_area_level_1')) { prov = c.long_name; provCode = c.short_name; }
+      if (t.includes('postal_code'))   post = c.long_name;
+    });
+
+    saveCheckedAddress(street, city, provCode, post, fullText);
+
+    if (!hasStreetNumber) {
+      addressSelected = false;
+      showStatus('Please enter a full street address including a house or unit number.', 'status-warning');
+      addressInput.focus();
+      return false;
+    }
+
+    addressSelected = true;
+    document.getElementById('jf_street').value = street.trim();
+    document.getElementById('jf_city').value   = city;
+    document.getElementById('jf_state').value  = prov;
+    document.getElementById('jf_postal').value = post;
+
+    emailModule.style.display = 'block';
+    if (isTouchLayout) revealExtra();
+    showStatus('Address found — enter your email to confirm coverage.', 'status-warning');
+    return true;
+  }
+
+  /* Resolve a typed / autofilled / pasted address with the Geocoder (Canada only) */
+  function resolveTypedAddress(cb) {
+    var text = addressInput.value.trim();
+    if (text.length < 5 || typeof google === 'undefined' || !google.maps) { if (cb) cb(false); return; }
+    showStatus('Checking address…', 'status-warning');
+    new google.maps.Geocoder().geocode(
+      { address: text, componentRestrictions: { country: 'CA' } },
+      function (results, status) {
+        if (status === 'OK' && results[0]) {
+          var ok = applyAddressComponents(results[0].address_components, text);
+          if (ok && results[0].formatted_address) addressInput.value = results[0].formatted_address.replace(/, Canada$/, '');
+          if (ok) { addressSelected = true; emailInput.focus(); }
+          if (cb) cb(ok);
+        } else {
+          showStatus('We couldn\'t match that address. Start typing and pick it from the list.', 'status-warning');
+          if (cb) cb(false);
+        }
+      }
+    );
   }
 
   /* Wait for Google Maps to be ready */
@@ -1738,23 +1978,31 @@
 
   /* Search button — validate address was selected from dropdown */
   searchBtn.addEventListener('click', function () {
-    if (!addressSelected || !hasStreetNumber) {
-      showStatus('Please enter a full street address (including house number) and select it from the dropdown.', 'status-warning');
-      addressInput.focus();
+    if (addressSelected && hasStreetNumber) {
+      emailModule.style.display = 'block';
+      if (isTouchLayout) revealExtra();
+      emailInput.focus();
       return;
     }
-    emailModule.style.display = 'block';
-    emailInput.focus();
+    if (addressInput.value.trim().length > 4) {
+      resolveTypedAddress();   /* handles autofilled / pasted / typed-but-unpicked addresses */
+      return;
+    }
+    showStatus('Start typing your street address (with house number) and pick it from the list.', 'status-warning');
+    addressInput.focus();
   });
 
   /* Submit button — validate email then submit */
   submitBtn.addEventListener('click', function () {
-    var email = emailInput.value.trim();
-    if (!email || !email.includes('@') || !email.includes('.')) {
+    var extraOpen = cfExtra.classList.contains('open');
+    var contact = parseContact(emailInput.value, extraOpen ? phoneInput.value : '');
+    var email = contact.email, phone = contact.phone;
+    if (!email) {
       showStatus('Please enter a valid email address.', 'status-warning');
       emailInput.focus();
       return;
     }
+    window.m4lContact = contact;
 
     submitBtn.textContent = 'Checking…';
     submitBtn.disabled = true;
@@ -1769,16 +2017,20 @@
           fetch('https://hook.us2.make.com/uy7j9g7p8t8rrfzbfrqpruo9iiwd7pdt', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+            body: JSON.stringify(window.m4lWith({
+              type: 'coverage_lead',
               first: 'Googlead',
               last: 'Lead',
               email: email,
+              phone: phone,
+              contact_method: email && phone ? 'both' : (email ? 'email' : 'phone'),
+              contact_raw: contact.raw,
               addr_line1: document.getElementById('jf_street').value,
               city: document.getElementById('jf_city').value,
               state: document.getElementById('jf_state').value,
               postal: document.getElementById('jf_postal').value,
               full_address: addressInput.value
-            })
+            }))
           }).catch(function (err) { console.error('Webhook submit failed:', err); });
 
           showResultPanel(addressInput.value);
@@ -1802,9 +2054,11 @@
     });
   });
 
-  /* Enter key on email field triggers submit */
-  emailInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); submitBtn.click(); }
+  /* Enter key on email or phone field triggers submit */
+  [emailInput, phoneInput].forEach(function (el) {
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); submitBtn.click(); }
+    });
   });
 
   /* ── Speed Estimate Request (inline mini-form in success modal) ── */
@@ -1819,6 +2073,7 @@
 
   speedToggle.addEventListener('click', function () {
     var opening = !speedForm.classList.contains('open');
+    if (opening && window.m4lContact && window.m4lContact.phone && !speedPhoneEl.value) speedPhoneEl.value = window.m4lContact.phone;
     speedForm.classList.toggle('open');
     speedToggle.classList.toggle('is-open', opening);
     document.getElementById('crpSpeedToggleLabel').textContent = opening ? 'Hide Speed Estimate Form' : 'Get a Personalized Speed Estimate';
@@ -1855,17 +2110,18 @@
     fetch('https://hook.us2.make.com/uy7j9g7p8t8rrfzbfrqpruo9iiwd7pdt', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+      body: JSON.stringify(window.m4lWith({
         type: 'speed_estimate',
         first: first,
         last: last,
-        email: emailInput.value.trim(),
+        email: (window.m4lContact && window.m4lContact.email) || '',
+        coverage_phone: (window.m4lContact && window.m4lContact.phone) || '',
         addr_line1: document.getElementById('jf_street').value,
         city: document.getElementById('jf_city').value,
         state: document.getElementById('jf_state').value,
         postal: document.getElementById('jf_postal').value,
         phone: formattedPhone
-      })
+      }))
     }).catch(function (err) { console.error('Webhook submit failed:', err); });
 
     speedSubmitBtn.disabled = true;
