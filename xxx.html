@@ -763,7 +763,7 @@
     .cf-extra > div { overflow:hidden; min-height:0; }
     .cf-extra.open { grid-template-rows:1fr; }
     .cf-extra input { border-top:1px solid rgba(255,255,255,0.14); border-radius:0; }
-    /* Desktop: phone | email sit side by side inside the pill, button stays one tidy pill on the right */
+    /* Desktop: email | phone sit side by side inside the pill, button stays one tidy pill on the right */
     @media (min-width:641px) {
       #email-module .coverage-module { padding:6px 6px 6px 6px; }
       .contact-fields { flex-direction:row; align-items:center; }
@@ -774,7 +774,7 @@
       .cf-extra input { border-top:none; border-left:1px solid rgba(255,255,255,0.18); border-radius:0; padding-top:10px; padding-bottom:10px; min-width:0; }
       #email-module .btn-coverage { margin-left:6px; min-width:140px; }
     }
-    /* Email field stays "present" but invisible until an autofill actually fills it (iOS/Chrome skip display:none or 0-size fields) */
+    /* Phone field stays "present" but invisible until an autofill actually fills it (iOS/Chrome skip display:none or 0-size fields) */
     .contact-fields { position:relative; }
     .cf-extra:not(.open) { display:block; position:absolute; left:0; top:0; width:100%; height:100%; opacity:0; pointer-events:none; overflow:hidden; }
     .cf-extra:not(.open) > div { overflow:hidden; min-height:0; height:100%; }
@@ -795,7 +795,7 @@
     }
     .coverage-module input:autofill { -webkit-text-fill-color:#f0f0f4 !important; transition:background-color 600000s 0s !important; }
     @keyframes m4lAf { from { opacity:1; } to { opacity:1; } }
-    #emailInput:-webkit-autofill { animation:m4lAf 1ms; }
+    #phoneInput:-webkit-autofill { animation:m4lAf 1ms; }
     .coverage-nudge { text-align:center; margin-top:24px; font-size:0.9rem; color:var(--ink-3); }
     .coverage-nudge a, .accordion-body a { color:var(--ink); font-weight:600; }
     .device .feature-item:last-child { border-bottom:none; }
@@ -1256,9 +1256,9 @@
         <div id="email-module">
           <div class="coverage-module">
             <div class="contact-fields">
-              <input type="text" id="phoneInput" name="phone" autocomplete="tel" autocapitalize="off" spellcheck="false" aria-label="Phone number or email" placeholder="Phone or email to see results…">
+              <input type="email" id="emailInput" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-required="true" aria-label="Email address" placeholder="Email address to see results…">
               <div class="cf-extra" id="cfExtra" aria-hidden="true"><div>
-                <input type="email" id="emailInput" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" tabindex="-1" aria-label="Email" placeholder="Email address">
+                <input type="tel" id="phoneInput" name="phone" autocomplete="tel" inputmode="tel" autocapitalize="off" spellcheck="false" tabindex="-1" aria-label="Phone number (optional)" placeholder="Phone number (optional)">
               </div></div>
             </div>
             <button type="button" class="btn-coverage" id="submitBtn">See Results</button>
@@ -1739,18 +1739,18 @@
   var phoneInput    = document.getElementById('phoneInput');
   var cfExtra       = document.getElementById('cfExtra');
 
-  /* The email row stays collapsed until a browser autofill fills it. It then opens right away,
+  /* The phone row stays collapsed until a browser autofill fills it. It then opens right away,
      so the person sees both values before pressing anything. Only a visible row is ever sent. */
   function revealExtra() {
     if (cfExtra.classList.contains('open')) return;
     cfExtra.classList.add('open');
     cfExtra.removeAttribute('aria-hidden');
-    emailInput.tabIndex = 0;
+    phoneInput.tabIndex = 0;
   }
-  function checkAutofill() { if (emailInput.value) revealExtra(); }
-  var isTouchLayout = false; /* one contact field by default; the second only appears if autofill fills it */
-  ['input', 'change', 'animationstart'].forEach(function (ev) { emailInput.addEventListener(ev, checkAutofill); });
-  ['input', 'change', 'blur'].forEach(function (ev) { phoneInput.addEventListener(ev, function () { setTimeout(checkAutofill, 60); }); });
+  function checkAutofill() { if (phoneInput.value) revealExtra(); }
+  var isTouchLayout = false; /* one contact field (email) by default; the phone field only appears if autofill fills it */
+  ['input', 'change', 'animationstart'].forEach(function (ev) { phoneInput.addEventListener(ev, checkAutofill); });
+  ['input', 'change', 'blur'].forEach(function (ev) { emailInput.addEventListener(ev, function () { setTimeout(checkAutofill, 60); }); });
   setInterval(checkAutofill, 400);
   var emailModule   = document.getElementById('email-module');
   var searchBtn     = document.getElementById('searchBtn');
@@ -1785,16 +1785,16 @@
       if (pac) applySize(pac);
     });
   })();
-  /* One field, email or phone (or both, separated by a space or comma). Only one is required. */
-  function parseContact(raw) {
-    raw = (raw || '').trim();
-    var m = raw.match(/[^\s,;<>]+@[^\s,;<>]+\.[^\s,;<>]{2,}/);
+  /* Email is required. Phone is optional and only captured when the browser autofill fills it. */
+  function parseContact(emailRaw, phoneRaw) {
+    emailRaw = (emailRaw || '').trim();
+    phoneRaw = (phoneRaw || '').trim();
+    var m = emailRaw.match(/^[^\s,;<>@]+@[^\s,;<>@]+\.[^\s,;<>@]{2,}$/);
     var email = m ? m[0] : '';
-    var rest = email ? raw.replace(email, ' ') : raw;
-    var digits = rest.replace(/\D/g, '');
+    var digits = phoneRaw.replace(/\D/g, '');
     if (digits.length === 11 && digits.charAt(0) === '1') digits = digits.slice(1);
     var phone = digits.length === 10 ? digits.slice(0,3) + '-' + digits.slice(3,6) + '-' + digits.slice(6) : '';
-    return { email: email, phone: phone, raw: raw };
+    return { email: email, phone: phone, raw: (emailRaw + ' ' + phoneRaw).trim() };
   }
   var resultPanel   = document.getElementById('coverage-result-panel');
   var crpClose      = document.getElementById('crpClose');
@@ -1942,7 +1942,7 @@
 
     emailModule.style.display = 'block';
     if (isTouchLayout) revealExtra();
-    showStatus('Address found — enter your phone or email to confirm coverage.', 'status-warning');
+    showStatus('Address found — enter your email to confirm coverage.', 'status-warning');
     return true;
   }
 
@@ -1957,7 +1957,7 @@
         if (status === 'OK' && results[0]) {
           var ok = applyAddressComponents(results[0].address_components, text);
           if (ok && results[0].formatted_address) addressInput.value = results[0].formatted_address.replace(/, Canada$/, '');
-          if (ok) { addressSelected = true; phoneInput.focus(); }
+          if (ok) { addressSelected = true; emailInput.focus(); }
           if (cb) cb(ok);
         } else {
           showStatus('We couldn\'t match that address. Start typing and pick it from the list.', 'status-warning');
@@ -1981,7 +1981,7 @@
     if (addressSelected && hasStreetNumber) {
       emailModule.style.display = 'block';
       if (isTouchLayout) revealExtra();
-      phoneInput.focus();
+      emailInput.focus();
       return;
     }
     if (addressInput.value.trim().length > 4) {
@@ -1995,11 +1995,11 @@
   /* Submit button — validate email then submit */
   submitBtn.addEventListener('click', function () {
     var extraOpen = cfExtra.classList.contains('open');
-    var contact = parseContact(phoneInput.value + ' ' + (extraOpen ? emailInput.value : ''));
+    var contact = parseContact(emailInput.value, extraOpen ? phoneInput.value : '');
     var email = contact.email, phone = contact.phone;
-    if (!email && !phone) {
-      showStatus('Please enter a valid email or a 10-digit phone number.', 'status-warning');
-      phoneInput.focus();
+    if (!email) {
+      showStatus('Please enter a valid email address.', 'status-warning');
+      emailInput.focus();
       return;
     }
     window.m4lContact = contact;
@@ -2054,7 +2054,7 @@
     });
   });
 
-  /* Enter key on email field triggers submit */
+  /* Enter key on email or phone field triggers submit */
   [emailInput, phoneInput].forEach(function (el) {
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); submitBtn.click(); }
