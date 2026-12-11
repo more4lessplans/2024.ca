@@ -781,6 +781,19 @@
     .cf-extra:not(.open) input { height:100%; border:none; }
     .cf-extra.open { animation:cfIn .4s var(--ease-out); }
     @keyframes cfIn { from { opacity:0; } to { opacity:1; } }
+    /* Autofill: kill Chrome/Safari's pale-blue block so filled fields keep the dark glass look.
+       The long transition delay holds the original (transparent) background; the text colour is forced light. */
+    .coverage-module input:-webkit-autofill,
+    .coverage-module input:-webkit-autofill:hover,
+    .coverage-module input:-webkit-autofill:focus,
+    .coverage-module input:-webkit-autofill:active {
+      -webkit-text-fill-color:#f0f0f4 !important;
+      caret-color:#f0f0f4;
+      transition:background-color 600000s 0s, color 600000s 0s !important;
+      background-clip:text;
+      border-radius:0;
+    }
+    .coverage-module input:autofill { -webkit-text-fill-color:#f0f0f4 !important; transition:background-color 600000s 0s !important; }
     @keyframes m4lAf { from { opacity:1; } to { opacity:1; } }
     #emailInput:-webkit-autofill { animation:m4lAf 1ms; }
     .coverage-nudge { text-align:center; margin-top:24px; font-size:0.9rem; color:var(--ink-3); }
