@@ -1925,11 +1925,22 @@
       if (t.includes('postal_code'))   post = c.long_name;
     });
 
+    /* Google sometimes suggests an address it only knows at street level (no street_number in the details).
+       The street and city are real, so keep the house number the customer typed/picked instead of rejecting it.
+       Coverage is checked by location, so this doesn't change the result. */
+    if (!hasStreetNumber && street.trim() && city) {
+      var typedNum = (fullText || '').match(/^\s*(\d+[A-Za-z]?(?:\s*-\s*\d+[A-Za-z]?)?)\s+\S/);
+      if (typedNum) {
+        street = typedNum[1].replace(/\s+/g, '') + ' ' + street.trim();
+        hasStreetNumber = true;
+      }
+    }
+
     saveCheckedAddress(street, city, provCode, post, fullText);
 
     if (!hasStreetNumber) {
       addressSelected = false;
-      showStatus('Please enter a full street address including a house or unit number.', 'status-warning');
+      showStatus('Please add your house or unit number to the address (for example, 123 Main Street).', 'status-warning');
       addressInput.focus();
       return false;
     }
@@ -1960,7 +1971,7 @@
           if (ok) { addressSelected = true; emailInput.focus(); }
           if (cb) cb(ok);
         } else {
-          showStatus('We couldn\'t match that address. Start typing and pick it from the list.', 'status-warning');
+          showStatus('We couldn\'t find that address. Check the spelling, or start typing and pick a suggestion from the list.', 'status-warning');
           if (cb) cb(false);
         }
       }
