@@ -1090,6 +1090,125 @@
 </footer>
 
 <script>
+/* ── Lead context collector: attribution, device, IP/geo, behaviour. Merged into every Make.com payload via window.m4lWith(). ── */
+(function () {
+  'use strict';
+  var t0 = Date.now(), S = {};
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} return null; }
+
+  /* Visitor + session IDs (lets you join repeat visits in Make) */
+  var vid = ls('m4l_vid'); if (!vid) { vid = 'v_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); ls('m4l_vid', vid); }
+  var visits = parseInt(ls('m4l_visits') || '0', 10);
+  if (!ss('m4l_sid')) { ss('m4l_sid', 's_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)); visits++; ls('m4l_visits', String(visits)); if (!ls('m4l_first_seen')) ls('m4l_first_seen', new Date().toISOString()); }
+
+  /* Ad attribution: first touch (kept) and last touch (this visit) */
+  var q = new URLSearchParams(location.search), keys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','gclid','gbraid','wbraid','fbclid','msclkid','ttclid','keyword','matchtype','device','campaignid','adgroupid'];
+  var cur = {}, has = false;
+  keys.forEach(function (k) { if (q.get(k)) { cur[k] = q.get(k); has = true; } });
+  if (has) { ls('m4l_last_touch', JSON.stringify(cur)); if (!ls('m4l_first_touch')) ls('m4l_first_touch', JSON.stringify(cur)); }
+  if (!ls('m4l_first_ref')) ls('m4l_first_ref', document.referrer || 'direct');
+  if (!ls('m4l_landing')) ls('m4l_landing', location.href);
+  function parse(k) { try { return JSON.parse(ls(k) || '{}'); } catch (e) { return {}; } }
+
+  /* Browser / OS / device */
+  var ua = navigator.userAgent, uad = navigator.userAgentData;
+  function browser() {
+    var m;
+    if ((m = ua.match(/(Edg|OPR|SamsungBrowser|Firefox|FxiOS|CriOS)\/([\d.]+)/))) return { Edg:'Edge', OPR:'Opera', SamsungBrowser:'Samsung Internet', Firefox:'Firefox', FxiOS:'Firefox', CriOS:'Chrome' }[m[1]] + ' ' + m[2];
+    if ((m = ua.match(/Chrome\/([\d.]+)/))) return 'Chrome ' + m[1];
+    if ((m = ua.match(/Version\/([\d.]+).*Safari/))) return 'Safari ' + m[1];
+    return 'Other';
+  }
+  function os() {
+    if (/Windows/.test(ua)) return 'Windows'; if (/iPhone|iPad|iPod/.test(ua)) return 'iOS';
+    if (/Android/.test(ua)) return 'Android'; if (/Mac OS X/.test(ua)) return 'macOS';
+    if (/CrOS/.test(ua)) return 'ChromeOS'; if (/Linux/.test(ua)) return 'Linux'; return 'Other';
+  }
+  var conn = navigator.connection || {};
+  var device = {
+    user_agent: ua, browser: browser(), os: os(),
+    device_type: /Mobi|iPhone|Android.*Mobile/.test(ua) ? 'mobile' : (/iPad|Tablet|Android/.test(ua) ? 'tablet' : 'desktop'),
+    device_model: uad && uad.mobile !== undefined ? (uad.platform || '') : '',
+    screen: screen.width + 'x' + screen.height, viewport: innerWidth + 'x' + innerHeight,
+    pixel_ratio: window.devicePixelRatio || 1, touch: navigator.maxTouchPoints > 0,
+    language: navigator.language, languages: (navigator.languages || []).join(','),
+    timezone: (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone || '',
+    connection_type: conn.effectiveType || '', downlink_mbps: conn.downlink || '', rtt_ms: conn.rtt || '', data_saver: !!conn.saveData,
+    cookies_enabled: navigator.cookieEnabled, dnt: navigator.doNotTrack || ''
+  };
+  if (uad && uad.getHighEntropyValues) {
+    uad.getHighEntropyValues(['model', 'platformVersion']).then(function (h) {
+      device.device_model = h.model || device.device_model; device.os_version = h.platformVersion || '';
+    }).catch(function () {});
+  }
+
+  /* IP + approximate geo/ISP (the webhook is called from the browser, so Make can't see the visitor IP itself) */
+  var ip = {};
+  function getIP() {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    if (ctl) setTimeout(function () { ctl.abort(); }, 4000);
+    fetch('https://ipapi.co/json/', ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ip) ip = { ip: d.ip, ip_city: d.city, ip_region: d.region, ip_postal: d.postal, ip_country: d.country_code, ip_lat: d.latitude, ip_lng: d.longitude, ip_isp: d.org, ip_asn: d.asn };
+      else throw 0;
+    }).catch(function () {
+      fetch('https://api.ipify.org?format=json').then(function (r) { return r.json(); }).then(function (d) { ip = { ip: d.ip }; }).catch(function () {});
+    });
+  }
+  getIP();
+
+  /* Google Ads / GA identifiers (for offline conversion import in Make) */
+  var ga = {};
+  (document.cookie.match(/(?:^|; )_ga=GA\d\.\d\.(\d+\.\d+)/) || []).forEach(function (m, i) { if (i === 1) ga.ga_client_id = m; });
+  try { if (typeof gtag === 'function') gtag('get', 'AW-10988139493', 'client_id', function (v) { if (v) ga.gtag_client_id = v; }); } catch (e) {}
+  (document.cookie.match(/(?:^|; )_gcl_aw=GCL\.\d+\.([^;]+)/) || []).forEach(function (m, i) { if (i === 1) ga.gcl_aw_cookie_gclid = m; });
+  (document.cookie.match(/(?:^|; )_fbp=([^;]+)/) || []).forEach(function (m, i) { if (i === 1) ga.fbp = m; });
+
+  /* Behaviour: scroll depth, device card viewed, order clicks, address interactions */
+  var B = { max_scroll_pct: 0, device_viewed: 'router', order_clicks: [], faq_opened: [], address_edits: 0 };
+  function sc() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (h > 0) B.max_scroll_pct = Math.max(B.max_scroll_pct, Math.round(scrollY / h * 100));
+  }
+  addEventListener('scroll', sc, { passive: true });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="/checkout/"]');
+    if (a) B.order_clicks.push(a.getAttribute('href'));
+    var h = e.target.closest && e.target.closest('.accordion-header');
+    if (h) B.faq_opened.push(h.textContent.trim().slice(0, 60));
+    var sb = e.target.closest && e.target.closest('.seg-btn');
+    if (sb) B.device_viewed = sb.getAttribute('data-g') === '1' ? 'hotspot' : 'router';
+  });
+  document.addEventListener('input', function (e) { if (e.target && e.target.id === 'addressInput') B.address_edits++; });
+  document.addEventListener('DOMContentLoaded', function () {
+    var tr = document.getElementById('deviceTrack');
+    if (tr) tr.addEventListener('scroll', function () { B.device_viewed = tr.scrollLeft > (tr.scrollWidth - tr.clientWidth) / 2 ? 'hotspot' : 'router'; }, { passive: true });
+  });
+
+  /* Pull from the address Google Places already resolved (province code, lat/lng) */
+  window.m4lWith = function (payload) {
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    var ctx = {
+      submitted_at: new Date().toISOString(), local_time: new Date().toString(),
+      page_url: location.href, page_path: location.pathname, page_title: document.title,
+      referrer: document.referrer || 'direct',
+      first_referrer: ls('m4l_first_ref'), landing_page: ls('m4l_landing'),
+      visitor_id: vid, session_id: ss('m4l_sid'), visit_count: visits, first_seen: ls('m4l_first_seen'),
+      seconds_on_page: Math.round((Date.now() - t0) / 1000),
+      page_load_ms: nav.loadEventEnd ? Math.round(nav.loadEventEnd) : '',
+      last_touch: parse('m4l_last_touch'), first_touch: parse('m4l_first_touch'),
+      device: device, ip: ip, tracking_ids: ga, behaviour: (sc(), B),
+      checked_address: parse('m4l_checked_address')
+    };
+    var out = {}, k;
+    for (k in ctx) out[k] = ctx[k];
+    for (k in payload) out[k] = payload[k];
+    return out;
+  };
+})();
+</script>
+
+<script>
 (function () {
   'use strict';
 
@@ -1388,7 +1507,8 @@
           fetch('https://hook.us2.make.com/uy7j9g7p8t8rrfzbfrqpruo9iiwd7pdt', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+            body: JSON.stringify(window.m4lWith({
+              type: 'coverage_lead',
               first: 'Googlead',
               last: 'Lead',
               email: email,
@@ -1397,7 +1517,7 @@
               state: document.getElementById('jf_state').value,
               postal: document.getElementById('jf_postal').value,
               full_address: addressInput.value
-            })
+            }))
           }).catch(function (err) { console.error('Webhook submit failed:', err); });
 
           showResultPanel(addressInput.value);
@@ -1472,7 +1592,7 @@
     fetch('https://hook.us2.make.com/uy7j9g7p8t8rrfzbfrqpruo9iiwd7pdt', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+      body: JSON.stringify(window.m4lWith({
         type: 'speed_estimate',
         first: first,
         last: last,
@@ -1482,7 +1602,7 @@
         state: document.getElementById('jf_state').value,
         postal: document.getElementById('jf_postal').value,
         phone: formattedPhone
-      })
+      }))
     }).catch(function (err) { console.error('Webhook submit failed:', err); });
 
     speedSubmitBtn.disabled = true;
